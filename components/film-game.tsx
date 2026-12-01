@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Play, RotateCcw } from 'lucide-react'
 import { event } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
-import { FILM_PARTS, FILM_SRC, GAME_TITLE } from '@/lib/intro-film'
+import { FILM_PARTS, GAME_TITLE, filmSrc } from '@/lib/intro-film'
 
 // Not on any page since the evening of 23 Nov 2026, when she said of it "never mind just auto play video and bring
 // back the text": /overdrive/home-film plays the film on its own again (OverviewFilm in components/intro-film.tsx).
@@ -165,7 +165,7 @@ export function FilmGame({ waiting, aside }: { waiting: boolean; aside?: React.R
       <div className="relative mx-auto aspect-video w-full" style={{ maxWidth: STAGE_W }}>
         <iframe
           ref={frame}
-          src={`${FILM_SRC}?clear=1&game=1`}
+          src={filmSrc('clear=1&game=1')}
           title={GAME_TITLE}
           tabIndex={-1}
           onLoad={() => send('hello')}

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUp, Play, RotateCcw } from 'lucide-react'
 import { event } from '@/lib/analytics'
-import { FILM_SRC, RUN_TITLE } from '@/lib/intro-film'
+import { RUN_TITLE, filmSrc } from '@/lib/intro-film'
 import { OverviewFilm } from '@/components/intro-film'
 
 // The intro film as a runner (24 Nov 2026). Her note: "anyway we can make this continuous and interactive? Like the dino
@@ -130,7 +130,7 @@ function Runner({ waiting }: { waiting: boolean }) {
       <div className="relative aspect-video w-full">
         <iframe
           ref={frame}
-          src={`${FILM_SRC}?clear=1&run=1`}
+          src={filmSrc('clear=1&run=1')}
           title={RUN_TITLE}
           tabIndex={-1}
           loading="lazy"

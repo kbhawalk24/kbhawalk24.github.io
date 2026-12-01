@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { FILM_SRC, STORY_LINES, STORY_SCREENS, STORY_TITLE } from '@/lib/intro-film'
+import { STORY_LINES, STORY_SCREENS, STORY_TITLE, filmSrc } from '@/lib/intro-film'
 
 // The intro film as a vertical story (/overdrive/home-scroll, 1 Dec 2026). Her note: "can we draw the whole story
 // vertically on the homepage and the character moves from down as the user scrolls". Her notes on the first build,
@@ -177,7 +177,7 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
       <div ref={stage} className="sticky top-0 h-svh w-full">
         <iframe
           ref={frame}
-          src={`${FILM_SRC}?clear=1&story=1`}
+          src={filmSrc('clear=1&story=1')}
           title={STORY_TITLE}
           aria-hidden="true"
           tabIndex={-1}

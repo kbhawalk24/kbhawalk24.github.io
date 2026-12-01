@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { event } from '@/lib/analytics'
-import { FILM_SRC, FILM_TITLE } from '@/lib/intro-film'
+import { FILM_TITLE, filmSrc } from '@/lib/intro-film'
 
 // The intro film in a page (20 Nov 2026). The film runs in an iframe and talks to the page by message: the page sends
 // hello, play, pause or replay; the film answers ready, drawn (the first frame with her on the stage) and its state.
@@ -62,7 +62,7 @@ export function OverviewFilm({ waiting }: { waiting: boolean }) {
       <div className="relative aspect-video w-full">
         <iframe
           ref={frame}
-          src={`${FILM_SRC}?clear=1&hold=1&noscroll=1`}
+          src={filmSrc('clear=1&hold=1&noscroll=1')}
           title={FILM_TITLE}
           tabIndex={-1}
           onLoad={() => send('hello')}

@@ -12,7 +12,7 @@ import type { ShortPage } from '@/lib/pages/types'
 import { TINTS } from '@/lib/tint'
 import { AreaIcon, PartVisual } from '@/components/management/visuals'
 import { useIntroFilm } from '@/components/intro-film'
-import { FILM_SRC, FILM_TITLE } from '@/lib/intro-film'
+import { FILM_TITLE, filmSrc } from '@/lib/intro-film'
 
 // /overdrive/side-panel (18 Nov 2026). Her brief: the portfolio in the style
 // of a slide-led personal site, with her colours and fonts, and a side panel
@@ -532,7 +532,7 @@ function IntroFilm() {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="relative aspect-video w-full">
-        <iframe ref={frame} src={`${FILM_SRC}?clear=1`} title={FILM_TITLE} tabIndex={-1} onLoad={() => send('hello')} className="absolute inset-0 size-full border-0" />
+        <iframe ref={frame} src={filmSrc('clear=1')} title={FILM_TITLE} tabIndex={-1} onLoad={() => send('hello')} className="absolute inset-0 size-full border-0" />
       </div>
       <div className="flex justify-end">
         <button

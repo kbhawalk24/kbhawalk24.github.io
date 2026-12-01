@@ -7,7 +7,14 @@
 // run=1 (24 Nov 2026) is the film as a runner: her figure runs across the stage while the captions play, and the
 // visitor makes her jump the problems in her way (components/intro-run.tsx, on /overdrive/home-run).
 
+import { FILM_VERSION } from './intro-film-version'
+
 export const FILM_SRC = '/films/intro/index.html'
+
+/** The film's address with its flags and its version. FILM_VERSION is a hash of the film's files, written by the
+ *  film's build.sh, so each deploy's film has new addresses and a browser loads it at once instead of a copy it saved
+ *  (GitHub Pages lets a browser keep a file for 10 minutes; 1 Dec 2026, "not showing on github", "Yes, set it up"). */
+export const filmSrc = (flags: string) => `${FILM_SRC}?${flags}&v=${FILM_VERSION}`
 
 /** What a screen reader hears for the frame; the film's full text is inside it. */
 export const FILM_TITLE = 'Kanchi introduces her work: a two-minute cartoon with captions and no sound'
