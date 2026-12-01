@@ -12,7 +12,9 @@
 // a player-coach one: what she led, the wins, then hands-on research into the roadmap with Collections as the
 // example; captions became a sentence a card, at an easier pace; she is drawn a little fuller, with shoulder-length
 // hair; the film opens on "Hi, I'm Kanchi" and Intuit's data platform, and closes without her name; the sound came
-// out. TREATMENT.md has the scene plan; backup/ keeps the earlier versions.
+// out. On 1 Dec 2026 it took three changes first made in the scroll story (her answer "Yes, update it"): her HCI is an
+// app she taps, the chat window is Data Copilot, Intuit's first AI data agent, and the agent's scene opens on the
+// Collections, with no tuning. TREATMENT.md has the scene plan; backup/ keeps the earlier versions.
 import { PAL, REG, setClock, shape, ink, plane, text, measure, star, sparkle, pat, hash, ellipse, rrect, rect,
   spline, path, clamp, lerp, seg, ss, eo, eio, back, twos, TAU, xform, dashed, pointAt } from './engine/toon.js';
 import { drawOwner, rig, cute } from './engine/chars.js';
@@ -46,17 +48,6 @@ let FROZEN = false;
 // hurdles itself, and has no spotlights: her note, 25 Nov 2026, "remove the spotlight"). The film itself never sets it.
 let SET = false;
 export function asSet(f) { SET = true; try { f(); } finally { SET = false; } }
-// The scroll story leaves out her tuning of the agent (the first half of scene 8) and opens that scene on the
-// Collections (her note, 1 Dec 2026: "no need to inlcude i turned agnets precision since that soudns a bit abrupt, make
-// it seem like the collections push is what made it easy to improve precision later"). The film and the runner keep it.
-let NO_TUNE = false;
-export function skipTuning(on) { NO_TUNE = on; }
-// The scroll story's Data Copilot (her notes, 1 Dec 2026: "this is launched intuits first ai data agent", "not ai sql
-// writer, data copliot did much more", "500 people a month a small metric I think"): the chat window carries its name,
-// its reply finds the tables, writes the SQL, explains it and answers with a chart, and the 2× badge is left out with
-// the figure. The film and the runner keep the AI SQL assistant.
-let COPILOT = false;
-export function copilotStory(on) { COPILOT = on; }
 // A page that hosts the film can keep her off the stage until it hands her over (the homepage version's opening,
 // 20 Nov 2026: she jumps into the frame from the page, and the film starts as she lands), and can leave out the
 // closing prompt where her work is not below the film
@@ -613,7 +604,11 @@ function s2(ctx, T) {
 }
 
 // 3. How I got here: she types Java between two braces, the back-end engineer; the braces unfold like two
-// theatre flats, and the light finds a person drawn in lines
+// theatre flats on a phone on a plinth, and she comes up through a trap beside it. Her HCI is an app she taps (her pick
+// of four ideas for the scroll story, 1 Dec 2026: "can we do something else for HCI? ideate first", then "Build idea 1";
+// the film took it the same day, "Yes, update it"): the four lines she typed fly into the phone and become its title,
+// its search field and two cards; its button pops in, she taps it, and it answers with a tick. The person drawn in
+// lines that it replaces (wireframe, below) stays in the runner.
 const JAVA = [['Connection', ' db = pool.get();'], ['Row', ' row = db.query(sql);'], ['', 'cache.put(row.id(), row);'], ['return', ' row;']];
 const BR = [470, 1450];
 function brace(ctx, ch, x, y, px, fill) { text(ctx, ch, x, y, { font: `500 ${px}px Plex`, fill, align: 'center' }); }
@@ -633,6 +628,84 @@ function flat(ctx, hx, side, u, ch) {
   ctx.save(); ctx.translate(hx + side * w / 2, lerp(620, 600, u)); ctx.scale(Math.max(0.05, Math.cos(a)), lerp(1, 1.1, u));
   brace(ctx, ch, 0, 0, 460, BLUE); ctx.restore();
 }
+// The app her Java becomes, shared with the scroll story (story.js draws it on the runner's set). o.ph: the phone
+// {x, y, w, h}; o.code: where the typed lines start, [x, y, line height]; o.label: where the HCI label sits;
+// o.lines === false leaves out the lines in flight, for hciLines to draw over her (the film, where she stands close).
+// th: "HCI", when she taps; tu: "and", when the braces open.
+const CODE_F = '500 34px Plex';
+const hciTap = ph => [ph.x + ph.w - 64, ph.y + ph.h - 56];   // where she taps its button
+function hciApp(ctx, T, th, tu, o) {
+  if (T < tu) return;
+  const { x, y, w, h } = o.ph, u = eo(seg(T, tu + 0.1, tu + 0.45));
+  if (u > 0) {
+    ctx.save(); ctx.globalAlpha *= u;
+    flatP(ctx, rrect(x + 10, y + 10, w, h, 36), SKY);
+    ui(ctx, rrect(x, y, w, h, 36), PAPER, 3.2, 7001);
+    pill(ctx, x + w / 2 - 34, y + 16, 68, 10, INK);   // the notch
+    ctx.restore();
+  }
+  // what each line becomes: the title, the search field, two cards
+  hciTo(o.ph).forEach(([tx, ty, tW, tH], i) => {
+    const land = ss(seg(hciFly(T, tu, i), 0.55, 1));
+    if (land > 0) { ctx.save(); ctx.globalAlpha *= land; hciPart(ctx, i, tx, ty, tW, tH); ctx.restore(); }
+  });
+  if (o.lines !== false) hciLines(ctx, T, tu, o);
+  // the button: it gives under her finger, and its label gives way to a tick
+  const b = [x + 22, y + h - 84, w - 44, 56], press = T > th + 0.2 && T < th + 0.34 ? 3 : 0, done = seg(T, th + 0.3, th + 0.62);
+  popAt(ctx, pop(T, th - 0.3), b[0] + b[2] / 2, b[1] + b[3] / 2, () => {
+    const bx = b[0] + b[2] / 2, by = b[1] + b[3] / 2 + press;
+    ui(ctx, rrect(b[0], b[1] + press, b[2], b[3], 28), BLUE, 2.6, 7010);
+    if (done < 0.4) { ctx.save(); ctx.globalAlpha *= 1 - done / 0.4; pill(ctx, bx - 52, by - 5, 104, 10, PAPER); ctx.restore(); }
+    if (done > 0.25) ink(ctx, [[bx - 15, by + 1], [bx - 4, by + 11], [bx + 17, by - 11]], 4.4, { color: PAPER, upto: eo(seg(done, 0.25, 1)), taper: false, seed: 7013 });
+  });
+  // a ring answers her finger, spreading and gone
+  const r = seg(T, th + 0.22, th + 0.8), [px, py] = hciTap(o.ph);
+  if (r > 0 && r < 1) {
+    ctx.save(); ctx.globalAlpha *= 1 - ss(r);
+    ink(ctx, ellipse(px, py, 16 + 54 * eo(r), 16 + 54 * eo(r), 30), 3.4, { closed: true, color: BLUE, taper: false, seed: 7011 });
+    ink(ctx, ellipse(px, py, 10 + 30 * eo(r), 10 + 30 * eo(r), 30), 2.4, { closed: true, color: BLUE, taper: false, seed: 7012 });
+    ctx.restore();
+  }
+  const [lx, ly] = o.label;
+  popAt(ctx, pop(T, th + 0.25), lx, ly, () => mono(ctx, 'HCI: HUMAN-COMPUTER INTERACTION', lx, ly + 6, {}));
+}
+const hciTo = ({ x, y, w }) => [[x + 24, y + 48, 112, 12], [x + 22, y + 76, w - 44, 40], [x + 22, y + 132, w - 44, 96], [x + 22, y + 242, w - 44, 96]];
+const hciFly = (T, tu, i) => eio(seg(T, tu + 0.15 + i * 0.09, tu + 0.6 + i * 0.09));
+// each typed line in flight, until it lands: it leaves from where it was typed and shrinks to its part along a low arc
+function hciLines(ctx, T, tu, o) {
+  if (T < tu) return;
+  const [codeX, codeY, codeLH] = o.code, TO = hciTo(o.ph);
+  JAVA.forEach(([kw, rest], i) => {
+    const f = hciFly(T, tu, i), land = ss(seg(f, 0.55, 1)), [tx, ty, tW, tH] = TO[i];
+    if (land >= 1) return;
+    const lw = measure(ctx, kw + rest, CODE_F), s = lerp(1, Math.min(1, (tW - 12) / lw), f);
+    const cx = lerp(codeX + lw / 2, tx + tW / 2, f), cy = lerp(codeY + i * codeLH - 12, ty + tH / 2, f) - Math.sin(Math.PI * f) * 46;
+    ctx.save(); ctx.globalAlpha *= 1 - land; ctx.translate(cx, cy); ctx.scale(s, s);
+    if (kw) text(ctx, kw, -lw / 2, 12, { font: CODE_F, fill: BLUE });
+    text(ctx, rest, -lw / 2 + (kw ? measure(ctx, kw, CODE_F) : 0), 12, { font: CODE_F, fill: INK });
+    ctx.restore();
+  });
+}
+function hciPart(ctx, i, x, y, w, h) {
+  if (i === 0) { pill(ctx, x, y, w, h, GRAPH); return; }
+  if (i === 1) {   // the search field, with its lens
+    ui(ctx, rrect(x, y, w, h, 20), PAPER, 2.2, 7002); pill(ctx, x + 44, y + 15, 110, 10, RULE);
+    ink(ctx, ellipse(x + 22, y + 18, 7, 7, 16), 2.2, { closed: true, color: GRAPH, taper: false, seed: 7003 });
+    hair(ctx, [[x + 27, y + 23], [x + 32, y + 28]], 2.2, GRAPH, 7004);
+    return;
+  }
+  ui(ctx, rrect(x, y, w, h, 14), MARGIN, 2.2, 7005 + i); flatP(ctx, rrect(x + 14, y + 14, 68, h - 28, 8), SKY);   // a card
+  pill(ctx, x + 96, y + 24, w - 124, 12, GRAPH); pill(ctx, x + 96, y + 50, w - 160, 10, RULE);
+}
+// the film's phone stands on a plinth, so its button is at her hand's height; she stands to its right
+const PH3 = { x: 830, y: 186, w: 270, h: 452 }, TAP3 = hciTap(PH3), HER3 = 1190;
+const HCI3 = { ph: PH3, code: [700, 418, 60], label: [1030, 840] };
+function plinth(ctx) {
+  const top = PH3.y + PH3.h + 2;
+  flatP(ctx, rect(PH3.x - 6, top + 26, PH3.w + 32, FLOOR - top - 26), SKY);
+  ui(ctx, rect(PH3.x - 16, top + 16, PH3.w + 32, FLOOR - top - 16), FAR, 3.2, 7020);
+  ui(ctx, rrect(PH3.x - 30, top, PH3.w + 60, 18, 5), PAPER, 3, 7021);
+}
 function s3(ctx, T) {
   const tu = C('s3.unfold'), th = C('s3.hci'), u = eio(seg(T, tu, tu + 0.5)), k = ss(seg(u, 0, 0.35));
   stage(ctx, { floor: u > 0.3 });
@@ -640,10 +713,27 @@ function s3(ctx, T) {
   const z = T < tu ? lerp(1, 1.05, ss(seg(T, st(2), tu))) : lerp(1.05, 1, u);
   ctx.save(); ctx.translate(960, 470); ctx.scale(z, z); ctx.translate(-960, -470);
   if (u > 0) {
-    const sx = lerp(960, 1230, eio(seg(T, th - 0.1, th + 0.35)));
-    spot(ctx, sx, 230, ss(seg(T, tu + 0.15, tu + 0.4)), { from: sx, rt: 80 });   // the beam travels with its pool, so its edges stay clear of the figure
-    wireframe(ctx, T, th, 1230);
-    popAt(ctx, pop(T, th + 0.25), 1230, 840, () => mono(ctx, 'HCI: HUMAN-COMPUTER INTERACTION', 1230, 846, {}));
+    spot(ctx, 1050, 270, ss(seg(T, tu + 0.15, tu + 0.4)), { rt: 230 });   // on the phone and her, its edges clear of both
+    ctx.save(); ctx.globalAlpha *= k; plinth(ctx); ctx.restore();
+    hciApp(ctx, T, th, tu, { ...HCI3, lines: false });
+    // her: up through a trap beside the plinth as the braces open; she watches her lines land, then reaches for the
+    // app's button, presses it as it gives, and draws her finger back a little
+    const P = { x: HER3, dir: -1 };
+    if (T >= th + 0.4) P.face = 'happy';
+    const press = ik(P, 'F', TAP3[0] + 36, TAP3[1] + 2);
+    P.armF = keys(T, [[th - 0.3, REST.q.F], [th + 0.2, press], [th + 0.34, press], [th + 0.7, ik(P, 'F', TAP3[0] + 60, TAP3[1] - 24)]]);
+    if (T >= th - 0.3) P.handF = 'point';
+    const t0 = tu + 0.3;   // once the code has gone and the floor is in
+    const kt = ss(seg(T, t0 - 0.1, t0)) * gone(T, t0 + 0.5, 0.2);
+    if (kt > 0) hair(ctx, [[HER3 - 62 * kt, FLOOR + 2], [HER3 + 62 * kt, FLOOR + 2]], 10, INK, 1029);
+    const rise = back(seg(T, t0, t0 + 0.45), 1.2);
+    if (rise > 0) {
+      ctx.save();
+      if (T < t0 + 0.45) { ctx.beginPath(); ctx.rect(0, 0, W, FLOOR + 1); ctx.clip(); }
+      kanchi(ctx, T, { ...P, y: FLOOR + 560 * (1 - rise) });
+      ctx.restore();
+    }
+    hciLines(ctx, T, tu, HCI3);   // her lines fly over her, into the phone
     ctx.save(); ctx.globalAlpha *= k;
     flat(ctx, lerp(BR[0] - 150, 250, u), 1, u, '{');
     flat(ctx, lerp(BR[1] + 150, 1670, u), -1, u, '}');
@@ -759,7 +849,10 @@ function s4(ctx, T) {
 
 // 5. Wins at Intuit: a padlocked commercial catalog stands in the light while the new catalog is drafted behind
 // it; wheeled off on "retiring", the drawing becomes the catalog's search: a query, ranked results, the top five
-// and a click; a chart of the clicks; then the AI SQL assistant writes a query from a plain question
+// and a click; a chart of the clicks; then Data Copilot, Intuit's first AI data agent, answers a plain question: it
+// finds the tables, writes the SQL, explains it and answers with a chart, each as the caption says it (her notes, 1 Dec
+// 2026: "this is launched intuits first ai data agent", "not ai sql writer, data copliot did much more", "500 people a
+// month a small metric I think"; so "twice as fast" and its 2× badge are out)
 const SW = { x: 200, y: 100, w: 1040, h: 670 };
 const RES = [[250, 520, 1], [210, 470, 1], [280, 430, 0], [190, 500, 1], [232, 380, 0], [170, 450, 0]];   // name, description, certified
 const RTOP = 262, RH = 80;
@@ -839,15 +932,16 @@ function crate(ctx, cx, T, m) {
   ctx.restore();
 }
 const SQL5 = [['SELECT ', 'channel, COUNT(*) AS companies'], ['FROM ', 'signups'], ['WHERE ', 'YEAR(signup_date) = YEAR(CURRENT_DATE)'], ['GROUP BY ', 'channel;']];
-// her note, 20 Nov 2026: "for the sql assistant can you do inside an agent chat window?". A chat with the assistant:
-// the question sent as a message, the assistant thinking, then its reply with the SQL it wrote and what that returns
+// her note, 20 Nov 2026: "for the sql assistant can you do inside an agent chat window?". A chat with Data Copilot:
+// the question sent as a message, Copilot thinking while the caption names it, then its reply
 const Q5 = ['How many companies signed up', 'this year by sales channel?'];
-// Data Copilot's reply, in the scroll story: the two tables it found, the SQL it writes, two lines explaining it in
-// plain words, and the answer as a chart, one after the other
-function copilotReply(ctx, T, ta, bx, by, bw) {
-  const F = '500 27px Plex';
+// Data Copilot's reply, beat by beat with "It found tables, wrote and explained SQL, and let people explore data by
+// asking questions.": the two tables it found, the SQL it writes, two lines explaining it in plain words, and the answer
+// as a chart
+function copilotReply(ctx, T, bx, by, bw) {
+  const F = '500 27px Plex', tt = C('s5.tables');
   [[bx + 24, 150], [bx + 24 + 250, 116]].forEach(([x, pw], i) => {   // a chip a table: its grid, its name as a grey bar
-    popAt(ctx, pop(T, ta + i * 0.12, 0.25), x + 24, by + 35, () => {
+    popAt(ctx, pop(T, tt + i * 0.12, 0.25), x + 24, by + 35, () => {
       ui(ctx, rrect(x, by + 14, pw + 78, 42, 21), SKY, 2.2, 1900 + i);
       const gx = x + 18, gy = by + 24, gw = 30, gh = 22;
       flatP(ctx, rect(gx, gy, gw, gh), PAPER); flatP(ctx, rect(gx, gy, gw, 7), BLUE);
@@ -857,9 +951,9 @@ function copilotReply(ctx, T, ta, bx, by, bw) {
       pill(ctx, x + 62, by + 29, pw, 12, GRAPH);
     });
   });
-  const t2 = ta + 0.3, total = SQL5.reduce((a, [p, q]) => a + p.length + q.length, 0), CPS5 = 110;
+  const t2 = C('s5.wrote'), total = SQL5.reduce((a, [p, q]) => a + p.length + q.length, 0), CPS5 = 110;
   const cx = bx + 24, cy = by + 72, cw = bw - 48, ch = 4 * 40 + 34;
-  if (T >= ta + 0.15) {   // the code block, and the SQL it writes
+  if (T >= t2 - 0.15) {   // the code block, and the SQL it writes
     ui(ctx, rrect(cx, cy, cw, ch, 14), INK, 2.4, 1884);
     mono(ctx, 'SQL', cx + cw - 22, cy + 28, { px: 15, fill: SKY, align: 'right', track: 2 });
     let n = Math.floor(clamp(T - t2, 0, 9) * CPS5), ly = cy + 46, cur = null;
@@ -872,19 +966,20 @@ function copilotReply(ctx, T, ta, bx, by, bw) {
     }
     if (cur && T < t2 + total / CPS5 + 0.4 && Math.floor(tw(T) * 3) % 2 === 0) flatP(ctx, rect(cur[0], cur[1] - 22, 14, 28), SKY);
   }
-  const te = t2 + total / CPS5 + 0.05, y0 = cy + ch + 30, ax = bx + bw * 0.5;
-  [330, 250].forEach((pw, r) => {   // what the query does, in plain words
+  // what the query does, in plain words, once it is written; then the answer, on "explore"
+  const te = Math.max(C('s5.explained'), t2 + total / CPS5 + 0.05), tn = Math.max(C('s5.explore'), te + 0.22), y0 = cy + ch + 30, ax = bx + bw * 0.5;
+  [330, 250].forEach((pw, r) => {
     const k = eo(seg(T, te + r * 0.08, te + r * 0.08 + 0.3)); if (k > 0) pill(ctx, bx + 28, y0 + r * 30, pw * k, 12, GRAPH);
   });
   [330, 250, 185, 120].forEach((rw, r) => {   // the answer: a row per channel
-    const k = eo(seg(T, te + 0.22 + r * 0.06, te + 0.52 + r * 0.06)), ry = y0 - 6 + r * 26; if (k <= 0) return;
+    const k = eo(seg(T, tn + r * 0.06, tn + 0.3 + r * 0.06)), ry = y0 - 6 + r * 26; if (k <= 0) return;
     pill(ctx, ax, ry + 3, 70, 12, GRAPH); flatP(ctx, rect(ax + 90, ry, rw * k, 18), r ? SKY : BLUE);
   });
 }
-function sqlAssistant(ctx, T, t0) {
+function dataCopilot(ctx, T, t0) {
   const u = eo(seg(T, t0, t0 + 0.45)); if (u <= 0) return;
-  const x = 170, w = 1090, h = 690, y = lerp(H + 40, 90, u), F = '500 27px Plex', QF = '600 27px Mulish';
-  win(ctx, x, y, w, h, { title: COPILOT ? 'DATA COPILOT' : 'AI SQL ASSISTANT', seed: 1880 });
+  const x = 170, w = 1090, h = 690, y = lerp(H + 40, 90, u), QF = '600 27px Mulish';
+  win(ctx, x, y, w, h, { title: 'DATA COPILOT', seed: 1880 });
   ctx.save(); path(ctx, rrect(x, y, w, h, 16)); ctx.clip();
   // the question, sent: her message on the right
   const qw = Math.max(...Q5.map(l => measure(ctx, l, QF))) + 60, qx = x + w - 40 - qw;
@@ -892,8 +987,8 @@ function sqlAssistant(ctx, T, t0) {
     ui(ctx, rrect(qx, y + 72, qw, 94, 26), BLUE, 2.4, 1881, BLUE);
     Q5.forEach((l, i) => text(ctx, l, qx + 30, y + 112 + i * 34, { font: QF, fill: PAPER }));
   });
-  // the assistant's reply: its mark, three dots while it thinks, then the SQL it writes and the result
-  const t1 = t0 + 0.5, ta = t1 + 0.32, total = SQL5.reduce((a, [p, q]) => a + p.length + q.length, 0), CPS5 = 110;
+  // its reply: its mark, three dots while it thinks, then the reply opens, just before "It found tables"
+  const t1 = t0 + 0.5, ta = Math.max(t1 + 0.32, C('s5.tables') - 0.3);
   if (T >= t1) {
     ui(ctx, ellipse(x + 66, y + 214, 28, 28, 24), BLUE, 2.4, 1882, BLUE);
     sparkle(ctx, x + 66, y + 214, 16 + Math.sin(tw(T) * 5) * 1.2, { fill: PAPER });
@@ -903,26 +998,7 @@ function sqlAssistant(ctx, T, t0) {
       ui(ctx, rrect(bx, by, lerp(124, bw, g), lerp(60, bh, g), lerp(30, 22, g)), MARGIN, 2.4, 1883);
       if (T < ta) [0, 1, 2].forEach(j => dotAt(ctx, bx + 38 + j * 24, by + 30 - (Math.floor(tw(T) * 8) % 3 === j ? 6 : 0), 7, GRAPH));
     });
-    if (T >= ta && COPILOT) copilotReply(ctx, T, ta, bx, by, bw);
-    else if (T >= ta) {
-      pill(ctx, bx + 28, by + 26, 260, 12, GRAPH);   // a line of its reply, as a grey bar
-      const cx = bx + 24, cy = by + 52, cw = bw - 48, ch = 4 * 40 + 34;
-      ui(ctx, rrect(cx, cy, cw, ch, 14), INK, 2.4, 1884);   // the code block
-      mono(ctx, 'SQL', cx + cw - 22, cy + 28, { px: 15, fill: SKY, align: 'right', track: 2 });
-      let n = Math.floor(clamp(T - ta, 0, 9) * CPS5), ly = cy + 46, cur = null;
-      for (const [kw, rest] of SQL5) {
-        const s = (kw + rest).slice(0, Math.max(0, n)); n -= (kw + rest).length;
-        if (!s) break;
-        text(ctx, s.slice(0, kw.length), cx + 28, ly, { font: F, fill: SKY });
-        if (s.length > kw.length) text(ctx, s.slice(kw.length), cx + 28 + measure(ctx, kw, F), ly, { font: F, fill: PAPER });
-        cur = [cx + 28 + measure(ctx, s, F) + 4, ly]; ly += 40;
-      }
-      if (cur && T < ta + total / CPS5 + 0.4 && Math.floor(tw(T) * 3) % 2 === 0) flatP(ctx, rect(cur[0], cur[1] - 22, 14, 28), SKY);
-      // what it returns: a row per channel
-      const tr = ta + total / CPS5 + 0.05;
-      if (T >= tr) [440, 330, 250, 160].forEach((rw, r) => { const k2 = eo(seg(T, tr + r * 0.06, tr + r * 0.06 + 0.3)), ry = cy + ch + 30 + r * 30;
-        pill(ctx, bx + 30, ry, 110, 12, GRAPH); flatP(ctx, rect(bx + 166, ry - 4, rw * k2, 20), r ? SKY : BLUE); });
-    }
+    if (T >= ta) copilotReply(ctx, T, bx, by, bw);
   }
   // the message box, with its send button
   ui(ctx, rrect(x + 36, y + h - 90, w - 72, 60, 30), PAPER, 2.4, 1886);
@@ -953,13 +1029,7 @@ function s5(ctx, T) {
   // the padlocked crate, in its own light, wheeled off stage left on "retiring"
   const m = eio(seg(T, tr, tr + 1.0)), cx = 720 - 1750 * m;
   if (cx > -360 && !SET) crate(ctx, cx, T, m);
-  sqlAssistant(ctx, T, tl);
-  const kb = pop(T, C('s5.twice'), 0.3);
-  if (kb > 0 && !COPILOT) { ctx.save(); ctx.translate(1330, 620); ctx.scale(kb, kb); ctx.rotate(-0.08);
-    star(ctx, 0, 0, 104, { n: 16, inner: 0.84, fill: PAPER, line: 4, off: [5, 5] });
-    text(ctx, '2×', 0, 8, { font: '600 64px Spartan', fill: BLUE, align: 'center' });
-    text(ctx, 'faster SQL', 0, 46, { font: '600 22px Mulish', fill: INK, align: 'center' });
-    ctx.restore(); }
+  dataCopilot(ctx, T, tl);
 }
 
 // 6. What she led (her note, 20 Nov 2026: "narrative should be player coach so like I led for these things, these were
@@ -1324,14 +1394,14 @@ function sCoach(ctx, T) {
   kanchi(ctx, T, P);
 }
 
-// 8. The agent. She stands at a desk, typing: what is on her laptop is projected above it, and a grid of a hundred
-// search results turns from not relevant to relevant as she tunes, 11 in 100 to 81. Then the three Collections from
-// scene 6 come in and slot into the agent's context, and its noisy answers settle into one clean answer
+// 8. The agent, later. Still at her desk, she types as the three Collections from the scene before come in and slot
+// into the agent's context, and its noisy answers settle into one clean answer. Her note, 1 Dec 2026: "just flow from
+// this to say that collections later drove precision of the data agent. no need to inlcude i turned agnets precision
+// since that soudns a bit abrupt, make it seem like the collections push is what made it easy to improve precision
+// later". So the scene's first half, her tuning the agent's search precision from 11% to 81% on a projected laptop
+// over a grid of a hundred results, is out (backup/film-before-film-copilot-1dec.js keeps it)
 // the desk stands as high under her hands as before, whatever the look's height (512 for the drawing as it was)
 const DESK = { x: 392, get y() { return 512 + 384 + rig().sh.q.F[1]; }, w: 350 };
-const ORDER = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => hash(a, 9.1) - hash(b, 9.1)), RANK = [];
-ORDER.forEach((c, r) => { RANK[c] = r; });
-const WF = { x: 990, y: 150, c: 44, g: 8 };
 const DOM = { x: 1110, w: 200, h: 120, ys: [168, 318, 468] }, AG = { x: 1350, y: 130, w: 510, h: 520 }, SLOTS = [1366, 1530, 1694], SLOT_Y = 194;
 function desk8(ctx) {
   [408, 714].forEach((lx, i) => shape(ctx, rect(lx, DESK.y + 16, 14, FLOOR - DESK.y - 16), { fill: INK, line: 0, seed: 1500 + i, grain: 0, off: O0 }));
@@ -1346,37 +1416,6 @@ function typist(T, busy) {   // her hands on the keys; on twos they peck while s
   P.armF = ik(P, 'F', 478 + jx, DESK.y - 14 - dF); P.handF = 'flat';
   P.armB = ik(P, 'B', 438, DESK.y - 11 - dB); P.handB = 'flat';
   return P;
-}
-function laptopScreen(ctx, T, k, prog) {   // what is on her laptop, projected large: rules going in as she types
-  if (k <= 0.001) return;
-  ctx.save(); ctx.globalAlpha *= k;
-  const x = 446, y = 116, w = 400, h = 236;
-  if (!SET) dashed(ctx, [[580, DESK.y - 122], [626, y + h + 10]], 2, 8, 8, 0, BLUE);   // from her laptop
-  win(ctx, x, y, w, h, { dark: true, title: 'AGENT SEARCH', seed: 1510 });
-  const LINES = [[0, 64, 150], [26, 46, 172], [26, 82, 104], [52, 40, 168], [26, 70, 120], [0, 34, 88]];
-  const total = LINES.reduce((a, l) => a + l[1] + l[2], 0);
-  let n = prog * total, cur = null;
-  LINES.forEach(([ind, a, b], i) => {
-    if (n <= 0) return;
-    const ly = y + 80 + i * 26, wa = Math.min(a, n); n -= a; const wb = Math.max(0, Math.min(b, n)); n -= b;
-    pill(ctx, x + 30 + ind, ly, wa, 10, SKY);
-    if (wb > 0) pill(ctx, x + 30 + ind + a + 10, ly, wb, 10, i % 2 ? RULE : GRAPH);
-    cur = [x + 30 + ind + (wb > 0 ? a + 10 + wb : wa) + 6, ly];
-  });
-  if (cur && Math.floor(tw(T) * 3) % 2 === 0) flatP(ctx, rect(cur[0], cur[1] - 4, 8, 18), SKY);
-  ctx.restore();
-}
-function waffle(ctx, T, k, nOn) {
-  if (k <= 0.001) return;
-  ctx.save(); ctx.globalAlpha *= k;
-  for (let c = 0; c < 100; c++) {
-    const x = WF.x + (c % 10) * (WF.c + WF.g), y = WF.y + Math.floor(c / 10) * (WF.c + WF.g);
-    flatP(ctx, rrect(x, y, WF.c, WF.c, 8), RANK[c] < nOn ? BLUE : RULE);
-  }
-  const ly = WF.y + 10 * (WF.c + WF.g) + 30;
-  flatP(ctx, rrect(WF.x, ly - 14, 18, 18, 4), BLUE); mono(ctx, 'RELEVANT RESULT', WF.x + 30, ly, { px: 15, fill: GRAPH, track: 2, align: 'left' });
-  flatP(ctx, rrect(WF.x + 270, ly - 14, 18, 18, 4), RULE); mono(ctx, 'NOT RELEVANT', WF.x + 300, ly, { px: 15, fill: GRAPH, track: 2, align: 'left' });
-  ctx.restore();
 }
 function domainCard(ctx, x, y, s, filled, seed) {   // a curated data domain: a set of trusted tables
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -1409,19 +1448,11 @@ function hourglass(ctx, x, y, T, t0, t1) {
 }
 function s8(ctx, T) {
   stage(ctx);
-  const tt = C('s8.tune'), t81 = C('s8.81'), tcol = C('s8.collections'), ttr = C('s8.trusted'), t99 = C('s8.99'),
-    t0 = st(8), f = Math.floor(T * 12 + 1e-6), tc = tcol + 0.35;
-  const A = NO_TUNE ? 0 : gone(T, tcol + 0.2, 0.3);   // the first half: tuning, held while its figure is read
+  const tcol = C('s8.collections'), ttr = C('s8.trusted'), t99 = C('s8.improve'), f = Math.floor(T * 12 + 1e-6), tc = tcol + 0.35;
   spot(ctx, 470, 300, 1);
-  // ---- she tunes: the projected laptop, the grid of results, the precision
-  const tune = eio(seg(T, tt - 0.2, t81)), nOn = Math.round(lerp(11, 81, tune));
-  laptopScreen(ctx, T, ss(seg(T, t0 + 0.1, t0 + 0.35)) * A, 0.1 + 0.9 * tune);
-  waffle(ctx, T, ss(seg(T, t0 + 0.15, t0 + 0.4)) * A, nOn);
-  if (A > 0.001) { ctx.save(); ctx.globalAlpha *= A;
-    if (T < t81) { const k = ss(seg(T, t0 + 0.2, t0 + 0.45));
-      if (k > 0) { text(ctx, nOn + '%', 1720, 380, { font: '600 88px Spartan', fill: INK, plate: SKY, off: [4, 4], align: 'center' }); label(ctx, 'Search precision', 1720, 422, { px: 24, fill: GRAPH }); } }
-    else readout(ctx, T, t81, '11% → 81%', 'Search precision', 1720, 380, { px: 52, lpx: 24, gap: 42 });
-    ctx.restore(); }
+  // in the film the agent and its Collections stand nearer her desk, where her tuning stood until 1 Dec 2026 (the
+  // runner and the scroll story draw this scene as a set, at its old place)
+  ctx.save(); if (!SET) ctx.translate(-260, 0);
   // ---- the agent: its context slots, a question, and answers that are noise until it has trusted context
   const ka = pop(T, tc + 0.15, 0.3);
   if (ka > 0) popAt(ctx, ka, AG.x + AG.w / 2, AG.y + AG.h / 2, () => {
@@ -1461,8 +1492,9 @@ function s8(ctx, T) {
   });
   popAt(ctx, pop(T, tc) * gone(T, ttr + 0.1, 0.2), DOM.x + DOM.w / 2, 130, () => mono(ctx, 'COLLECTIONS', DOM.x + DOM.w / 2, 136, { px: 16, fill: GRAPH }));
   readout(ctx, T, t99, '99%+', 'Answer accuracy', AG.x + AG.w / 2, AG.y + AG.h + 66, { px: 50, lpx: 22, gap: 38 });
-  // ---- her, at the desk, typing in bursts
-  const busy = (T > tt - 0.4 && T < t81) || (T > ttr - 0.3 && T < ttr + 0.4);
+  ctx.restore();
+  // ---- her, at the desk, typing as the Collections go in
+  const busy = T > ttr - 0.3 && T < ttr + 0.4;
   if (!SET) desk8(ctx);
   kanchi(ctx, T, typist(T, busy));
 }
@@ -1608,7 +1640,7 @@ export function renderFigure(ctx, pose) {
 export { INK, PAPER, BLUE, SKY, FAR, MARGIN, RULE, GRAPH, SKIN, FLOOR, S, CAPS, C, st, tw, pop, gone, label, mono, figureText, popAt,
   readout, ui, flatP, knock, pill, dotAt, hair, closedRect, win, icon, PIC, spot, drafting, streaks, caption, cardBox, cardFace,
   keycap, talking, ik, wrist, keys, REST, designer, finish, FLOW, ROLES, VERBS, cable, database, glyph, flapBoard, JAVA, brace,
-  wireframe, flat, television, productCard, P4, C4 };
+  wireframe, flat, hciApp, hciTap, television, productCard, P4, C4 };
 // and for the vertical story (story.js, 1 Dec 2026), which sets each caption card where it likes
 export { layout, drawLayout, crate };
 export const isClear = () => CLEAR;

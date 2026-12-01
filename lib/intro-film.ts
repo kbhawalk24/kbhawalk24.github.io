@@ -25,7 +25,7 @@ export const FILM_PARTS = [
   'The platform and its users',
   'How I got here',
   'Finding my problem space',
-  'The catalog and AI SQL assistant',
+  'The catalog and Data Copilot',
   'What I led',
   "The team's wins",
   'Hands-on, as a player-coach',
@@ -44,9 +44,7 @@ export const STORY_TITLE = 'A drawing of the story: Kanchi drops through the par
 export const STORY_SCREENS = 9
 
 /** The story's sentences, in order, for screen readers: the film's caption cards, word for word
- *  (private/films/intro-stage/lines.json), with typographic apostrophes, except where the story has its own words (her
- *  notes of 1 Dec 2026: Data Copilot in the catalog's part, and the Collections making the agent's precision easy to
- *  improve). In the drawing each is a caption card hung in
+ *  (private/films/intro-stage/lines.json), with typographic apostrophes. In the drawing each is a caption card hung in
  *  its part of the story (her notes, 1 Dec 2026: "the scroll should fully take over" and, of the story set as page
  *  text, "this was so much better in the video version? can we bring it back? and have some fun with the lyaout and
  *  positioning of it"), from who she is to what she wants to build next. */
@@ -60,7 +58,7 @@ export const STORY_LINES = [
   'At 605, I led design for three TV analytics products that brought in over $20M, and that’s where data became my problem space.',
   'Joining Intuit in 2021, I designed our data catalog from scratch, retiring a costly commercial tool within two years',
   // Data Copilot, as she put it (1 Dec 2026): "this is launched intuits first ai data agent", "not ai sql writer, data
-  // copliot did much more", "500 people a month a small metric I think". The film's line names an AI SQL assistant.
+  // copliot did much more", "500 people a month a small metric I think". The film took the same words that day.
   'and lifting top-5 search clicks from 68% to 96%, before launching Data Copilot, Intuit’s first AI data agent.',
   'It found tables, wrote and explained SQL, and let people explore data by asking questions.',
   'After promotions to Principal and Design Manager, I led design and a cross-platform strategy',
@@ -73,7 +71,7 @@ export const STORY_LINES = [
   'I pooled research into the roadmap: SQL on the platform’s logs, product analytics in Amplitude and the questions people asked in Slack.',
   'One example: 80% of queries reuse known sources, so I architected Collections, curated data domains, and my team designed the experience.',
   // Her note on the end (1 Dec 2026): "just flow from this to say that collections later drove precision of the data
-  // agent. no need to inlcude i turned agnets precision". The film keeps its two sentences here.
+  // agent. no need to inlcude i turned agnets precision". The film took the same sentence that day.
   // "next": Data Copilot, earlier in the story, is Intuit's first AI data agent; this is the agent that came after it.
   'Later, Collections gave our next data agent the trusted context that made its precision easy to improve.',
   'Next, I want to build complex AI, data, and developer platforms, bringing an engineer’s systems thinking,',

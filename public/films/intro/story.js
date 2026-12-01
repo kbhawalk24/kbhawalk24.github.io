@@ -33,9 +33,8 @@ import { ink, shape, plane, ellipse, rect, rrect, path, star, sparkle, text, mea
   back, TAU, setClock, dashed, xform } from './engine/toon.js';
 import { drawOwner, legDepth, rig, LOOKS } from './engine/chars.js';
 import { FLOOR, INK, PAPER, BLUE, SKY, MARGIN, GRAPH, RULE, CAPS, C, st, tw, pop, popAt, ui, flatP, pill, hair, ik, mono,
-  layout, drawLayout, JAVA, television, productCard, P4, C4, asSet, s5, sLead, s6w, sCoach, s8, s9, crate } from './film.js';
+  layout, drawLayout, hciApp, hciTap, television, productCard, P4, C4, asSet, s5, sLead, s6w, sCoach, s8, s9, crate } from './film.js';
 import { SETS, hciWith } from './run.js';
-import { skipTuning, copilotStory } from './film.js';
 
 const HS = 0.5;                                   // her size on the story's stage
 const BX0 = 120, BX1 = 1890, BY0 = -40, BY1 = 1070;   // a level's frame, in its own units: what a wide window shows
@@ -120,17 +119,17 @@ const SEG = [
   // leans into it and, on "retiring", shoves it off the stage; points at the click in the top five and at the chart as
   // it climbs, opens a hand to Data Copilot as it comes up and answers, and cheers at its answer. Her notes, 1 Dec 2026:
   // "this is launched intuits first ai data agent", "not ai sql writer, data copliot did much more", "500 people a month
-  // a small metric I think". So the film's AI SQL assistant is Data Copilot here, its reply shows what it did (film.js,
-  // copilotStory), its sentence is two cards, and "twice as fast" and its badge are out. The part plays a little slower
-  // than the film here, so the two cards can be read.
+  // a small metric I think". So the AI SQL assistant is Data Copilot, its reply shows what it did, its sentence is two
+  // cards, and "twice as fast" and its badge are out; the film took the same words (1 Dec 2026, "Yes, update it"). The
+  // part plays a little slower than the film here, so the two cards can be read.
   { act: 'catalog', L: 4, d: 2.4, T: [st(4), C('s5.designed') + 0.5], x: 1600, focus: 1250 },
   { act: 'walk', L: 4, d: 1.4, T: [C('s5.designed') + 0.5, PUSH0], x: [1600, PUSHX] },
   { act: 'push', L: 4, d: 3.0, T: [PUSH0, RETIRE + 1.1], x: PUSHX, focus: 850 },
   { act: 'walk', L: 4, d: 2.0, T: [RETIRE + 1.1, RETIRE + 1.4], x: [SHOVEX, 400] },
   { act: 'search', L: 4, d: 3.9, T: [RETIRE + 1.4, C('s5.96') + 0.5], x: 400, focus: 900, look: T => T >= C('s5.dial') - 0.25 ? 1560 : null },
-  { act: 'sql', L: 4, d: 4.4, T: [C('s5.96') + 0.5, C('s5.twice') - 0.15], x: 400, focus: 850 },
-  { act: 'answer', L: 4, d: 1.8, T: [C('s5.twice') - 0.15, C('s5.twice') + 0.75], x: 400, focus: 900 },
-  { act: 'walk', L: 4, d: 0.8, T: [C('s5.twice') + 0.75, st(5) - 0.4], x: [400, RX] },
+  { act: 'sql', L: 4, d: 5.6, T: [C('s5.96') + 0.5, C('s5.explore') - 0.15], x: 400, focus: 850 },
+  { act: 'answer', L: 4, d: 1.8, T: [C('s5.explore') - 0.15, C('s5.explore') + 0.75], x: 400, focus: 900 },
+  { act: 'walk', L: 4, d: 0.8, T: [C('s5.explore') + 0.75, st(5) - 0.4], x: [400, RX] },
   { act: 'drop', L: 4, d: 1.6, T: [st(5) - 0.4, st(5) - 1e-3], x: RX },
   // 5. What she led. Her promotions come up under her as two risers, Principal then Design Manager; she points at the
   // cross-platform strategy and at each of the seven areas as she names it, opens a hand to her designers as they come
@@ -162,13 +161,14 @@ const SEG = [
   // 8. The agent, later. Her note (1 Dec 2026): "I think we can make the end very crisp, just flow from this to say that
   // collections later drove precision of the data agent. no need to inlcude i turned agnets precision since that
   // soudns a bit abrupt". So she no longer tunes it: the Collections come up, she points at them, then at the agent as
-  // they slot in and its answers settle, and cheers at 99%; her desk sinks away and she jogs to the last trap. (Was: she
-  // tuned it at her desk as the results turned relevant, then pointed at the agent as the Collections gave it
-  // context, types again, cheers at 99%; her desk sinks away and she jogs to the last trap
+  // they slot in and its answers settle, and cheers at 99%; her desk sinks away and she jogs to the last trap. The film
+  // took the same sentence the same day. (Was: she tuned it at her desk as the results turned relevant, then pointed at
+  // the agent as the Collections gave it context, types again, cheers at 99%; her desk sinks away and she jogs to the
+  // last trap
   { act: 'context', L: 8, d: 3.4, T: [C('s8.collections') + 0.25, C('s8.trusted') + 1.4], x: RX, focus: 1000, look: 1300 },
-  { act: 'win99', L: 8, d: 1.6, T: [C('s8.trusted') + 1.4, C('s8.99') + 0.5], x: RX, focus: 1000, look: 1400 },
-  { act: 'away', L: 8, d: 1.2, T: [C('s8.99') + 0.5, C('s8.99') + 0.75], x: RX, focus: 600 },
-  { act: 'walk', L: 8, d: 1.4, T: [C('s8.99') + 0.75, st(9) - 0.28], x: [RX, 720] },
+  { act: 'win99', L: 8, d: 1.6, T: [C('s8.trusted') + 1.4, C('s8.improve') + 0.5], x: RX, focus: 1000, look: 1400 },
+  { act: 'away', L: 8, d: 1.2, T: [C('s8.improve') + 0.5, C('s8.improve') + 0.75], x: RX, focus: 600 },
+  { act: 'walk', L: 8, d: 1.4, T: [C('s8.improve') + 0.75, st(9) - 0.28], x: [RX, 720] },
   { act: 'drop', L: 8, d: 1.6, T: [st(9) - 0.28, st(9) - 1e-3], x: 720 },
   // 9. What's next. She points up at the drafting rule on "Next", at each plumb line's picture as it drops, and waves
   { act: 'next', L: 9, d: 3.4, T: [st(9), C('s9.systems') - 0.4], x: 720, focus: 1100, look: 1235 },
@@ -219,28 +219,23 @@ const CARD = [
   { line: 6, L: 3, x: 930, y: 657, maxW: 1000, how: 'rise', until: 'exit' },
   // the catalog: a banner on a rod, lowered from the flies and unrolled over the set, two lines across
   { line: 7, L: 4, x: 1005, y: 86, maxW: 1420, how: 'unroll', slot: 'c' },
-  // (her sentence's second half names Data Copilot, and what it did is a card of its own, turned over as it answers)
-  { line: 8, L: 4, x: 1005, y: 86, maxW: 1420, how: 'unroll', slot: 'c', at: [CAPS[8][0], C('s5.sql') + 0.5],
-    text: "and lifting top-5 search clicks from 68% to 96%, before launching Data Copilot, Intuit's first AI data agent." },
-  { line: 8, L: 4, x: 1005, y: 86, maxW: 1420, how: 'unroll', slot: 'c', until: 'exit', at: [C('s5.sql') + 0.5, CAPS[8][1]],
-    text: 'It found tables, wrote and explained SQL, and let people explore data by asking questions.' },
+  // (its second card names Data Copilot, and what it did is a card of its own, turned over as it answers)
+  { line: 8, L: 4, x: 1005, y: 86, maxW: 1420, how: 'unroll', slot: 'c' },
+  { line: 9, L: 4, x: 1005, y: 86, maxW: 1420, how: 'unroll', slot: 'c', until: 'exit' },
   // what she led: a car that rolls in along the cross-platform strategy line on two wheels
-  { line: 9, L: 5, x: 1186, y: 0, maxW: 1100, how: 'trolley', slot: 'd' },
   { line: 10, L: 5, x: 1186, y: 0, maxW: 1100, how: 'trolley', slot: 'd' },
-  { line: 11, L: 5, x: 1186, y: 0, maxW: 1100, how: 'trolley', slot: 'd', until: 'exit' },
+  { line: 11, L: 5, x: 1186, y: 0, maxW: 1100, how: 'trolley', slot: 'd' },
+  { line: 12, L: 5, x: 1186, y: 0, maxW: 1100, how: 'trolley', slot: 'd', until: 'exit' },
   // the wins: carried in on a belt under the floor, one after the other, like goods
-  { line: 12, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e' },
   { line: 13, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e' },
-  { line: 14, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e', until: 'exit' },
+  { line: 14, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e' },
+  { line: 15, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e', until: 'exit' },
   // hands-on: slapped up on the wall over her desk with tape, each over the last, like notes
-  { line: 15, L: 7, x: 430, y: 196, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.03 },
-  { line: 16, L: 7, x: 444, y: 204, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: 0.022 },
-  { line: 17, L: 7, x: 436, y: 214, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.024, until: 'exit' },
+  { line: 16, L: 7, x: 430, y: 196, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.03 },
+  { line: 17, L: 7, x: 444, y: 204, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: 0.022 },
+  { line: 18, L: 7, x: 436, y: 214, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.024, until: 'exit' },
   // the agent: dropped from the flies on a coiled cord, and bouncing
-  // (one card: the film's two sentences here, her tuning and the Collections' context, are one in the story, in the
-  // words of her note: the Collections are what later made the agent's precision easy to improve)
-  { line: 19, L: 8, x: 640, y: 60, maxW: 1000, px: 38, how: 'bungee', until: 'exit',
-    text: 'Later, Collections gave our next data agent the trusted context that made its precision easy to improve.' },
+  { line: 19, L: 8, x: 640, y: 60, maxW: 1000, px: 38, how: 'bungee', until: 'exit' },
   // what's next: drafted first, construction lines past its corners, then inked in, under the floor
   { line: 20, L: 9, x: 1005, y: 950, maxW: 1200, how: 'drafted', slot: 'h' },
   { line: 21, L: 9, x: 1005, y: 950, maxW: 1200, how: 'drafted', slot: 'h', until: 'end' },
@@ -256,8 +251,6 @@ CARD.forEach(c => {
 export const LINES = CARD.map(cardText);
 
 export function createStory({ reduce = false } = {}) {
-  skipTuning(true);   // the agent's scene opens on the Collections (above, at level 8)
-  copilotStory(true);   // the catalog's chat window is Data Copilot (above, at level 4)
   hciWith(app);   // her HCI is an app she taps, in place of the runner's person in lines (above, at level 2)
   const S = { reduce, p: 0, s: NaN, top: 0, vh: 0, cw: 2, ch: 2, dpr: 1, played: false, playAt: -1e9, force: null,
     clk: 0, tau: 0, T: LEVELS.map((_, i) => FIRST[i]), D: 1200, cam: null, H: null, kick: -1e9, talk: 0, idleAt: 0,
@@ -524,63 +517,12 @@ function stand(ctx, T) {
 // then "Build idea 1"). As the braces open, the four lines of Java she typed fly into a phone standing on the stage and
 // become its title, its search field and two cards; its button pops in, she taps it, and it answers with a tick. Drawn
 // in the runner's part 3 in place of the person in lines (run.js, hciWith), inside its push in on the code, so each
-// line leaves from exactly where it was typed. The runner and the film keep the person.
+// line leaves from exactly where it was typed. The drawing is the film's (hciApp in film.js), which took it the same
+// day; the runner keeps the person.
 const PH = { x: 1105, y: 330, w: 270, h: 452 };     // the phone, standing on the floor
-const TAP = [PH.x + PH.w - 64, PH.y + PH.h - 56];   // where she taps its button
-const CODE_F = '500 34px Plex', CODE_X = 870, CODE_Y = 418, CODE_LH = 60;   // the runner's typed lines (run.js, r3)
-function app(ctx, T, th, tu) {
-  if (T < tu) return;
-  const { x, y, w, h } = PH, u = eo(seg(T, tu + 0.1, tu + 0.45));
-  if (u > 0) {
-    ctx.save(); ctx.globalAlpha *= u;
-    flatP(ctx, rrect(x + 10, y + 10, w, h, 36), SKY);
-    ui(ctx, rrect(x, y, w, h, 36), PAPER, 3.2, 7001);
-    pill(ctx, x + w / 2 - 34, y + 16, 68, 10, INK);   // the notch
-    ctx.restore();
-  }
-  // what each line becomes: the title, the search field, two cards
-  const TO = [[x + 24, y + 48, 112, 12], [x + 22, y + 76, w - 44, 40], [x + 22, y + 132, w - 44, 96], [x + 22, y + 242, w - 44, 96]];
-  JAVA.forEach(([kw, rest], i) => {
-    const f = eio(seg(T, tu + 0.15 + i * 0.09, tu + 0.6 + i * 0.09)), land = ss(seg(f, 0.55, 1)), [tx, ty, tW, tH] = TO[i];
-    if (land > 0) { ctx.save(); ctx.globalAlpha *= land; appPart(ctx, i, tx, ty, tW, tH); ctx.restore(); }
-    if (land >= 1) return;
-    // the line itself, until it lands: it leaves from where it was typed and shrinks to its part along a low arc
-    const lw = measure(ctx, kw + rest, CODE_F), s = lerp(1, Math.min(1, (tW - 12) / lw), f);
-    const cx = lerp(CODE_X + lw / 2, tx + tW / 2, f), cy = lerp(CODE_Y + i * CODE_LH - 12, ty + tH / 2, f) - Math.sin(Math.PI * f) * 46;
-    ctx.save(); ctx.globalAlpha *= 1 - land; ctx.translate(cx, cy); ctx.scale(s, s);
-    if (kw) text(ctx, kw, -lw / 2, 12, { font: CODE_F, fill: BLUE });
-    text(ctx, rest, -lw / 2 + (kw ? measure(ctx, kw, CODE_F) : 0), 12, { font: CODE_F, fill: INK });
-    ctx.restore();
-  });
-  // the button: it gives under her finger, and its label gives way to a tick
-  const b = [x + 22, y + h - 84, w - 44, 56], press = T > th + 0.2 && T < th + 0.34 ? 3 : 0, done = seg(T, th + 0.3, th + 0.62);
-  popAt(ctx, pop(T, th - 0.3), b[0] + b[2] / 2, b[1] + b[3] / 2, () => {
-    const bx = b[0] + b[2] / 2, by = b[1] + b[3] / 2 + press;
-    ui(ctx, rrect(b[0], b[1] + press, b[2], b[3], 28), BLUE, 2.6, 7010);
-    if (done < 0.4) { ctx.save(); ctx.globalAlpha *= 1 - done / 0.4; pill(ctx, bx - 52, by - 5, 104, 10, PAPER); ctx.restore(); }
-    if (done > 0.25) ink(ctx, [[bx - 15, by + 1], [bx - 4, by + 11], [bx + 17, by - 11]], 4.4, { color: PAPER, upto: eo(seg(done, 0.25, 1)), taper: false, seed: 7013 });
-  });
-  // a ring answers her finger, spreading and gone
-  const r = seg(T, th + 0.22, th + 0.8);
-  if (r > 0 && r < 1) {
-    ctx.save(); ctx.globalAlpha *= 1 - ss(r);
-    ink(ctx, ellipse(TAP[0], TAP[1], 16 + 54 * eo(r), 16 + 54 * eo(r), 30), 3.4, { closed: true, color: BLUE, taper: false, seed: 7011 });
-    ink(ctx, ellipse(TAP[0], TAP[1], 10 + 30 * eo(r), 10 + 30 * eo(r), 30), 2.4, { closed: true, color: BLUE, taper: false, seed: 7012 });
-    ctx.restore();
-  }
-  popAt(ctx, pop(T, th + 0.25), 1240, 840, () => mono(ctx, 'HCI: HUMAN-COMPUTER INTERACTION', 1240, 846, {}));
-}
-function appPart(ctx, i, x, y, w, h) {
-  if (i === 0) { pill(ctx, x, y, w, h, GRAPH); return; }
-  if (i === 1) {   // the search field, with its lens
-    ui(ctx, rrect(x, y, w, h, 20), PAPER, 2.2, 7002); pill(ctx, x + 44, y + 15, 110, 10, RULE);
-    ink(ctx, ellipse(x + 22, y + 18, 7, 7, 16), 2.2, { closed: true, color: GRAPH, taper: false, seed: 7003 });
-    hair(ctx, [[x + 27, y + 23], [x + 32, y + 28]], 2.2, GRAPH, 7004);
-    return;
-  }
-  ui(ctx, rrect(x, y, w, h, 14), MARGIN, 2.2, 7005 + i); flatP(ctx, rrect(x + 14, y + 14, 68, h - 28, 8), SKY);   // a card
-  pill(ctx, x + 96, y + 24, w - 124, 12, GRAPH); pill(ctx, x + 96, y + 50, w - 160, 10, RULE);
-}
+const TAP = hciTap(PH);                             // where she taps its button
+const APP = { ph: PH, code: [870, 418, 60], label: [1240, 840] };   // from the runner's typed lines (run.js, r3)
+const app = (ctx, T, th, tu) => hciApp(ctx, T, th, tu, APP);
 
 // ---------------------------------------------------------------- level 3: 605, with the set off until she turns it on
 // The runner's set (run.js, r4) with one change: the television is dark until she clicks the remote at it; then its
@@ -705,7 +647,7 @@ function riserState(L, T) {
   return null;
 }
 // her desk: up out of the floor on "player-coach", and back down into it once the agent's part is told
-const AWAY = [C('s8.99') + 0.53, C('s8.99') + 0.72];
+const AWAY = [C('s8.improve') + 0.53, C('s8.improve') + 0.72];
 function deskState(L, T) {
   if (L === 7) { const up = back(seg(T, C('pc.coach') - 0.05, C('pc.coach') + 0.35), 1.2); return up > 0 ? { up } : null; }
   if (L === 8) { const up = 1 - eio(seg(T, AWAY[0], AWAY[1])); return up > 0 ? { up } : null; }
@@ -899,9 +841,9 @@ function herPose(S, now) {
       break;
     }
     case 'sql':   // a hand open to Data Copilot as it finds the tables and writes the query
-      P.dir = 1; aim('F', ...pt(4, 715, 480)); P.handF = 'open'; if (T > C('s5.sql')) H.face = 'focus';
+      P.dir = 1; aim('F', ...pt(4, 715, 480)); P.handF = 'open'; if (T > C('s5.wrote')) H.face = 'focus';
       break;
-    case 'answer': if (T < C('s5.twice') + 0.6) cheer(C('s5.twice')); else P.view = 'front'; break;   // at its answer
+    case 'answer': if (T < C('s5.explore') + 0.6) cheer(C('s5.explore')); else P.view = 'front'; break;   // at its answer
     // ---- 5
     case 'risers': {   // each promotion comes up under her as a riser; she rides it up, arms out
       P.view = 'front';
@@ -1003,7 +945,7 @@ function herPose(S, now) {
       else atDesk(false);
       break;
     }
-    case 'win99': if (T >= C('s8.99') - 0.05) { if (T < C('s8.99') + 0.8) cheer(C('s8.99')); else P.view = 'front'; } else { atDesk(false); H.face = 'happy'; } break;
+    case 'win99': if (T >= C('s8.improve') - 0.05) { if (T < C('s8.improve') + 0.8) cheer(C('s8.improve')); else P.view = 'front'; } else { atDesk(false); H.face = 'happy'; } break;
     case 'away': P.view = 'front'; H.face = 'happy'; break;
     // ---- 9
     case 'next': {   // she points up at the drafting rule as it draws across on "Next"

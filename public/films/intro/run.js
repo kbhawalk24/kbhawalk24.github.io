@@ -43,9 +43,11 @@ const HURDLES = [
   // "...cut decryption access from 9 days to 3,": the film's padlock, on her risers; cleared, its dial spins and it
   // opens, as the lock in the set behind her does
   { kind: 'lock', t: C('s6.decrypt'), w: 92, h: 122 },
-  // "In my last year, I tuned our AI agent's search precision from 11% to 81%.": a screen of a hundred search
-  // results, 11 of them relevant (blue); cleared, 81 are, turning in the order the results in the set behind her turn
-  { kind: 'results', t: C('s8.81'), w: 124, h: 124 },
+  // "Later, Collections gave our next data agent the trusted context that made its precision easy to improve.": a
+  // screen of a hundred search results, a few of them relevant (blue); cleared, most are, as the Collections in the set
+  // behind her settle the agent's answers. (Until 1 Dec 2026 it was timed to her tuning sentence, "...from 11% to 81%",
+  // which is out of the film: "no need to inlcude i turned agnets precision since that soudns a bit abrupt".)
+  { kind: 'results', t: C('s8.improve'), w: 124, h: 124 },
 ].filter(h => h.t < RUN_END);
 const feet = (R, T) => { const u = (T - R.j0) / JD; return u >= 0 && u < 1 ? JH * 4 * u * (1 - u) : 0; };
 
@@ -321,7 +323,7 @@ function filmSet(ctx, T, scene, k, x, y) {
   ctx.restore();
 }
 // 5. The catalog: drafted from scratch, then inked in once she has cleared the crate; the share of searches with a
-// click in the top five climbs from 68% to 96%, and the AI SQL assistant answers in its chat window. Kept above her
+// click in the top five climbs from 68% to 96%, and Data Copilot answers in its chat window. Kept above her
 // risers, which come in from the right before the scene is over
 function r5(ctx, T) { filmSet(ctx, T, s5, 0.82, 373, 56); }
 // 6. What she led: the cross-platform strategy and its seven areas, and her three designers, who come up through the
@@ -331,7 +333,7 @@ function r6(ctx, T) { filmSet(ctx, T, sLead, 0.836, 380, FLOOR - 2 * STEP - 0.83
 function r7(ctx, T) { filmSet(ctx, T, s6w, 0.878, 630, -26.5); }
 // 8. Hands-on, as a player-coach: the research windows, the roadmap and the Collections, at the film's own size
 function r8(ctx, T) { filmSet(ctx, T, sCoach, 1, 0, 0); }
-// 9. The agent: the hundred search results turning relevant as she tunes it, then the Collections as its context
+// 9. The agent: the Collections slotting in as its context, and its answers settling
 function r9(ctx, T) { filmSet(ctx, T, s8, 0.96, 77, 42); }
 // 10. What's next: the drafting rule and its three plumb lines, nearer to her than in the film
 function r10(ctx, T) { filmSet(ctx, T, s9, 1, -180, 0); }
@@ -451,9 +453,8 @@ function padlock(ctx, x, T, t0, seed) {
   ink(ctx, [[x, cy], [x + Math.cos(spin - Math.PI / 2) * 10, cy + Math.sin(spin - Math.PI / 2) * 10]], 3, { seed: seed + 29, taper: false });
   shape(ctx, [[x - 6, cy - 51], [x + 6, cy - 51], [x, cy - 41]], { fill: INK, line: 0, grain: 0, off: [0, 0] });
 }
-// a screen of a hundred search results on its stand, the film's grid of the agent's results: blue where a result is
-// relevant, grey where it is not. u 0..1: from the 11 in 100 before she tuned it to the 81 after, in the order the
-// results in the set behind her turn
+// a screen of a hundred search results on its stand: blue where a result is relevant, grey where it is not. u 0..1:
+// from 11 in 100 to 81 (the film's grid of the agent's results, until its tuning came out on 1 Dec 2026)
 const RANK_R = [];
 Array.from({ length: 100 }, (_, i) => i).sort((a, b) => hash(a, 9.1) - hash(b, 9.1)).forEach((c, r) => { RANK_R[c] = r; });
 function results(ctx, x, u, seed) {
