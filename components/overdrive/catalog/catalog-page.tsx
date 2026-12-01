@@ -12,16 +12,21 @@ import { TalksRow } from '@/components/talks-row'
 import { ManagementSection } from '@/components/management/management-section'
 
 // The homepage as a tabbed catalog entry (14 Nov 2026). The live homepage is
-// this page with the band Overview: the description beside the wheel. The header
+// this page with the band Overview: the description beside the intro film, which
+// plays on its own (1 Dec 2026; the wheel sat there from 16 Nov). The header
 // and its tab row stay put; each tab swaps the panel under them in place
 // (Overview, Design work, Management, Leveraging AI, Talks), and the page fills the screen.
 // The tab is kept in the hash, so #work, #management, #ai and #talks (the site nav,
-// and the links inside the Overview) open their tab. Contact is a small footer under
-// every tab, at the bottom of the screen when the tab is short.
+// and the links inside the Overview) open their tab. Contact is the Resume and
+// LinkedIn buttons in the Overview, and the homepage has no footer.
 // On a desktop the page opens with the photo and the name large, then plays
 // its own transition into the catalog page: the two travel home to the header
 // and the rest assembles piece by piece.
 // The floating nav stays hidden until the header has scrolled out of view.
+// The film option (/overdrive/home-film, 20 Nov 2026) has no photo. Since 23 Nov 2026 its opening is the name alone,
+// rising home (her figure's jump into the film is gone: "reove the loading part where the character jumps, onlt keep
+// the name"), and its Overview is the description beside the intro film, which plays on its own once the opening is
+// over (the game it was for part of that day is kept in components/film-game.tsx, unrendered).
 
 /** The opening plays once per page load, not on every return to the page. */
 let openingPlayed = false
@@ -88,9 +93,12 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
       if (!done) openingPlayed = false
     }
   }, [progress, reduce])
+  // The runner version (/overdrive/home-run) opens like the film version: no photo, the name alone. So does the scroll
+  // story (/overdrive/home-scroll), at her request ("also remove my photo from the header", 1 Dec 2026).
+  const film = option === 'film' || option === 'run' || option === 'scroll'
   const intro: CatalogIntro = useMemo(
-    () => ({ on: introOn, progress, stageId: 'catalog-stage', instant: introOn || returning || opened }),
-    [introOn, progress, returning, opened],
+    () => ({ on: introOn, progress, stageId: 'catalog-stage', instant: introOn || returning || opened, film }),
+    [introOn, progress, returning, opened, film],
   )
 
   // The hash names the tab: a deep link, the back button, and any link on the
@@ -176,9 +184,19 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
           {/* The ground runs the full height of the page on every tab, so it
               never stops partway behind the footer. */}
           <div aria-hidden="true" className="hero-ground catalog-ground pointer-events-none absolute inset-0" />
-          {introOn && <CatalogOpening progress={progress} stageId="catalog-stage" />}
+          {/* The scroll story's page stops at each of its parts (components/intro-story.tsx, which turns the snapping on
+              while the story is on screen); these are its first and last stops, the page's top and its foot, where the
+              story ends (Resume and LinkedIn are in the header's tab row). */}
+          {option === 'scroll' && (
+            <>
+              <span aria-hidden="true" data-story-stop="" className="pointer-events-none absolute left-0 top-0 h-px w-px snap-start snap-always" />
+              <span aria-hidden="true" data-story-stop="end" className="pointer-events-none absolute bottom-0 left-0 h-px w-px snap-end" />
+            </>
+          )}
+          {/* The film version's opening is the name alone: no thread and no title. */}
+          {introOn && !film && <CatalogOpening progress={progress} stageId="catalog-stage" />}
           <main id="main" className="relative flex flex-1 flex-col">
-            <CatalogHero tab={tab} onTab={selectTab} intro={intro} />
+            <CatalogHero tab={tab} onTab={selectTab} intro={intro} links={option === 'scroll'} />
             {/* The sections under the tabs take the header's width. */}
             <div className="relative flex flex-1 flex-col">
               {/* Every panel is in the page, so its words and links are in
@@ -220,7 +238,9 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
             </div>
           </main>
           {/* No footer on the homepage (16 Nov 2026): Resume and LinkedIn are
-              buttons in the Overview, and that is where #contact lands. */}
+              buttons in the Overview, and that is where #contact lands. The
+              intro film as a runner was its footer from 25 Nov 2026 until
+              1 Dec, when the film moved into the Overview as a video. */}
         </div>
       </div>
       </CatalogIntroContext.Provider>

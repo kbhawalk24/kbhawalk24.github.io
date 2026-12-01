@@ -4,12 +4,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
 import { easeInOut, easeOut, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
-import { ArrowRight, ArrowUpRight, ChevronRight, Database } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 import { event } from '@/lib/analytics'
 import { EASE_OUT } from '@/components/motion-primitives'
 import { EXPERIENCE, HERO } from '@/lib/home-content'
-import { OverviewWheel } from '@/components/catalog-overviews'
+import { OverviewFilm } from '@/components/intro-film'
+import { IntroRun } from '@/components/intro-run'
+import { StoryTrack } from '@/components/intro-story'
 
 // The catalog-entry hero (14 Nov 2026, from the mockups Kanchi picked): the
 // landing page opens as her own entry in a data catalog. A top bar with the
@@ -22,8 +24,20 @@ import { OverviewWheel } from '@/components/catalog-overviews'
 // bottom up and its blue block slides out, the name rises out of a mask, the
 // badges follow, and the rule under the tabs draws in with one packet on it.
 
-// band is the homepage's Overview: the description beside the wheel.
-export type CatalogOverview = 'description' | 'schema' | 'band'
+// band is the homepage's Overview: the description beside the intro film, which plays on its own, with her photo and
+// the opening kept (1 Dec 2026, her note: "keep it as a video but on the homepage"; she picked the Overview over the
+// footer). The wheel sat there from 16 Nov (OverviewWheel in components/catalog-overviews.tsx, kept, unrendered).
+// film (/overdrive/home-film, 20 Nov 2026) has no
+// photo, an opening of the name alone (23 Nov 2026), and the intro film beside the description in the wheel's place,
+// playing on its own. For part of 23 Nov its Overview was the film as a game instead (components/film-game.tsx, kept,
+// unrendered), until she said "never mind just auto play video and bring back the text". run (/overdrive/home-run,
+// 24 Nov 2026) is the film version with the film as a runner the visitor plays (components/intro-run.tsx).
+// scroll (/overdrive/home-scroll, 1 Dec 2026) is the homepage with the story drawn vertically, filling the screen and
+// driven by the scroll, in place of the description: she acts in each of the film's parts and drops through the floor
+// to the next, with its sentences as the film's caption cards hung around each part (components/intro-story.tsx),
+// from "Hi" to what she wants to build next. Resume and LinkedIn follow the story. Like film and run, it has no photo
+// in the header and opens on the name alone ("also remove my photo from the header", 1 Dec 2026).
+export type CatalogOverview = 'description' | 'schema' | 'band' | 'film' | 'run' | 'scroll'
 
 export type CatalogTab = 'overview' | 'work' | 'management' | 'ai' | 'talks'
 
@@ -280,6 +294,9 @@ export type CatalogIntro = {
   /** True when the timed load-ins should not play: the opening is doing the
    *  revealing, or it already played and this is a return to the page. */
   instant: boolean
+  /** The film version: no photo in the header, and an opening of the name
+   *  alone. */
+  film?: boolean
 }
 
 /** The page hands the opening to every piece through this. */
@@ -287,8 +304,8 @@ export const CatalogIntroContext = createContext<CatalogIntro | null>(null)
 
 /** One piece of the page arriving. While the opening plays, each piece fades
  *  and rises in at its own point of the scroll, `at` steps after the photo
- *  has started home, so the page assembles piece by piece: the breadcrumb, each badge,
- *  the tabs, each paragraph, each query, the footer. Without
+ *  has started home, so the page assembles piece by piece: the tabs, each
+ *  paragraph, the film, the buttons. Without
  *  an opening (phones, reduced motion) it is a plain wrapper. */
 export function Step({ at, className, children }: { at: number; className?: string; children: React.ReactNode }) {
   const intro = useContext(CatalogIntroContext)
@@ -311,7 +328,7 @@ export function Step({ at, className, children }: { at: number; className?: stri
 
 /** An element's place inside the stage, from layout offsets (transforms do
  *  not affect them). */
-function placeIn(el: HTMLElement, stage: HTMLElement) {
+export function placeIn(el: HTMLElement, stage: HTMLElement) {
   let x = 0
   let y = 0
   for (let n: HTMLElement | null = el; n && n !== stage; n = n.offsetParent as HTMLElement | null) {
@@ -324,36 +341,42 @@ function placeIn(el: HTMLElement, stage: HTMLElement) {
 /** The opening screen's layout: the photo large on the left, its left edge
  *  on the page's content edge, and the name large beside it, as wide as the
  *  room to the right allows. Both are the header's own photo and name,
- *  enlarged; the transition brings them home. */
-function openingLayout(stageId: string) {
+ *  enlarged; the transition brings them home. The film version's opening is
+ *  the name alone (23 Nov 2026: "remove the loading part where the character
+ *  jumps, onlt keep the name"): at its own place on the content edge, halfway
+ *  down the screen, at the size it has beside the photo, and it rises home. */
+export function openingLayout(stageId: string, film = false) {
   const stage = document.getElementById(stageId)
   const slot = stage?.querySelector<HTMLElement>('[data-opening="photo"]')
   const name = stage?.querySelector<HTMLElement>('[data-opening="name"]')
-  if (!stage || !slot || !name) return null
+  if (!stage || !name || (!film && !slot)) return null
   const vw = window.innerWidth
   const vh = window.innerHeight
   const edge = Math.max(24, (vw - 1360) / 2 + 56)
   const size = Math.min(416, vw * 0.28, vh * 0.52)
   const photo = { size, cx: edge + size / 2, cy: vh * 0.5 + 10 }
-  const p = placeIn(slot, stage)
   const n = placeIn(name, stage)
   // The name starts past the photo, its blue block and the thread.
-  const nameX = edge + size + 34 + 72
-  const nameScale = Math.max(1, Math.min(1.9, (vw - edge - nameX) / n.w))
-  const nameY = photo.cy - (n.h * nameScale) / 2 - 22
+  const besidePhoto = edge + size + 34 + 72
+  const nameScale = Math.max(1, Math.min(1.9, (vw - edge - besidePhoto) / n.w))
+  const threadX = edge + size + 34
+  const nameX = film ? n.x : threadX + 72
+  const nameY = film ? vh * 0.47 - (n.h * nameScale) / 2 : photo.cy - (n.h * nameScale) / 2 - 22
+  const p = slot && !film ? placeIn(slot, stage) : null
   return {
-    photo: { dx: photo.cx - (p.x + p.w / 2), dy: photo.cy - (p.y + p.w / 2), k: size / p.w },
+    photo: p ? { dx: photo.cx - (p.x + p.w / 2), dy: photo.cy - (p.y + p.w / 2), k: size / p.w } : { dx: 0, dy: 0, k: 1 },
     name: { dx: nameX - n.x, dy: nameY - n.y, k: nameScale },
-    // For the opening's own layer: the thread from photo to name, and the
-    // title line under the name.
-    thread: { x1: edge + size + 34, x2: nameX - 16, y: nameY + (n.h * nameScale) / 2 },
+    // For the opening's own layer: the thread from the photo to the name,
+    // and the title line under the name.
+    thread: { x1: threadX, x2: nameX - 16, y: nameY + (n.h * nameScale) / 2 },
     title: { x: nameX, y: nameY + n.h * nameScale + 14 },
   }
 }
 
 /** The opening's own layer: a thread from the photo to the name, with one
  *  packet riding it, and the title under the name. Both fade as the photo
- *  and the name leave for the header. Decorative. */
+ *  and the name leave for the header. Decorative. The film version has no
+ *  photo and leaves this layer out. */
 export function CatalogOpening({ progress, stageId }: { progress: MotionValue<number>; stageId: string }) {
   const [g, setG] = useState<ReturnType<typeof openingLayout>>(null)
   const opacity = useTransform(progress, [0, 0.14], [1, 0])
@@ -405,35 +428,20 @@ export function CatalogOpening({ progress, stageId }: { progress: MotionValue<nu
   )
 }
 
-/** The breadcrumb, as a catalog shows where an entry lives: the folders
- *  quiet, the entry itself in ink. It sits directly above the name. */
-function Breadcrumb() {
-  const crumbs = ['portfolio', 'product_design', 'kanchi_bhawalkar']
-  return (
-    <nav aria-label="Location">
-      <ol translate="no" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[11px] sm:text-xs">
-        <li aria-hidden="true" className="flex text-accent-brand">
-          <Database className="size-3.5" strokeWidth={2} />
-        </li>
-        {crumbs.map((crumb, i) => (
-          // A phone has room for the last two parts only.
-          <li key={crumb} className={`flex items-center gap-1.5 ${i === 0 ? 'max-sm:hidden' : ''}`}>
-            {i > 0 && (
-              <ChevronRight aria-hidden="true" className={`size-3 text-muted-foreground/60 ${i === 1 ? 'max-sm:hidden' : ''}`} strokeWidth={2} />
-            )}
-            <span aria-current={i === crumbs.length - 1 ? 'page' : undefined} className={i === crumbs.length - 1 ? 'font-semibold text-foreground' : 'text-muted-foreground'}>
-              {crumb}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )
-}
-
-/** The header: path line, photo, name, chips and the tab row. `id="hero"` is
- *  what the floating nav hides over. */
-export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (tab: CatalogTab) => void; intro?: CatalogIntro }) {
+/** The header: the photo, the name and the tab row. `id="hero"` is what the
+ *  floating nav hides over. */
+export function CatalogHero({
+  tab,
+  onTab,
+  intro,
+  links = false,
+}: {
+  tab: CatalogTab
+  onTab: (tab: CatalogTab) => void
+  intro?: CatalogIntro
+  /** Resume and LinkedIn at the end of the tab row, and the row close under the name (the scroll story, 1 Dec 2026). */
+  links?: boolean
+}) {
   const list = useRef<HTMLDivElement>(null)
   // The photo and the name are the same elements throughout. On the opening
   // screen they are moved and scaled up to their large places; the
@@ -441,6 +449,8 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
   const [flip, setFlip] = useState({ photo: { dx: 0, dy: 0, k: 1 }, name: { dx: 0, dy: 0, k: 1 } })
   const introOn = intro?.on === true
   const stageId = intro?.stageId
+  // The film version has no photo, and its opening is the name alone.
+  const film = intro?.film === true
   useLayoutEffect(() => {
     const home = { photo: { dx: 0, dy: 0, k: 1 }, name: { dx: 0, dy: 0, k: 1 } }
     if (!introOn || !stageId) {
@@ -448,13 +458,13 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
       return
     }
     const measure = () => {
-      const g = openingLayout(stageId)
+      const g = openingLayout(stageId, film)
       setFlip(g ? { photo: g.photo, name: g.name } : home)
     }
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [introOn, stageId])
+  }, [introOn, stageId, film])
   const settled = useMotionValue(1)
   const progress = intro?.progress ?? settled
   const photoX = useTransform(progress, [0, 0.42], [flip.photo.dx, 0], { ease: easeInOut })
@@ -462,6 +472,7 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
   const photoScale = useTransform(progress, [0, 0.42], [flip.photo.k, 1], { ease: easeInOut })
   // Corner radius in the photo's own pixels, so it reads 28px when large.
   const photoRadius = useTransform(progress, [0, 0.42], [28 / flip.photo.k, 20], { ease: easeInOut })
+  // On the film version the name only rises: it starts at its own place on the content edge.
   const nameX = useTransform(progress, [0, 0.42], [flip.name.dx, 0], { ease: easeInOut })
   const nameY = useTransform(progress, [0, 0.42], [flip.name.dy, 0], { ease: easeInOut })
   const nameScale = useTransform(progress, [0, 0.42], [flip.name.k, 1], { ease: easeInOut })
@@ -490,7 +501,18 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
   return (
     <section id="hero" className="relative">
       <div className="relative mx-auto max-w-[85rem] px-6 pt-[clamp(1.75rem,6vh,4.5rem)] md:px-10 lg:px-14">
-        <div className="flex items-start gap-3.5 sm:items-center sm:gap-6">
+        {links && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={settle(0.5, 0.6)}
+            className="absolute right-6 top-1 sm:hidden"
+          >
+            <HeaderLinks className="flex gap-4 font-sans text-[14px]" />
+          </motion.div>
+        )}
+        <div className="flex items-center gap-3.5 sm:gap-6">
+          {!film && (
           <div data-opening="photo" className="relative z-20 w-14 flex-none sm:w-[84px] md:w-[92px]">
            <motion.div style={{ x: photoX, y: photoY, scale: photoScale }} className="relative">
             {/* The blue block waits behind the photo, then slides out to its
@@ -526,10 +548,11 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
             </motion.div>
            </motion.div>
           </div>
+          )}
           <div className="min-w-0 flex-1">
-            <Step at={0} className="mb-[11px]">
-              <Breadcrumb />
-            </Step>
+            {/* The path line that sat above the name (portfolio, product_design,
+                kanchi_bhawalkar) was removed on 1 Dec 2026: "remove this,
+                looking too busy". */}
             <h1
               data-opening="name"
               translate="no"
@@ -559,15 +582,11 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={settle(0.5, 0.6)}
-          className="-mx-6 mt-6 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0"
+          // On the scroll story the row sits close under the name (her note, 1 Dec 2026: "maybe reduce the size in between
+          // the name and the tabs").
+          className={`-mx-6 ${links ? 'mt-1.5' : 'mt-6'} overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0`}
         >
-          <div
-            ref={list}
-            role="tablist"
-            aria-label="Sections"
-            onKeyDown={onKeyDown}
-            className="relative flex w-max min-w-full gap-5 font-sans text-[15px] sm:gap-7"
-          >
+          <div className="relative flex w-max min-w-full gap-5 font-sans text-[15px] sm:gap-7">
             {/* The rule under the tabs draws in from the left, and one packet
                 rides it across: the split hero's lineage thread, kept small. */}
             <motion.span
@@ -588,6 +607,7 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
                 <span className="absolute -top-[2.5px] right-0 size-1.5 rounded-full bg-accent-brand" />
               </motion.span>
             )}
+            <div ref={list} role="tablist" aria-label="Sections" onKeyDown={onKeyDown} className="flex gap-5 sm:gap-7">
             {CATALOG_TABS.map((t) => {
               const active = t.id === tab
               return (
@@ -611,6 +631,11 @@ export function CatalogHero({ tab, onTab, intro }: { tab: CatalogTab; onTab: (ta
                 </button>
               )
             })}
+            </div>
+            {/* Resume and LinkedIn after the tabs, as in the floating nav (her note, 1 Dec 2026: "to be consistent, add
+                resume and linked in the tab links here instead of at the end of screen"). Five items do not fit one
+                row on a phone, so there they sit at the top right, above the name (below). */}
+            {links && <HeaderLinks className="hidden gap-7 sm:flex" />}
           </div>
         </motion.div>
         </Step>
@@ -624,12 +649,35 @@ const CONTACT = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/kanchib' },
 ]
 
+/** Resume and LinkedIn as header links, like the floating nav's (the scroll story's header, 1 Dec 2026). They open in
+ *  a new tab and record the nav event, as the nav's own do. */
+function HeaderLinks({ className }: { className?: string }) {
+  return (
+    <ul className={className}>
+      {CONTACT.map((c) => (
+        <li key={c.id} className="flex">
+          <a
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...event('nav', { item: c.label })}
+            className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground active:text-accent-brand"
+          >
+            {c.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** Resume and LinkedIn as two buttons under the description (16 Nov 2026).
  *  They replace the homepage footer: no email, no "open to" line.
  *  `id="contact"` is where the nav's Contact link lands. */
-function ContactButtons() {
+function ContactButtons({ className = 'mt-7' }: { className?: string }) {
   return (
-    <ul id="contact" className="mt-7 flex flex-wrap items-center gap-2.5">
+    <ul id="contact" className={`flex flex-wrap items-center gap-2.5 ${className}`}>
       {CONTACT.map((c, i) => (
         <li key={c.id}>
           <a
@@ -653,15 +701,26 @@ function ContactButtons() {
 
 export function CatalogOverviewPanel({ overview = 'description' }: { overview?: CatalogOverview }) {
   const rise = useRise()
+  const intro = useContext(CatalogIntroContext)
+  // The vertical story takes the whole Overview, the width of the window (1 Dec 2026: "the scroll should fully take
+  // over"), with no description ("remove this"). Resume and LinkedIn are in the header's tab row since the same day
+  // ("add resume and linked in the tab links here instead of at the end of screen"), so the story ends the page.
+  if (overview === 'scroll')
+    return (
+      <Step at={4}>
+        <StoryTrack waiting={intro?.on === true} />
+      </Step>
+    )
   return (
     // The description alone (16 Nov 2026: the product reel that sat beside it
-    // was removed), with Resume and LinkedIn under it. The wheel
-    // (components/catalog-overviews.tsx) sits beside the description on the homepage (the band option).
+    // was removed), with Resume and LinkedIn under it. On the homepage (the band
+    // option) the intro film sits beside it since 1 Dec 2026; the wheel that sat
+    // there from 16 Nov (components/catalog-overviews.tsx) is kept, unrendered.
     <div className="mx-auto max-w-[85rem] px-6 pb-3 pt-6 md:px-10 lg:px-14">
       <motion.div {...rise(2)}>
         {overview === 'schema' ? (
           <Step at={3}><Schema /></Step>
-        ) : overview === 'band' ? (
+        ) : overview === 'band' || overview === 'film' || overview === 'run' ? (
           <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12">
             {/* Resume and LinkedIn close the text column, so they sit with
                 the words they follow and not under the wheel's height. */}
@@ -671,12 +730,30 @@ export function CatalogOverviewPanel({ overview = 'description' }: { overview?: 
                 <ContactButtons />
               </Step>
             </div>
-            <Step at={4}><OverviewWheel /></Step>
+            {overview === 'run' ? (
+              // The runner version: the film as a runner in the same place. It
+              // waits on its title card until the visitor starts it.
+              <div className="lg:self-center">
+                <Step at={4}>
+                  <IntroRun waiting={intro?.on === true} />
+                </Step>
+              </div>
+            ) : (
+              // The homepage (band, since 1 Dec 2026) and the film version: the
+              // intro film in the wheel's old place, level with the middle of
+              // the description. It holds its first frame until the opening is
+              // over, then plays on its own.
+              <div className="lg:self-center">
+                <Step at={4}>
+                  <OverviewFilm waiting={intro?.on === true} />
+                </Step>
+              </div>
+            )}
           </div>
         ) : (
           <Description />
         )}
-        {overview !== 'band' && (
+        {overview !== 'band' && overview !== 'film' && overview !== 'run' && (
           <Step at={5.4}>
             <ContactButtons />
           </Step>
