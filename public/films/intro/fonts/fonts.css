@@ -3,3 +3,6 @@
 @font-face { font-family: 'Spartan'; src: url(LeagueSpartan.ttf) format('truetype'); font-weight: 100 900; font-display: block; }
 @font-face { font-family: 'Mulish'; src: url(Mulish.ttf) format('truetype'); font-weight: 200 1000; font-display: block; }
 @font-face { font-family: 'Plex'; src: url(IBMPlexMono.ttf) format('truetype'); font-weight: 500; font-display: block; }
+/* Yuyu (SIL OFL 1.1, OFL-yuyu.txt), the Latin part of its one weight: the hand the scroll story's soft caption cards are
+   lettered in. Only that option asks for it (cards=soft), so no other page downloads the file. */
+@font-face { font-family: 'Yuyu'; src: url(Yuyu.ttf) format('truetype'); font-weight: 400; font-display: block; }

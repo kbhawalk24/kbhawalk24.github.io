@@ -584,7 +584,11 @@ export function CatalogHero({
           transition={settle(0.5, 0.6)}
           // On the scroll story the row sits close under the name (her note, 1 Dec 2026: "maybe reduce the size in between
           // the name and the tabs").
-          className={`-mx-6 ${links ? 'mt-1.5' : 'mt-6'} overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:px-0`}
+          // The row scrolls sideways on a phone and never up or down (3 Dec 2026, "fix these lines under the overview
+          // part"): the packet's dot hangs 2.5px under the rule, which made this wrapper scroll 3px when the wheel turned
+          // over the tabs, and that brought a clipped underline of the open tab into view. The 3px of padding holds the
+          // dot, so there is nothing to scroll to; the margin gives the 3px back to the page.
+          className={`-mx-6 ${links ? 'mt-1.5' : 'mt-6'} -mb-[3px] overflow-x-auto overflow-y-hidden px-6 pb-[3px] [scrollbar-width:none] md:mx-0 md:px-0`}
         >
           <div className="relative flex w-max min-w-full gap-5 font-sans text-[15px] sm:gap-7">
             {/* The rule under the tabs draws in from the left, and one packet
@@ -622,8 +626,10 @@ export function CatalogHero({
                   onClick={() => onTab(t.id)}
                   {...event('nav', { item: t.label })}
                   className={`inline-flex min-h-11 items-center whitespace-nowrap font-semibold transition-colors duration-150 ${
+                    // The open tab is marked by its colour alone. It carried a 2px underline as a shadow under the
+                    // row, which the wrapper clipped, so it showed only when the row had scrolled inside it (above).
                     active
-                      ? 'text-accent-brand shadow-[0_2px_0_var(--accent-brand)]'
+                      ? 'text-accent-brand'
                       : 'text-muted-foreground hover:text-foreground active:text-accent-brand'
                   }`}
                 >

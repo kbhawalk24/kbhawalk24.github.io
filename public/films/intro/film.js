@@ -628,10 +628,12 @@ function flat(ctx, hx, side, u, ch) {
   ctx.save(); ctx.translate(hx + side * w / 2, lerp(620, 600, u)); ctx.scale(Math.max(0.05, Math.cos(a)), lerp(1, 1.1, u));
   brace(ctx, ch, 0, 0, 460, BLUE); ctx.restore();
 }
-// The app her Java becomes, shared with the scroll story (story.js draws it on the runner's set). o.ph: the phone
-// {x, y, w, h}; o.code: where the typed lines start, [x, y, line height]; o.label: where the HCI label sits;
-// o.lines === false leaves out the lines in flight, for hciLines to draw over her (the film, where she stands close).
-// th: "HCI", when she taps; tu: "and", when the braces open.
+// The app her Java becomes. o.ph: the phone {x, y, w, h}; o.code: where the typed lines start, [x, y, line height];
+// o.label: where the HCI label sits; o.lines === false leaves out the lines in flight, for hciLines to draw over her
+// (the film, where she stands close). th: "HCI", when she taps; tu: "and", when the braces open.
+// The scroll story drew it too until 4 Dec 2026, when she wrote: "I also want different visual for developer and
+// masters in hci, and they need to be different sections on the same panel and not one transforming to another."
+// Its level is two sections of its own since then (story.js, level 2), and this app is the film's alone.
 const CODE_F = '500 34px Plex';
 const hciTap = ph => [ph.x + ph.w - 64, ph.y + ph.h - 56];   // where she taps its button
 function hciApp(ctx, T, th, tu, o) {
@@ -1446,15 +1448,30 @@ function hourglass(ctx, x, y, T, t0, t1) {
   shape(ctx, rrect(-96, 122, 192, 20, 6), { fill: BLUE, line: 3, seed: 1543, grain: 0.15 });
   ctx.restore();
 }
-function s8(ctx, T) {
+// In the scroll story this scene is the whole of the Collections' slide since 4 Dec 2026 (her note: "we can remove
+// the part which says my team designed the experience but instead say that i architected collections which in turn was
+// instrumental in improving accuracy ... also remove those visuals and combine these to be one slide"). The story
+// passes its own times, o: t80, the 80% and its ten queries (at x80, y80), which stay; tc, the Collections come up;
+// tfill, their rows fill in; ta, the agent's window; ttr, they slot into its context; t99, its accuracy. The film and
+// the runner pass nothing and draw it at the film's cues, as before.
+function reuse80(ctx, T, t80, x, y) {   // eight in ten: ten queries, eight of them going back to a source people already use
+  popAt(ctx, pop(T, t80 + 0.1), x, y, () => readout(ctx, T, -99, '80%', 'Reuse known sources', x, y, { px: 50, lpx: 22, gap: 40 }));
+  for (let q = 0; q < 10; q++) {
+    const qx = x - 114 + (q % 5) * 48, qy = y + 80 + Math.floor(q / 5) * 48, kq = pop(T, t80 + 0.2 + q * 0.03);
+    if (kq > 0.001) popAt(ctx, kq, qx + 18, qy + 18, () => ui(ctx, rrect(qx, qy, 36, 36, 8), q < 8 && T >= t80 + 0.55 + q * 0.07 ? BLUE : PAPER, 2.2, 2600 + q));
+  }
+}
+function s8(ctx, T, o) {
   stage(ctx);
-  const tcol = C('s8.collections'), ttr = C('s8.trusted'), t99 = C('s8.improve'), f = Math.floor(T * 12 + 1e-6), tc = tcol + 0.35;
+  const f = Math.floor(T * 12 + 1e-6), tc = o ? o.tc : C('s8.collections') + 0.35, ta = o ? o.ta : tc + 0.15,
+    ttr = o ? o.ttr : C('s8.trusted'), t99 = o ? o.t99 : C('s8.improve');
   spot(ctx, 470, 300, 1);
   // in the film the agent and its Collections stand nearer her desk, where her tuning stood until 1 Dec 2026 (the
   // runner and the scroll story draw this scene as a set, at its old place)
   ctx.save(); if (!SET) ctx.translate(-260, 0);
+  if (o && o.t80 != null) reuse80(ctx, T, o.t80, o.x80, o.y80);
   // ---- the agent: its context slots, a question, and answers that are noise until it has trusted context
-  const ka = pop(T, tc + 0.15, 0.3);
+  const ka = pop(T, ta, 0.3);
   if (ka > 0) popAt(ctx, ka, AG.x + AG.w / 2, AG.y + AG.h / 2, () => {
     win(ctx, AG.x, AG.y, AG.w, AG.h, { title: 'AI AGENT', seed: 1570 });
     sparkle(ctx, AG.x + AG.w - 168, AG.y + 25, 11, { fill: BLUE });
@@ -1488,7 +1505,9 @@ function s8(ctx, T) {
   DOM.ys.forEach((dy, c) => {
     const k = pop(T, tc + c * 0.1); if (k <= 0) return;
     const x = lerp(DOM.x, SLOTS[c], flyIn), y = lerp(dy, SLOT_Y, flyIn) - Math.sin(Math.PI * flyIn) * 70, s = lerp(1, 0.7, flyIn);
-    popAt(ctx, k, x + DOM.w * s / 2, y + DOM.h * s / 2, () => collectionCard(ctx, T, x, y, s, [3, 2, 3][c], 1550 + c * 10, 1));
+    // the story's: each comes up empty and its rows fill in, as she curates it
+    const rows = o && o.tfill != null ? Math.min([3, 2, 3][c], Math.round(3 * eo(seg(T, o.tfill + c * 0.12, o.tfill + 0.6 + c * 0.12)))) : [3, 2, 3][c];
+    popAt(ctx, k, x + DOM.w * s / 2, y + DOM.h * s / 2, () => collectionCard(ctx, T, x, y, s, rows, 1550 + c * 10, 1));
   });
   popAt(ctx, pop(T, tc) * gone(T, ttr + 0.1, 0.2), DOM.x + DOM.w / 2, 130, () => mono(ctx, 'COLLECTIONS', DOM.x + DOM.w / 2, 136, { px: 16, fill: GRAPH }));
   readout(ctx, T, t99, '99%+', 'Answer accuracy', AG.x + AG.w / 2, AG.y + AG.h + 66, { px: 50, lpx: 22, gap: 38 });

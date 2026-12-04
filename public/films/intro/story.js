@@ -7,15 +7,16 @@
 // some fun with the lyaout and positioning of it". She saw the first stretch (who she is to 605) and said "love it, build
 // the rest as i sleep".
 // So the story takes the whole screen, and the scroll drives it. The film's ten parts are levels, one under the next,
-// each its own set (the first four are the runner's, the rest the film's own scenes drawn as sets). She is inside each
-// one: she waves, points at what comes up, pulls the knot of hand-offs taut, types the Java, turns the television on
-// with a remote, pushes the costly commercial tool off the stage, rides her two promotions up as risers, throws the key
-// that opens decryption access, types at her desk as a player-coach, points at the Collections as they give the agent its
-// context, and points out what she brings
-// next. Between levels she drops through a trap in the floor, or rides a platform down (on her risers, then at her
-// desk). The words are the film's caption cards, word for word, each hung where it plays: flown in on two lines, hung
-// under the floor on chains, tied to the knot as a tag, run in along a wire, raised through the floor, unrolled from a
-// rod, rolled along the strategy line on wheels, carried in on a belt, taped up, dropped on a bungee, drafted.
+// each its own set (the first two are the runner's, the third the story's own, the fourth the runner's with one change,
+// the rest the film's own scenes drawn as sets). She is inside each one: she waves, points at what comes up, pulls the
+// knot of hand-offs taut, types a back end into being and jumps to stick the last note on the board of her master's in
+// HCI, turns the television on with a remote, pushes the costly commercial tool off the stage, rides her two
+// promotions up as risers, throws the key that opens decryption access, types at her desk as a player-coach, points at
+// the Collections as they give the agent its context, and points out what she brings next. Between levels she drops
+// through a trap in the floor, or rides a platform down (on her risers, then at her desk). The words are the film's
+// caption cards, word for word, each hung where it plays: flown in on two lines, hung under the floor on chains, tied
+// to the knot as a tag, run in along a wire, raised through the floor, unrolled from a rod, rolled along the strategy
+// line on wheels, carried in on a belt, taped up, dropped on a bungee, drafted.
 //
 // Her notes on the whole of it (1 Dec 2026): "can you add some affordance to show that it can be scrolled through and
 // how much is left? Also, maybe leave only key interactions to scroll the rest can be auto loaded and user doesn't have
@@ -29,12 +30,27 @@
 // stops at plays through, and between stops the way down follows the scroll. Each level's scene runs at the film's
 // times (T) as tau passes through it. A card's own movements (coming in, a swing, turning over for the next sentence)
 // run on the real clock once the story reaches it, so no card is left half way in.
+//
+// Her notes of 4 Dec 2026, made here only (the film and the runner keep their words and pictures). Of the cards "One
+// example: 80% of queries ... and my team designed the experience." and "Later, Collections gave our next data agent
+// the trusted context ...": "I think we can make this even more consice, we can remove the part which says my team
+// designed the experience but instead say that i architected collections which in turn was instrumental in improving
+// accuracy. we can skip the part where my team designed it, it downplays that, also remove those visuals and combine
+// these to be one slide." So the player-coach part ends at the roadmap, her designers finishing the Collections are
+// out, and the part after it is the one slide: the 80%, the Collections, the agent and its accuracy, under one card.
+// And of how she got here: "I also want different visual for developer and masters in hci, and they need to be
+// different sections on the same panel and not one transforming to another." So that level is two sections side by
+// side (set3, below), where her Java had flown into a phone and become an app. They were first an editor with its
+// server, and a prototype on a phone; asked whether those were the pictures she wanted, she answered "Show me
+// options", and of eight mockups picked two: "do option 1 and option 7" (services on a message bus with a database; a
+// board of wireframes and notes on an easel).
 import { ink, shape, plane, ellipse, rect, rrect, path, star, sparkle, text, measure, hash, clamp, lerp, seg, ss, eo, eio,
   back, TAU, setClock, dashed, xform } from './engine/toon.js';
 import { drawOwner, legDepth, rig, LOOKS } from './engine/chars.js';
 import { FLOOR, INK, PAPER, BLUE, SKY, MARGIN, GRAPH, RULE, CAPS, C, st, tw, pop, popAt, ui, flatP, pill, hair, ik, mono,
-  layout, drawLayout, hciApp, hciTap, television, productCard, P4, C4, asSet, s5, sLead, s6w, sCoach, s8, s9, crate } from './film.js';
-import { SETS, hciWith } from './run.js';
+  layout, drawLayout, television, productCard, P4, C4, asSet, s5, sLead, s6w, sCoach, s8, s9, crate,
+  dotAt, database, FAR } from './film.js';
+import { SETS } from './run.js';
 
 const HS = 0.5;                                   // her size on the story's stage
 const BX0 = 120, BX1 = 1890, BY0 = -40, BY1 = 1070;   // a level's frame, in its own units: what a wide window shows
@@ -42,19 +58,65 @@ const BW = BX1 - BX0, BH = BY1 - BY0, BCX = (BX0 + BX1) / 2, BCY = (BY0 + BY1) /
 const NARROW = 700, PHONE_W = 1150;               // under 700 CSS px across, the window shows 1150 units and follows her
 const STRIDE = 210;                               // how far her jog's two strides carry her
 const HIP = LOOKS[3].hip;                         // her hips, about which a lean tips her
-const KX = 330, KB = 1385;                        // level 1's knot of cable, and level 2's keyboard on its stand
+const KX = 330;                                   // level 1's knot of cable
+// Level 2, how she got here, in two sections (her note, 4 Dec 2026: "I also want different visual for developer and
+// masters in hci, and they need to be different sections on the same panel and not one transforming to another").
+// They were first built as an editor with the server it runs on, and a prototype on a phone. Asked whether those were
+// the pictures she wanted, she answered "Show me options", and of eight mockups, four for each section, picked two:
+// "do option 1 and option 7". So, on the left, the back-end engineer: three services on a message bus with a database
+// under it, which come up piece by piece as she types at a keyboard, and then run. On the right, her master's in HCI:
+// a board on an easel with a user flow worked out on it, three screens joined by arrows over four notes, the last of
+// which she jumps to stick on; and her degree on the wall. A drafted line stands between the two, and nothing passes
+// from one to the other: she jogs across. The level keeps its own clock (T2), in the story's own seconds, counted
+// from where the film's part begins.
+const AX = 880, KB = AX - 75;                     // where she types, and her keyboard on its stand
+// (the back end stands clear of x 740, where a narrow window's view of the right section begins)
+const SV = { x: [182, 368, 554], y: 326, w: 164, h: 100 };   // the three services
+const BUS = { x0: 174, x1: 726, y: 492 };         // the message bus under them
+const NODE = SV.x.map(x => x + SV.w / 2);         // where each service's line meets the bus
+const GAP = NODE[1] - NODE[0];                    // how far apart they are: the messages run that far apart too
+const DB = { x: 450, y: 668, k: 0.62, top: 606 }; // the database under the bus (the film's, smaller)
+const DIV = 1065;                                 // the line between the two sections
+const BD = { x: 1112, y: 318, w: 376, h: 300 };   // the board on its easel
+const WF = [26, 152, 278].map(d => BD.x + d), WFY = BD.y + 48, WFW = 72, WFH = 122;   // the three screens of its flow
+// its four notes: each one's middle, and its tilt. The last is the one she sticks on
+const NOTES = [[28, 196, -0.06], [116, 206, 0.05], [204, 194, -0.03], [292, 208, 0.07]].map(([x, y, a]) => [BD.x + x + 32, BD.y + y + 32, a]);
+const HX = 1542, JUMP = 56;                       // where she stands to stick it on, and how high she jumps to
+const SHOW = [WF[2] + WFW / 2 + 14, WFY + WFH / 2 + 3];   // where she points once the flow is done
+const DEG = { x: 1512, y: 322, w: 168, h: 122 };  // her degree
+const B2 = st(2);
+const T2 = { code: B2 + 0.3 };                    // she starts typing: the bus is drafted, the services come up, then the database
+T2.run = T2.code + 2.1;                           // it runs: each service's light comes on, and a message from each is on the bus
+T2.go = T2.run + 1.25;                            // she leaves the keyboard
+T2.easel = T2.go + 0.1;                           // she turns to go: the board comes up on its easel across the line, and three notes go on it
+T2.board = T2.go + 2.1;                           // she is at the board, a fourth note in her hand
+T2.slap = T2.board + 0.72;                        // the top of her jump: she sticks it on
+T2.flow = T2.board + 1.3;                         // the flow is drafted: a screen, an arrow, the next
+T2.back = T2.board + 1.5;                         // she steps back to where the trap is
+T2.tick = T2.flow + 1.6;                          // its last screen is ticked
+T2.degree = T2.tick + 0.5;                        // her degree is hung
+T2.end = T2.degree + 1.0;
+// the messages' pace along the bus (about 146 units a second): set so that, when the part has played out, each has
+// come to rest 44 past a service's line (they set off 30 past it), as in the mockup she picked
+const MV = (6 * GAP + 14) / (T2.end - T2.run);
+// Level 8, the Collections' slide, keeps its own times too (Q8, passed to the film's scene): the 80% and its ten
+// queries, the Collections coming up and their rows filling, the agent's window, the Collections slotting into its
+// context, and its accuracy. Her note, 4 Dec 2026: "we can remove the part which says my team designed the experience
+// but instead say that i architected collections which in turn was instrumental in improving accuracy. we can skip the
+// part where my team designed it, it downplays that, also remove those visuals and combine these to be one slide."
+const B8 = st(8), Q8 = { t80: B8 + 0.4, x80: 900, y80: 320, tc: B8 + 2.2, tfill: B8 + 2.7, ta: B8 + 3.9, ttr: B8 + 4.7, t99: B8 + 6.5 };
 const CLICK = C('s4.lens') - 0.8, TV_ON = CLICK + 0.36;   // level 3: she clicks the remote, and the set comes on
 const RX = 330;                                   // levels 5 to 8: where she stands on her risers, and at her desk
 const STEPH = 40, STEPW = [260, 200];             // her two risers, Principal and Design Manager, at her size
 // each level's way down to the next: a trap she drops through, or an opening a platform carries her down through (lift)
-const TRAP = [{ x: 1500, w: 144 }, { x: 1460, w: 144 }, { x: 1600, w: 144 }, { x: 1600, w: 144 }, { x: 330, w: 144 },
+const TRAP = [{ x: 1500, w: 144 }, { x: AX, w: 144 }, { x: 1600, w: 144 }, { x: 1600, w: 144 }, { x: 330, w: 144 },
   { x: RX, w: 290, lift: true }, { x: RX, w: 290, lift: true }, { x: 410, w: 310, lift: true }, { x: 720, w: 144 }, null];
 const LIFT = { lift: true, dlift: true };
 
 // The film's later scenes, drawn as sets (asSet in film.js: without the stage, the lights, her, her risers or her desk):
 // each scale k, and where its top left corner lands (on the floor's line unless y is given)
 const FS = { 4: { f: s5, k: 0.86, x: 330 }, 5: { f: sLead, k: 0.84, x: 380 }, 6: { f: s6w, k: 0.92, x: 600, y: 16 },
-  7: { f: sCoach, k: 0.9, x: 160 }, 8: { f: s8, k: 0.92, x: 100 }, 9: { f: s9, k: 1, x: -40 } };
+  7: { f: sCoach, k: 0.9, x: 160 }, 8: { f: (ctx, T) => s8(ctx, T, Q8), k: 0.92, x: 100 }, 9: { f: s9, k: 1, x: -40 } };
 Object.values(FS).forEach(s => { if (s.y == null) s.y = FLOOR * (1 - s.k); });
 const pt = (L, X, Y) => [FS[L].x + FS[L].k * X, FS[L].y + FS[L].k * Y];   // a point of a film scene, in its level
 const filmSet = L => (ctx, T) => {
@@ -100,15 +162,21 @@ const SEG = [
   { act: 'grab', L: 1, d: 2.6, T: [C('s2.joined') - 0.45, C('s2.snap') - 0.3], x: 560, focus: 700 },
   { act: 'pull', L: 1, d: 1.4, T: [C('s2.snap') - 0.3, C('s2.snap') + 0.3], x: [560, 640], focus: 760 },
   { act: 'seconds', L: 1, d: 1.6, T: [C('s2.snap') + 0.3, C('s2.seconds') + 0.65], x: 640, focus: 920 },
-  { act: 'walk', L: 1, d: 2.6, T: [C('s2.seconds') + 0.65, st(2) - 0.08], x: [640, 1460] },
-  { act: 'drop', L: 1, d: 1.6, T: [st(2) - 0.08, st(2) - 1e-3], x: 1460 },
-  // 2. How she got here. She types the Java at a keyboard that comes up out of the floor; the braces open like two
-  // flats, she throws her arms up, her lines fly into a phone and become an app, and she taps its button
-  { act: 'type', L: 2, d: 3.6, T: [st(2), C('s3.unfold') - 0.08], x: 1460, focus: 1250 },
-  { act: 'tada', L: 2, d: 1.8, T: [C('s3.unfold') - 0.08, C('s3.hci') - 0.4], x: 1460, focus: 1250 },
-  { act: 'hci', L: 2, d: 2.4, T: [C('s3.hci') - 0.4, st(3) - 0.55], x: 1460, focus: 1300 },
-  { act: 'walk', L: 2, d: 1.2, T: [st(3) - 0.55, st(3) - 0.1], x: [1460, 1600] },
-  { act: 'drop', L: 2, d: 1.6, T: [st(3) - 0.1, st(3) - 1e-3], x: 1600 },
+  { act: 'walk', L: 1, d: 1.2, T: [C('s2.seconds') + 0.65, st(2) - 0.08], x: [640, AX] },
+  { act: 'drop', L: 1, d: 1.6, T: [st(2) - 0.08, st(2) - 1e-3], x: AX },
+  // 2. How she got here, in two sections (4 Dec 2026; until then the Java she typed between two braces flew into a
+  // phone and became the app). She lands at the keyboard of the left one, the back-end engineer's, and types: a
+  // message bus is drafted, three services come up on it and a database under it, and it runs, messages passing
+  // along the bus, and she points at it. She jogs across to the right one, her master's in HCI, where a board has
+  // come up on its easel with three notes on it; she jumps and sticks on a fourth, steps back, and follows the flow
+  // along as its three screens are drafted, an arrow from each to the next; her degree is hung, and she cheers. The
+  // level's times run at the story's own pace (each act's T is as long as its d), so what loops in it keeps time
+  { act: 'code', L: 2, d: T2.go - B2, T: [B2, T2.go], x: AX, focus: 600, look: 695 },
+  { act: 'walk', L: 2, d: T2.board - T2.go, T: [T2.go, T2.board], x: [AX, HX] },
+  { act: 'post', L: 2, d: T2.back - T2.board, T: [T2.board, T2.back], x: HX, focus: 1400, look: 1315 },
+  { act: 'walk', L: 2, d: 0.6, T: [T2.back, T2.back + 0.6], x: [HX, 1600] },
+  { act: 'flow', L: 2, d: T2.end - T2.back - 0.6, T: [T2.back + 0.6, T2.end], x: 1600, focus: 1400, look: 1315 },
+  { act: 'drop', L: 2, d: 1.6, T: [T2.end, T2.end + 0.05], x: 1600 },
   // 3. 605. She turns the television on with a remote; its viewing data streams into the three products, the beam
   // goes over her head, and she cheers as the revenue etches in
   { act: 'remote', L: 3, d: 3.6, T: [st(3), C('s4.lens') + 0.5], x: 1600, focus: 1120 },
@@ -149,27 +217,27 @@ const SEG = [
   { act: 'tax', L: 6, d: 3.0, T: [C('s6.decrypt') + 0.7, C('s6.tax') + 0.9], x: RX, focus: 1100, look: 1400 },
   { act: 'lift', L: 6, d: 2.0, T: [C('s6.tax') + 0.9, st(7) - 1e-3], x: RX },
   // 7. Hands-on, as a player-coach. Her risers sink into the floor on "hands-on" and her desk comes up on
-  // "player-coach"; she types while the research windows fill and the roadmap fills; points at the 80% and at the
-  // Collections, opens a hand to her designers, and rides down at her desk, still typing
+  // "player-coach"; she types while the research windows fill and the roadmap fills, and rides down at her desk, still
+  // typing. The part ends there since 4 Dec 2026: its example, Collections, is the next slide, and her designers
+  // finishing the Collections are out ("we can skip the part where my team designed it ... also remove those visuals").
+  // The scene's time stops short of "One example", so none of that is drawn
   { act: 'sink', L: 7, d: 1.8, T: [st(7), C('pc.hands') + 0.5], x: RX, focus: 600 },
   { act: 'desk', L: 7, d: 1.4, T: [C('pc.hands') + 0.5, C('pc.coach') + 0.45], x: RX, focus: 600 },
-  { act: 'type', L: 7, d: 6.0, T: [C('pc.coach') + 0.45, C('pc.slack') + 0.6], x: RX, focus: 900, look: T => T >= C('pc.pooled') - 0.3 ? 1240 : null },
-  { act: 'example', L: 7, d: 2.2, T: [C('pc.slack') + 0.6, C('ds.architected') - 0.2], x: RX, focus: 800, look: 900 },
-  { act: 'collections', L: 7, d: 2.4, T: [C('ds.architected') - 0.2, C('ds.team') - 0.1], x: RX, focus: 1000, look: 1400 },
-  { act: 'team', L: 7, d: 2.0, T: [C('ds.team') - 0.1, C('ds.experience') + 0.6], x: RX, focus: 900, look: 1250 },
-  { act: 'dlift', L: 7, d: 2.0, T: [C('ds.experience') + 0.6, st(8) - 1e-3], x: RX },
-  // 8. The agent, later. Her note (1 Dec 2026): "I think we can make the end very crisp, just flow from this to say that
-  // collections later drove precision of the data agent. no need to inlcude i turned agnets precision since that
-  // soudns a bit abrupt". So she no longer tunes it: the Collections come up, she points at them, then at the agent as
-  // they slot in and its answers settle, and cheers at 99%; her desk sinks away and she jogs to the last trap. The film
-  // took the same sentence the same day. (Was: she tuned it at her desk as the results turned relevant, then pointed at
-  // the agent as the Collections gave it context, types again, cheers at 99%; her desk sinks away and she jogs to the
-  // last trap
-  { act: 'context', L: 8, d: 3.4, T: [C('s8.collections') + 0.25, C('s8.trusted') + 1.4], x: RX, focus: 1000, look: 1300 },
-  { act: 'win99', L: 8, d: 1.6, T: [C('s8.trusted') + 1.4, C('s8.improve') + 0.5], x: RX, focus: 1000, look: 1400 },
-  { act: 'away', L: 8, d: 1.2, T: [C('s8.improve') + 0.5, C('s8.improve') + 0.75], x: RX, focus: 600 },
-  { act: 'walk', L: 8, d: 1.4, T: [C('s8.improve') + 0.75, st(9) - 0.28], x: [RX, 720] },
-  { act: 'drop', L: 8, d: 1.6, T: [st(9) - 0.28, st(9) - 1e-3], x: 720 },
+  { act: 'type', L: 7, d: 6.2, T: [C('pc.coach') + 0.45, C('ds.example') - 0.08], x: RX, focus: 900, look: T => T >= C('pc.pooled') - 0.3 ? 1240 : null },
+  { act: 'dlift', L: 7, d: 2.0, T: [C('ds.example') - 0.08, C('ds.example') - 0.03], x: RX },
+  // 8. Collections, the example, and what they did for the agent: one slide since 4 Dec 2026 ("combine these to be one
+  // slide"), where it was the end of the part above and a part of its own (the agent, later). Still at her desk, she
+  // points at the 80% as eight of ten queries fill in, at the Collections as they come up and their rows fill, then at
+  // the agent as they slot into its context and its answers settle, and cheers at 99%; her desk sinks away and she
+  // jogs to the last trap
+  { act: 'reuse', L: 8, d: 2.6, T: [B8, Q8.tc - 0.25], x: RX, focus: 800, look: 695 },
+  { act: 'curated', L: 8, d: 2.4, T: [Q8.tc - 0.25, Q8.ta - 0.15], x: RX, focus: 1000, look: 1150 },
+  { act: 'context', L: 8, d: 3.2, T: [Q8.ta - 0.15, Q8.t99 - 0.3], x: RX, focus: 1000, look: 1315 },
+  { act: 'win99', L: 8, d: 1.6, T: [Q8.t99 - 0.3, Q8.t99 + 0.9], x: RX, focus: 1000, look: 1315 },
+  { act: 'away', L: 8, d: 1.2, T: [Q8.t99 + 0.9, Q8.t99 + 1.15], x: RX, focus: 600 },
+  { act: 'walk', L: 8, d: 1.4, T: [Q8.t99 + 1.15, Q8.t99 + 1.5], x: [RX, 720] },
+  // (a narrow window, while she waits at the trap: her, the 80% and the agent with its accuracy, all three)
+  { act: 'drop', L: 8, d: 1.6, T: [Q8.t99 + 1.5, Q8.t99 + 1.6], x: 720, look: T => T <= Q8.t99 + 1.5 + 1e-6 ? 1240 : null },
   // 9. What's next. She points up at the drafting rule on "Next", at each plumb line's picture as it drops, and waves
   { act: 'next', L: 9, d: 3.4, T: [st(9), C('s9.systems') - 0.4], x: 720, focus: 1100, look: 1235 },
   { act: 'plumb', L: 9, d: 2.4, T: [C('s9.systems') - 0.4, C('s9.problem') - 0.4], x: 720, focus: 960, n: 0, look: 1235 },
@@ -190,7 +258,7 @@ const levelT = (L, tau) => { const { j, u } = at(tau), g = SEG[j]; return g.L ==
 const tauOf = (L, T) => { for (const g of SEG) if (g.L === L && T <= g.T[1]) return g.t0 + g.d * clamp((T - g.T[0]) / (g.T[1] - g.T[0])); return TOTAL; };
 const snapEnd = tau => { for (const g of SEG) if (tau <= g.t0 + g.d + 1e-6) return g.t0 + g.d; return TOTAL; };
 const exitOf = L => SEG.find(g => g.L === L && (g.act === 'drop' || LIFT[g.act]));
-const LEVELS = [SETS[0], SETS[1], SETS[2], set4, filmSet(4), filmSet(5), filmSet(6), filmSet(7), filmSet(8), filmSet(9)];
+const LEVELS = [SETS[0], SETS[1], set3, set4, filmSet(4), filmSet(5), filmSet(6), filmSet(7), filmSet(8), filmSet(9)];
 // Each level is a part. START: where she lands in it; REST: where she waits at its way down, the part played out (the
 // last part's is the end of the story). Between a part's REST and the next one's START is her way down.
 const NP = LEVELS.length, START = [], REST = [];
@@ -204,6 +272,8 @@ export const PARTS = NP;
 // own way. Cards that share a slot share one place: where they hang, the next turns the card over; on the belt, the
 // next rides in as the last rides out; taped up, the next goes on over the last. Each shows from its sentence's film
 // time until the next sentence, or until she leaves the level (the last stays).
+const COLLECTIONS = 'One example: 80% of queries reuse known sources, so I architected Collections, curated data domains, '
+  + "which in turn were instrumental in improving our next data agent's accuracy.";
 const CARD = [
   // who she is: flown in on two lines, over her shoulder; turned over for the second sentence
   { line: 0, L: 0, x: 495, y: 205, maxW: 560, how: 'ropes', slot: 'a' },
@@ -213,8 +283,8 @@ const CARD = [
   // how long it took: a tag on a string tied to the knot, turned over as the knot pulls taut
   { line: 3, L: 1, x: 300, y: 462, maxW: 260, px: 30, how: 'tag', slot: 'b' },
   { line: 4, L: 1, x: 300, y: 462, maxW: 260, px: 30, how: 'tag', slot: 'b', until: 'exit' },
-  // how she got here: run in along a wire across the top of the set
-  { line: 5, L: 2, x: 1140, y: 150, maxW: 880, how: 'wire', until: 'exit' },
+  // how she got here: run in along a wire across the top of the set, over the line between its two sections
+  { line: 5, L: 2, x: DIV, y: 150, maxW: 880, how: 'wire', at: [B2 + 0.3, 0], until: 'exit' },
   // 605: raised through the floor on a stage lift's two rods, to stand clear of it
   { line: 6, L: 3, x: 930, y: 657, maxW: 1000, how: 'rise', until: 'exit' },
   // the catalog: a banner on a rod, lowered from the flies and unrolled over the set, two lines across
@@ -232,10 +302,12 @@ const CARD = [
   { line: 15, L: 6, x: 1005, y: 0, maxW: 1300, how: 'conveyor', slot: 'e', until: 'exit' },
   // hands-on: slapped up on the wall over her desk with tape, each over the last, like notes
   { line: 16, L: 7, x: 430, y: 196, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.03 },
-  { line: 17, L: 7, x: 444, y: 204, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: 0.022 },
-  { line: 18, L: 7, x: 436, y: 214, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: -0.024, until: 'exit' },
-  // the agent: dropped from the flies on a coiled cord, and bouncing
-  { line: 19, L: 8, x: 640, y: 60, maxW: 1000, px: 38, how: 'bungee', until: 'exit' },
+  { line: 17, L: 7, x: 444, y: 204, maxW: 560, px: 34, how: 'tape', slot: 'f', own: true, tilt: 0.022, until: 'exit' },
+  // Collections and the agent: dropped from the flies on a coiled cord, and bouncing. The story's own sentence (4 Dec
+  // 2026), in place of the film's two: its "One example" with "and my team designed the experience" taken out, and
+  // "which in turn was instrumental in improving accuracy" in her words, where the film has a sentence of its own
+  // about the agent. "our next data agent": Data Copilot, earlier in the story, is Intuit's first
+  { line: 19, L: 8, x: 600, y: 60, maxW: 1000, px: 38, how: 'bungee', until: 'exit', at: [Q8.t80 - 0.3, 0], text: COLLECTIONS },
   // what's next: drafted first, construction lines past its corners, then inked in, under the floor
   { line: 20, L: 9, x: 1005, y: 950, maxW: 1200, how: 'drafted', slot: 'h' },
   { line: 21, L: 9, x: 1005, y: 950, maxW: 1200, how: 'drafted', slot: 'h', until: 'end' },
@@ -250,17 +322,44 @@ CARD.forEach(c => {
 /** The story's words, for the page: every sentence of its cards, in order. */
 export const LINES = CARD.map(cardText);
 
-export function createStory({ reduce = false } = {}) {
-  hciWith(app);   // her HCI is an app she taps, in place of the runner's person in lines (above, at level 2)
+export function createStory({ reduce = false, cards = '', poster = false } = {}) {
+  SOFT = LOOK[cards] ? cards : '';   // the caption cards drawn softer, where the page asks for it (the soft cards, below)
   const S = { reduce, p: 0, s: NaN, top: 0, vh: 0, cw: 2, ch: 2, dpr: 1, played: false, playAt: -1e9, force: null,
     clk: 0, tau: 0, T: LEVELS.map((_, i) => FIRST[i]), D: 1200, cam: null, H: null, kick: -1e9, talk: 0, idleAt: 0,
     belt: 0, wait: false, waitAt: -1e9, changed: true,
     cards: CARD.map(c => ({ ...c, on: false, t: -1e9, flip: false, swap: false, g: null })) };
   S.play = () => { if (!S.played) { S.played = true; S.playAt = performance.now(); } };
+  // a poster (below, posterCam): the column of the frame its card spans and where its floor line goes, in CSS pixels
+  S.poster = poster ? { x: 0, w: 0, floor: 0 } : null; S.box = null;
+  S.frame = (x, w, floor) => { if (S.poster) { S.poster = { x, w, floor }; S.changed = true; } };
   S.size = (cw, ch, dpr) => { S.cw = cw; S.ch = ch; S.dpr = dpr; };
+  // Skipping to the projects (3 Dec 2026, "given option to skip to projects where the characters walks/jumps over to
+  // that screen", then "walk over and it can happen at anypoint in the scroll"): wherever she is, she turns the way
+  // out (tx, across this frame in CSS pixels) and comes to the first drawing of her jog by `at` (a time of day in ms),
+  // and then is off this stage: the page draws her walk over to its projects on a frame of its own (hop.js), from that
+  // same drawing. leave() answers where she stands, for that frame. back() has her here again.
+  S.leaving = null; S.gone = false;
+  S.leave = (at, tx) => {
+    const sp = spot(S); if (!sp) return null;
+    S.leaving = { at, t0: performance.timeOrigin + performance.now(), dir: Number.isFinite(tx) && tx < sp.x ? -1 : 1 };
+    S.gone = false; S.changed = true;
+    return { ...sp, dir: S.leaving.dir };
+  };
+  S.back = () => { S.leaving = null; S.gone = false; S.changed = true; };
   S.step = (dt, now) => step(S, dt, now);
   S.draw = (ctx, now) => draw(ctx, S, now);
   return S;
+}
+
+// where she stands in this frame: what her feet are on (the floor, her risers, a platform), in CSS pixels, and CSS
+// pixels to a unit of her figure; floor: that is her level's floor line, which runs the width of the window; air: she
+// is falling to the next part, with nothing under her
+function spot(S) {
+  if (!S.cam || !S.H) return null;
+  const { cam, H } = S, dpr = S.dpr, cyW = cam.l * S.D + BCY, { j, u } = at(S.tau), g = SEG[j];
+  const air = g.act === 'drop' && u >= 0.42 && u < 0.8, level = Math.round((H.base - FLOOR) / S.D);
+  return { x: ((H.P.x - cam.cx) * cam.k + S.cw / 2) / dpr, y: ((H.base - cyW) * cam.k + cam.cyS) / dpr, s: cam.k * HS / dpr,
+    air, floor: !air && !LIFT[g.act] && Math.abs(H.base - (level * S.D + FLOOR)) < 0.5 };
 }
 
 // ---------------------------------------------------------------- a tick
@@ -329,9 +428,7 @@ function step(S, dt, now) {
   const wait = S.played && G.j >= 0 && G.m === 0 && Math.abs(S.clk - REST[G.j]) <= 1e-4;
   if (wait !== S.wait) { S.wait = wait; S.waitAt = now; S.changed = true; }
   if (S.tau !== was) S.changed = true;
-  const before = S.T[2];
   LEVELS.forEach((_, i) => { S.T[i] = levelT(i, S.tau); });
-  if (!S.reduce && before < C('s3.unfold') && S.T[2] >= C('s3.unfold')) S.kick = now;   // the flats open: the wire card swings
   // the cards: which are up, and whether one gives way to the next in its slot
   const changed = [];
   S.cards.forEach((c, i) => { const on = S.played && S.tau >= c.a && S.tau < c.b; if (on !== c.on) { c.on = on; c.t = now; changed.push(i); } });
@@ -346,6 +443,13 @@ function step(S, dt, now) {
   // the belt under the wins runs while a card rides it
   if (!S.reduce && S.cards.some(c => c.how === 'conveyor' && (p => p && (p.e < 1 || p.x > 0))(phase(S, c, now)))) S.belt += dt * 640;
   spacing(S);
+  // skipping to the projects: she leaves this stage on the frame the page's own drawing of her begins (S.frameAt: the
+  // time of the frame being drawn, which the two frames share), and every frame is drawn until she has, that one
+  // included, so she is never left on it
+  if (S.leaving && !S.gone) {
+    busy = true;
+    if ((S.frameAt ?? performance.timeOrigin + now) >= S.leaving.at) { S.gone = true; S.changed = true; }
+  }
   S.H = herPose(S, now);
   return camera(S, dt) || busy;
 }
@@ -370,12 +474,14 @@ function band(S, pinned) {
 }
 // how far apart the levels are: far enough that, pinned, the window shows one level and none of the next or the last
 function spacing(S) {
+  if (S.poster) { S.D = 3000; return; }   // a poster shows one level, and its lines run up as far as its frame does
   const b = band(S, true);
   S.D = Math.max(1200, BCY + 90 + (S.ch / S.dpr - b.cy) / b.k, 1130 - BCY + b.cy / b.k);
 }
 // the level the window shows: down a level as she falls through a trap, or as her platform carries her down
 const levelAt = (g, u) => g.act === 'drop' ? g.L + eio(seg(u, 0.45, 0.88)) : LIFT[g.act] ? g.L + eio(seg(u, 0.18, 0.82)) : g.L;
 function camera(S, dt) {
+  if (S.poster) return false;   // a poster is framed as it is drawn (posterCam)
   const b = band(S, false), { j, u } = at(S.tau), g = SEG[j], dpr = S.dpr;
   let cx = BCX;
   if (b.narrow) {
@@ -397,7 +503,8 @@ function camera(S, dt) {
 
 // ---------------------------------------------------------------- drawing a frame
 function draw(ctx, S, now) {
-  if (!S.cam || !S.H) step(S, 0, now);
+  if (S.poster) { if (!S.H) step(S, 0, now); posterCam(ctx, S); }
+  else if (!S.cam || !S.H) step(S, 0, now);
   const cw = ctx.canvas.width, ch = ctx.canvas.height, cam = S.cam, k = cam.k;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
   setClock(S.reduce ? 0 : now / 1000);   // the drawing boils on the real clock, as the film's held frames do
@@ -410,9 +517,24 @@ function draw(ctx, S, now) {
     level(ctx, S, i, { x0: v.x0, x1: v.x1, y0: v.y0 - y, y1: v.y1 - y }, now);
   });
   her(ctx, S, now);
+  if (S.poster) return;   // a poster has no rail, and the page fades its lines itself
   if (cam.narrow) foot(ctx, S, now, cyW);
   else underNav(ctx, S);
   rail(ctx, S, now);
+}
+// A poster: the story's first moment, held, as a page's door into the story (2 Dec 2026). Of the homepage with the work
+// first she wrote "i like option 5 but with no border for the story playing on left", and of its mockup, "no build
+// this as option". The page gives the film a frame that runs from the window's left edge to a little past its story
+// column, names that column (x and w, across the frame) and where the floor's line goes (floor, down it), all in CSS
+// pixels, and the first card is fitted across the column with the floor on the line: the card on its two lines, her
+// under it, the ruled floor, and nothing else of the level. S.box is where the card came to rest in the frame.
+function posterCam(ctx, S) {
+  const p = S.poster, dpr = S.dpr, c = S.cards[0], W = S.cw / dpr, H = S.ch / dpr;
+  const B = geo(ctx, c, c.maxW, c.x, c.y, c.px || 40).B;
+  const w = p.w > 0 ? p.w : Math.max(120, W - 96), x = p.w > 0 ? p.x : (W - w) / 2, fl = p.floor > 0 ? p.floor : H - 24;
+  const k = w / B.w;   // CSS pixels to a unit: the card as wide as the column
+  S.cam = { k: k * dpr, cx: B.x - (x - W / 2) / k, cyS: (fl - (FLOOR - BCY) * k) * dpr, l: 0, narrow: false };
+  S.box = { x, y: fl - (FLOOR - B.y) * k, w, h: B.h * k, floor: fl };
 }
 // On a wide window, whatever reaches up past the band's top (the lines the cards hang from, a level leaving by the top
 // between parts) fades out before the site's floating nav, so no line runs up beside its words. Before the stage is
@@ -433,7 +555,7 @@ function level(ctx, S, i, v, now) {
   const T = S.T[i];
   ctx.save(); ctx.translate(0, i * S.D);
   ctx.beginPath(); ctx.rect(v.x0 - 80, 1100 - S.D, v.x1 - v.x0 + 160, S.D); ctx.clip();
-  LEVELS[i](ctx, T);
+  if (!S.poster) LEVELS[i](ctx, T);   // a poster is her, her card and the floor
   floor(ctx, S, i, v);
   if (i === 1) knot(ctx, S, T);
   if (i === 2) stand(ctx, T);
@@ -499,10 +621,163 @@ function knot(ctx, S, T) {
   ui(ctx, rrect(p[0] - 11, p[1] - 6, 22, 13, 4), PAPER, 2.2, sd + 3);
 }
 
-// ---------------------------------------------------------------- level 2: the keyboard
-// A keyboard on a stand comes up out of the floor in front of her as the code starts, and sinks back as the braces open
+// ---------------------------------------------------------------- level 2: two sections on one panel
+// The back-end engineer, on the left, and her master's in HCI, on the right, with a drafted line between them (her
+// note, 4 Dec 2026: "different sections on the same panel and not one transforming to another"). Each has its own
+// picture, which she picked from mockups ("do option 1 and option 7"), and its own label under the floor.
+const small = (ctx, s, x, y, o = {}) => mono(ctx, s, x, y, { px: 15, fill: GRAPH, track: 2, ...o });   // a label inside a picture
+function set3(ctx, T) {
+  const ud = eo(seg(T, B2 + 0.05, B2 + 0.75));   // the line between the two, drafted as she lands
+  if (ud > 0) dashed(ctx, [[DIV, 292], [DIV, lerp(292, FLOOR - 16, ud)]], 1.8, 10, 10, 0, GRAPH);
+  backend(ctx, T);
+  popAt(ctx, pop(T, B2 + 0.35), DB.x, 840, () => mono(ctx, 'JAVA BACK-END ENGINEER', DB.x, 846, {}));
+  board(ctx, T);
+  degree(ctx, T);
+  popAt(ctx, pop(T, T2.easel + 0.3), 1280, 840, () => mono(ctx, 'HCI: HUMAN-COMPUTER INTERACTION', 1280, 846, {}));
+}
+// The back end, which comes up as she types: a message bus drafted across, then three services, one after another,
+// each with its line down to the bus, then a database under it. Then it runs: each service's light comes on and it
+// puts a message on the bus, and from then on messages pass along the bus, left to right, a service apart. A
+// service's light swells as one passes under it, and each that passes the middle sends a record down to the
+// database, whose lights are busy. The words in it name its parts; nothing in it is a claim.
+function backend(ctx, T) {
+  const { x0, x1, y: by } = BUS, live = T >= T2.run, up = i => T2.code + 0.35 + i * 0.4, tdb = T2.code + 1.5;
+  // how far the messages have come since it began to run (each sets off 30 past its service's line), and how long
+  // since one last passed under a service
+  const run = MV * Math.max(0, T - T2.run), past = (30 + run) % GAP / MV;
+  NODE.forEach((cx, i) => {   // each service's line down to the bus, drawn once the service is up
+    const u = eo(seg(T, up(i) + 0.2, up(i) + 0.38));
+    if (u > 0) hair(ctx, [[cx, SV.y + SV.h], [cx, lerp(SV.y + SV.h, by - 8, u)]], 2.6, INK, 7400 + i);
+  });
+  SV.x.forEach((x, i) => {   // the services: a card each, its light off until it runs
+    const on = T >= T2.run + i * 0.12, lx = x + SV.w - 26, ly = SV.y + 26;
+    popAt(ctx, pop(T, up(i), 0.28), x + SV.w / 2, SV.y + SV.h / 2, () => {
+      flatP(ctx, rrect(x + 7, SV.y + 7, SV.w, SV.h, 14), SKY);
+      ui(ctx, rrect(x, SV.y, SV.w, SV.h, 14), PAPER, 2.8, 7403 + i);
+      text(ctx, '{ }', x + 20, SV.y + 50, { font: '500 32px Plex', fill: BLUE });
+      dotAt(ctx, lx, ly, on && past < 0.16 ? 7.6 : 6, on ? BLUE : RULE);
+      pill(ctx, x + 20, SV.y + 68, SV.w - 64, 8, GRAPH); pill(ctx, x + 20, SV.y + 82, SV.w - 96, 7, RULE);
+    });
+    const r = seg(T, T2.run + i * 0.12, T2.run + i * 0.12 + 0.45);   // its light comes on: a ring spreads from it, and is gone
+    if (r > 0 && r < 1) { ctx.save(); ctx.globalAlpha *= 1 - ss(r);
+      ink(ctx, ellipse(lx, ly, 8 + 24 * eo(r), 8 + 24 * eo(r), 24), 2.4, { closed: true, color: BLUE, taper: false, seed: 7440 + i }); ctx.restore(); }
+  });
+  // the bus: a Ledger Blue pipe with a white core, capped at each end, drafted from the left as she starts to type
+  const ub = eo(seg(T, T2.code, T2.code + 0.5));
+  if (ub > 0) {
+    const xe = lerp(x0, x1, ub);
+    ink(ctx, [[x0, by], [xe, by]], 18, { color: BLUE, taper: false, wob: 0, seed: 7410 });
+    ink(ctx, [[x0, by], [xe, by]], 5, { color: PAPER, taper: false, wob: 0, seed: 7411 });
+    ui(ctx, rrect(x0 - 7, by - 16, 14, 32, 5), BLUE, 2, 7412);
+    popAt(ctx, pop(T, T2.code + 0.46, 0.2), x1, by, () => ui(ctx, rrect(x1 - 7, by - 16, 14, 32, 5), BLUE, 2, 7413));
+  }
+  NODE.forEach((cx, i) => popAt(ctx, pop(T, up(i) + 0.34, 0.2), cx, by, () => ui(ctx, ellipse(cx, by, 9, 9, 16), PAPER, 2.6, 7414 + i)));
+  // the messages on it: one from each service as it begins to run, then a steady run, in at the left end and out at the right
+  if (live) for (let k = 0; k < 3; k++) {
+    const born = T2.run + k * 0.12, d = (NODE[0] - x0 + 30 + run + k * GAP) % (3 * GAP);
+    if (T < born || d > x1 - x0) continue;
+    envelope(ctx, x0 + d, by - 30.5, Math.min(pop(T, born, 0.22), clamp(d / 22), clamp((x1 - x0 - d) / 22)), 7420 + k * 2);
+  }
+  // the database, on its own line from the middle of the bus, and the record each message that passes sends down to it
+  const us = eo(seg(T, tdb, tdb + 0.18));
+  if (us > 0) hair(ctx, [[DB.x, by + 9], [DB.x, lerp(by + 9, DB.top, us)]], 2.6, INK, 7430);
+  popAt(ctx, pop(T, tdb + 0.12, 0.28), DB.x, DB.top, () => { ctx.save(); ctx.translate(DB.x, DB.y); ctx.scale(DB.k, DB.k); database(ctx, 0, 0, T, live); ctx.restore(); });
+  const q = (run + 30) / GAP - 1, v = q >= 0 ? (q - Math.floor(q)) * GAP / MV / 0.26 : 2;
+  if (v < 1) ui(ctx, ellipse(DB.x, lerp(by + 14, DB.top - 8, v), 6.5, 6.5, 12), PAPER, 2.2, 7431, BLUE);
+  popAt(ctx, pop(T, up(0) + 0.1), SV.x[0] + 44, 305, () => small(ctx, 'SERVICES', SV.x[0], 310, { align: 'left' }));
+  popAt(ctx, pop(T, T2.code + 0.5), x1 - 56, by + 33, () => small(ctx, 'MESSAGE BUS', x1, by + 38, { align: 'right' }));
+  popAt(ctx, pop(T, tdb + 0.3), DB.x + 136, 671, () => small(ctx, 'DATABASE', DB.x + 92, 676, { align: 'left' }));
+}
+// a message on the bus: a small letter, its flap shut
+function envelope(ctx, x, y, k, sd) {
+  popAt(ctx, k, x, y, () => {
+    ui(ctx, rrect(x - 14, y - 9.5, 28, 19, 4), PAPER, 2, sd, BLUE);
+    hair(ctx, [[x - 14, y - 9.5], [x, y + 0.5], [x + 14, y - 9.5]], 1.6, BLUE, sd + 1);
+  });
+}
+// The board of her master's, which comes up on its easel as she comes across: USER FLOW, and under it three notes that
+// go on one after another. The fourth is hers: she jumps and sticks it on (herPose, 'post'). Then the flow is worked
+// out above them: each screen drafted in blue and inked in, an arrow drawn from it to the next, and a tick on the
+// last. The screens' bars stand for words, as on the site's own drawings; nothing in it is a claim.
+function board(ctx, T) {
+  const { x, y, w, h } = BD;
+  popAt(ctx, pop(T, T2.easel, 0.32), x + w / 2, FLOOR, () => {
+    [x + 50, x + w - 50].forEach((lx, i) => hair(ctx, [[lx, y + h], [lx + (i ? 18 : -18), FLOOR]], 4.4, INK, 7800 + i));
+    flatP(ctx, rrect(x + 8, y + 8, w, h, 10), SKY); ui(ctx, rrect(x, y, w, h, 10), PAPER, 3, 7802);
+    small(ctx, 'USER FLOW', x + 20, y + 30, { align: 'left' });
+  });
+  NOTES.forEach(([nx, ny, a], i) => {
+    if (i < 3) return note(ctx, nx, ny, a, i, pop(T, T2.easel + 0.3 + i * 0.1, 0.2));
+    if (T < T2.slap) return;   // until then it is in her hand
+    note(ctx, nx, ny, a, i, 1 + 0.14 * (1 - eo(seg(T, T2.slap, T2.slap + 0.22))));
+    const r = seg(T, T2.slap, T2.slap + 0.4);   // it is on: a ring spreads from it, and is gone
+    if (r < 1) { ctx.save(); ctx.globalAlpha *= 1 - ss(r);
+      ink(ctx, ellipse(nx, ny, 36 + 26 * eo(r), 36 + 26 * eo(r), 30), 2.6, { closed: true, color: BLUE, taper: false, seed: 7828 }); ctx.restore(); }
+  });
+  WF.forEach((sx, i) => {
+    const t0 = T2.flow + i * 0.5, d = eo(seg(T, t0, t0 + 0.3)), land = ss(seg(T, t0 + 0.24, t0 + 0.46));
+    if (d > 0 && land < 1) { const R = rrect(sx, WFY, WFW, WFH, 10);   // drafted in blue,
+      ctx.save(); ctx.globalAlpha *= 1 - land;
+      ink(ctx, [...R, R[0]], 1.8, { color: BLUE, upto: d, taper: false, wob: 0.12, seed: 7830 + i, breaks: 0.03 }); ctx.restore(); }
+    if (land > 0) { ctx.save(); ctx.globalAlpha *= land; screen(ctx, T, i, sx); ctx.restore(); }   // then inked in
+    if (i < 2) flowArrow(ctx, [sx + WFW + 8, WFY + 62], [WF[i + 1] - 10, WFY + 62], eo(seg(T, t0 + 0.42, t0 + 0.66)), 7812 + i * 2);
+  });
+  const r = seg(T, T2.tick + 0.08, T2.tick + 0.55), cx = WF[2] + WFW / 2, cy = WFY + 56;   // the tick's ring
+  if (r > 0 && r < 1) { ctx.save(); ctx.globalAlpha *= 1 - ss(r);
+    ink(ctx, ellipse(cx, cy, 18 + 26 * eo(r), 18 + 26 * eo(r), 30), 2.4, { closed: true, color: BLUE, taper: false, seed: 7829 }); ctx.restore(); }
+}
+// a note on the board, or in her hand: a tilted square of Sky Wash with two or three lines on it
+function note(ctx, x, y, a, i, k = 1) {
+  if (k <= 0.001) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(k, k);
+  ui(ctx, rect(-32, -32, 64, 64), i % 2 ? FAR : SKY, 1.8, 7820 + i); pill(ctx, -22, -14, 40, 6, GRAPH); pill(ctx, -22, 0, 30, 6, RULE);
+  if (i === 1) pill(ctx, -22, 14, 36, 6, RULE);
+  ctx.restore();
+}
+// a screen of the flow: a picture and a button, a list and a button, then a tick, drawn once the flow is whole
+function screen(ctx, T, i, sx) {
+  const sy = WFY, sw = WFW, sh = WFH;
+  ui(ctx, rrect(sx, sy, sw, sh, 10), PAPER, 2.2, 7803 + i); pill(ctx, sx + 10, sy + 14, 34, 6, GRAPH);
+  if (i === 0) { flatP(ctx, rrect(sx + 10, sy + 30, sw - 20, 36, 5), SKY); pill(ctx, sx + 10, sy + 76, 40, 6, RULE); }
+  if (i === 1) [0, 1, 2].forEach(r => { flatP(ctx, rrect(sx + 10, sy + 30 + r * 20, 14, 14, 3), SKY); pill(ctx, sx + 30, sy + 34 + r * 20, 30, 6, RULE); });
+  if (i === 2) { const cx = sx + sw / 2, cy = sy + 56, ut = eo(seg(T, T2.tick, T2.tick + 0.25));
+    ui(ctx, ellipse(cx, cy, 17, 17, 20), SKY, 2, 7806, BLUE);
+    if (ut > 0) ink(ctx, [[cx - 8, cy], [cx - 2, cy + 6], [cx + 9, cy - 7]], 2.6, { color: BLUE, upto: ut, taper: false, wob: 0.06, seed: 7807, breaks: 0 }); }
+  ui(ctx, rrect(sx + 10, sy + sh - 26, sw - 20, 16, 8), i === 2 ? PAPER : BLUE, 1.8, 7808 + i, i === 2 ? INK : BLUE);
+}
+// an arrow of the flow, drawn from its tail as far as u, with its head once the line is nearly there
+function flowArrow(ctx, a, b, u, seed) {
+  if (u <= 0) return;
+  const e = [lerp(a[0], b[0], u), lerp(a[1], b[1], u)], an = Math.atan2(b[1] - a[1], b[0] - a[0]), L = 12;
+  hair(ctx, [a, e], 2.6, BLUE, seed);
+  if (u > 0.8) hair(ctx, [[e[0] - L * Math.cos(an - 0.5), e[1] - L * Math.sin(an - 0.5)], e, [e[0] - L * Math.cos(an + 0.5), e[1] - L * Math.sin(an + 0.5)]], 2.6, BLUE, seed + 1);
+}
+// her degree, hung on the wall by the board, over where she ends up: a mortarboard, two lines of lettering, and a
+// seal with its ribbons
+function degree(ctx, T) {
+  const k = pop(T, T2.degree, 0.3); if (k <= 0) return;
+  const { x, y, w, h } = DEG, cx = x + w / 2, sx = x + w - 38, sy = y + h - 30;
+  popAt(ctx, k, cx, y - 30, () => {
+    hair(ctx, [[x + 36, y + 2], [cx, y - 32], [x + w - 36, y + 2]], 2, INK, 7140);   // its string, on a nail
+    dotAt(ctx, cx, y - 32, 4.5, INK);
+    flatP(ctx, rrect(x + 7, y + 7, w, h, 8), SKY);
+    ui(ctx, rrect(x, y, w, h, 8), PAPER, 2.6, 7141);
+    ink(ctx, rrect(x + 9, y + 9, w - 18, h - 18, 4), 1.3, { closed: true, color: RULE, taper: false, wob: 0, seed: 7142 });
+    // the mortarboard: its board, its cap, and a tassel
+    const my = y + 36;
+    flatP(ctx, [[cx - 15, my + 3], [cx + 15, my + 3], [cx + 13, my + 17], [cx - 13, my + 17]], INK);
+    flatP(ctx, [[cx - 30, my], [cx, my - 11], [cx + 30, my], [cx, my + 11]], INK);
+    hair(ctx, [[cx, my], [cx + 24, my + 3], [cx + 24, my + 17]], 1.8, BLUE, 7143);
+    flatP(ctx, rect(cx + 21, my + 16, 6, 8), BLUE);
+    pill(ctx, x + 22, y + 70, 78, 8, GRAPH); pill(ctx, x + 22, y + 86, 56, 7, RULE);
+    [-1, 1].forEach(d => flatP(ctx, [[sx + d * 2, sy + 6], [sx + d * 13, sy + 6], [sx + d * 16, sy + 30], [sx + d * 9, sy + 25], [sx + d * 4, sy + 31]], BLUE));
+    star(ctx, sx, sy, 15, { n: 12, inner: 0.78, fill: BLUE, off: [0, 0] });
+    dotAt(ctx, sx, sy, 6, PAPER);
+  });
+}
+// Her keyboard on its stand comes up out of the floor in front of her as she lands, and stays: it is part of her section
 function stand(ctx, T) {
-  const up = eo(seg(T, st(2), st(2) + 0.3)) * (1 - ss(seg(T, C('s3.unfold'), C('s3.unfold') + 0.35)));
+  const up = eo(seg(T, B2, B2 + 0.3));
   if (up <= 0.002) return;
   ctx.save(); ctx.beginPath(); ctx.rect(KB - 140, FLOOR - 200, 280, 198.4); ctx.clip(); ctx.translate(0, (1 - up) * 150);
   hair(ctx, [[KB, FLOOR], [KB, FLOOR - 98]], 5, INK, 4600);
@@ -512,17 +787,6 @@ function stand(ctx, T) {
   for (let r = 0; r < 2; r++) for (let q = 0; q < 7; q++) flatP(ctx, rect(-50 + q * 15, -7 + r * 8, 11, 5), r === 1 && q > 1 && q < 5 ? BLUE : GRAPH);
   ctx.restore();
 }
-
-// Her HCI, as an app she taps (her pick of four ideas, 1 Dec 2026: "can we do something else for HCI? ideate first",
-// then "Build idea 1"). As the braces open, the four lines of Java she typed fly into a phone standing on the stage and
-// become its title, its search field and two cards; its button pops in, she taps it, and it answers with a tick. Drawn
-// in the runner's part 3 in place of the person in lines (run.js, hciWith), inside its push in on the code, so each
-// line leaves from exactly where it was typed. The drawing is the film's (hciApp in film.js), which took it the same
-// day; the runner keeps the person.
-const PH = { x: 1105, y: 330, w: 270, h: 452 };     // the phone, standing on the floor
-const TAP = hciTap(PH);                             // where she taps its button
-const APP = { ph: PH, code: [870, 418, 60], label: [1240, 840] };   // from the runner's typed lines (run.js, r3)
-const app = (ctx, T, th, tu) => hciApp(ctx, T, th, tu, APP);
 
 // ---------------------------------------------------------------- level 3: 605, with the set off until she turns it on
 // The runner's set (run.js, r4) with one change: the television is dark until she clicks the remote at it; then its
@@ -647,7 +911,7 @@ function riserState(L, T) {
   return null;
 }
 // her desk: up out of the floor on "player-coach", and back down into it once the agent's part is told
-const AWAY = [C('s8.improve') + 0.53, C('s8.improve') + 0.72];
+const AWAY = [Q8.t99 + 0.93, Q8.t99 + 1.12];
 function deskState(L, T) {
   if (L === 7) { const up = back(seg(T, C('pc.coach') - 0.05, C('pc.coach') + 0.35), 1.2); return up > 0 ? { up } : null; }
   if (L === 8) { const up = 1 - eio(seg(T, AWAY[0], AWAY[1])); return up > 0 ? { up } : null; }
@@ -662,7 +926,7 @@ function herPose(S, now) {
   const oy = g.L * S.D, floorY = oy + FLOOR;
   const P = { x: xa, s: HS, view: 'q', dir: xb < xa ? -1 : 1, full: true, shadow: false };
   const H = { P, level: g.L, base: floorY, ground: floorY, lift: 0, face: 'smile', shadow: true, hold: 0, puff: -1, remote: false,
-    ris: null, desk: null, slab: null, key: null };
+    ris: null, desk: null, slab: null, key: null, note: null };
   // what she stands on: the floor, her risers, or (on a lift) a platform carrying her and them down to the next level
   let base = floorY;
   const lifting = !!LIFT[g.act];
@@ -717,6 +981,7 @@ function herPose(S, now) {
       break;
     }
     case 'drop': {
+      if (g.L === 2 && u < 0.15) { point(...SHOW); break; }   // level 2, played out: she is still showing us the board
       const y1 = H.base + S.D;
       if (u >= 0.15 && u < 0.42) {   // the trap has dropped open under her and she has not fallen yet: she looks at us
         P.view = 'front'; H.face = 'wow'; P.armF = { a1: -0.25, a2: -0.6 }; P.armB = { a1: -2.89, a2: -2.54 }; P.handF = P.handB = 'open'; H.shadow = false;
@@ -770,18 +1035,34 @@ function herPose(S, now) {
       } else cheer(C('s2.seconds'));   // seconds: she lets go and cheers
       break;
     // ---- 2
-    case 'type': if (T > st(2) + 0.25) typing(); else P.dir = -1; break;
-    case 'tada':
-      if (T < C('s3.unfold')) typing();
-      else if (T < C('s3.unfold') + 0.8) cheer(C('s3.unfold'));
-      else P.view = 'front';
+    case 'code':   // at the engineer's keyboard: she types, and the back end comes up piece by piece; it runs, and she points at it
+      if (T < B2 + 0.25) P.dir = -1;
+      else if (T < T2.run - 0.05) typing();
+      else { point(DB.x + 40, BUS.y); if (T < T2.run + 0.7) H.face = 'happy'; }
       break;
-    case 'hci':   // she reaches for the app's button, presses it as it gives, and draws her finger back a little
-      if (T >= C('s3.hci') - 0.2) {
-        const th = C('s3.hci'), k = ss(seg(T, th - 0.2, th + 0.2)) * (1 - 0.5 * ss(seg(T, th + 0.34, th + 0.7)));
-        point(lerp(TAP[0] + 80, TAP[0] + 18, k), lerp(TAP[1] - 90, TAP[1], k));
-        if (T < th + 0.6) H.face = 'happy';
-      } else P.view = 'front';
+    case 'post': {   // at the board, a note in her hand: she gathers herself, jumps, and sticks it on at the top of her jump
+      P.dir = -1;
+      const ts = T2.slap, [nx, ny, na] = NOTES[3];
+      const c = ss(seg(T, ts - 0.46, ts - 0.3)) * (1 - ss(seg(T, ts - 0.26, ts - 0.2)));   // gathering herself
+      const a = seg(T, ts - 0.22, ts + 0.22);                                              // in the air
+      const dn = a >= 1 ? 0.7 * (1 - ss(seg(T, ts + 0.22, ts + 0.42))) : 0;                // giving at the knees as she lands
+      const bend = Math.max(c, dn);
+      if (bend > 0.01) { P.legs = [[0.5 * bend, 0.95 * bend], [0.36 * bend, 0.8 * bend]]; P.lean = 0.16 * bend; }
+      if (a > 0 && a < 1) { H.lift = JUMP * Math.sin(Math.PI * a); P.lean = 0.14; }
+      if (T < ts + 0.1) {   // the note: held up in front of her, then reached out to its place on the board
+        const r = eo(seg(T, ts - 0.2, ts - 0.02));
+        aimW('F', lerp(P.x - 50, nx + 26, r), lerp(H.base - 112 + 16 * c, oy + ny + 10, r)); P.handF = 'grip';
+        if (T < ts) H.note = { k: pop(T, T2.board + 0.05, 0.2), a: lerp(-0.14, na, r) };
+        H.face = T >= ts ? 'happy' : T >= ts - 0.46 ? 'focus' : 'smile';
+      } else { open(); if (T < ts + 0.75) H.face = 'happy'; }
+      break;
+    }
+    case 'flow':   // back by the trap: she follows the flow along as it is drafted, and cheers as her degree is hung over her
+      if (T >= T2.degree + 0.05 && T < T2.degree + 0.85) cheer(T2.degree + 0.1);
+      else if (T < T2.degree + 0.05) {
+        const k = ss(seg(T, T2.flow + 1.0, T2.flow + 1.45));
+        point(lerp(WF[1], WF[2], k) + WFW / 2, WFY + WFH / 2); if (T >= T2.tick && T < T2.tick + 0.5) H.face = 'happy';
+      } else point(...SHOW);
       break;
     // ---- 3
     case 'remote': {   // she points the remote at the set and clicks
@@ -923,29 +1204,20 @@ function herPose(S, now) {
       break;
     }
     case 'type': atDesk(true); break;
-    case 'example': {   // she points at the 80%
-      const t8 = C('ds.80');
-      if (T >= t8 - 0.15) { point(...pt(7, 1010, 300)); if (T < t8 + 0.6) H.face = 'happy'; } else atDesk(false);
-      break;
-    }
-    case 'collections': {   // at the Collections as they come up
-      const ta = C('ds.architected');
-      if (T >= ta - 0.1) { point(...pt(7, 1700, 274)); if (T < ta + 0.6) H.face = 'happy'; } else atDesk(false);
-      break;
-    }
-    case 'team':   // and opens a hand to her designers as they finish them
-      P.dir = 1; aim('F', ...pt(7, 1135, 560)); P.handF = 'open'; H.face = 'happy';
-      break;
     // ---- 8
-    case 'context': {   // she points at the Collections as they come up, then at the agent as they slot in and its
-      // answers settle (she no longer types here: the Collections give it its context)
-      const tr = C('s8.trusted'), tc = C('s8.collections') + 0.35;
-      if (T >= tr - 0.1) { point(...pt(8, 1605, 390)); if (T >= tr + 1.2) H.face = 'happy'; }
-      else if (T >= tc) { point(...pt(8, 1210, 378)); if (T < tc + 0.6) H.face = 'happy'; }
-      else atDesk(false);
+    case 'reuse':   // she looks up from her desk and points at the 80%, as eight of the ten queries fill in
+      if (T >= Q8.t80 - 0.1) { point(...pt(8, Q8.x80 - 40, Q8.y80 + 70)); if (T >= Q8.t80 + 0.5 && T < Q8.t80 + 1.3) H.face = 'happy'; }
+      else atDesk(true);
       break;
-    }
-    case 'win99': if (T >= C('s8.improve') - 0.05) { if (T < C('s8.improve') + 0.8) cheer(C('s8.improve')); else P.view = 'front'; } else { atDesk(false); H.face = 'happy'; } break;
+    case 'curated':   // at the Collections as they come up and their rows fill
+      if (T >= Q8.tc - 0.05) { point(...pt(8, 1210, 378)); if (T < Q8.tc + 0.6) H.face = 'happy'; }
+      else point(...pt(8, Q8.x80 - 40, Q8.y80 + 70));
+      break;
+    case 'context':   // then at the agent, as they slot into its context and its answers settle
+      if (T >= Q8.ttr - 0.1) { point(...pt(8, 1605, 390)); if (T >= Q8.ttr + 1.2) H.face = 'happy'; }
+      else point(...pt(8, 1210, 378));
+      break;
+    case 'win99': if (T >= Q8.t99 - 0.05) { if (T < Q8.t99 + 0.8) cheer(Q8.t99); else P.view = 'front'; } else { point(...pt(8, 1605, 390)); H.face = 'happy'; } break;
     case 'away': P.view = 'front'; H.face = 'happy'; break;
     // ---- 9
     case 'next': {   // she points up at the drafting rule as it draws across on "Next"
@@ -960,12 +1232,23 @@ function herPose(S, now) {
     }
     case 'bow': P.view = 'front'; wave(); break;
   }
+  if (S.leaving) {   // skipping to the projects: whatever she was doing, she turns the way out and comes to the first
+    // drawing of her jog (the one hop.js takes her on from), then is off this stage
+    const L = S.leaving, c = ss(clamp((performance.timeOrigin + now - L.t0) / Math.max(1, L.at - L.t0)));
+    const j0 = runLegs(0), a0 = runArms(0);
+    H.hidden = S.gone; H.lift = 0; H.hold = 0; H.remote = false; H.key = null; H.note = null; H.puff = -1;
+    P.view = 'q'; P.dir = L.dir; P.lean = 0.08 * c; H.face = 'smile';
+    P.legs = j0.map(([a, b]) => [a * c, b * c]);
+    P.armF = { a1: a0.armF.a1, a2: lerp(Math.PI / 2, a0.armF.a2, c) }; P.armB = { a1: a0.armB.a1, a2: lerp(Math.PI / 2, a0.armB.a2, c) };
+    P.handF = P.handB = 'grip';
+  }
   fix();
   // she says each card's sentence as it comes up, at the film's reading pace
   if (H.face === 'smile' && !S.reduce && now < S.talk) H.face = hash(Math.floor(real * 6), 7) > 0.45 ? 'talk' : 'smile';
   if (H.hold > 0) { const h = handAt(P, 'F', 6); H.hand = [h.x, h.y]; }
   if (H.remote) H.rem = handAt(P, 'F', 2);
   if (H.key && H.key.at === 'hand') { const h = handAt(P, 'F', 4); H.key.x = h.x; H.key.y = h.y; H.key.ang = h.ang; }
+  if (H.note) { const h = handAt(P, 'F', 6); H.note.x = h.x - 24; H.note.y = h.y - 12; }   // the note she holds, by its edge
   return H;
 }
 
@@ -974,11 +1257,13 @@ function her(ctx, S, now) {
   if (H.slab) slab(ctx, H.slab);
   if (H.ris) risers(ctx, H.ris);
   if (H.desk) desk(ctx, H.desk);
+  if (H.hidden) return;   // she has leapt off this stage, to the page's projects
   if (H.shadow) { const k = 1 - 0.45 * clamp(H.lift / 120); flatP(ctx, ellipse(P.x + 6 * HS * P.dir, H.ground + 2, 92 * HS * k, 11 * HS * k, 30), BLUE); }
   const blink = !S.reduce && (real % 4.1) > 3.96 && H.face !== 'happy' ? 1 : 0;
   drawOwner(ctx, { ...P, blink, face: H.face }, real);
   if (H.remote) remote(ctx, S, H.rem, S.T[3]);
   if (H.key) keyIn(ctx, H.key);
+  if (H.note) note(ctx, H.note.x, H.note.y, H.note.a, 3, H.note.k);
   if (H.puff >= 0 && H.puff < 0.32) {   // the dust of her landing
     const k = eo(H.puff / 0.32);
     ctx.save(); ctx.globalAlpha *= 1 - k;
@@ -1114,13 +1399,96 @@ function geo(ctx, c, maxW, x, y, px) {
 }
 // the film's card face (cardFace in film.js), at any size: a pale blue print under a white card, an ink star at each end
 function face(ctx, B, q) {
+  if (SOFT) return softFace(ctx, B, q);
   plane(ctx, rrect(B.x + 8 * q, B.y + 8 * q, B.w, B.h, 16 * q), SKY, { grain: 0 });
   shape(ctx, rrect(B.x, B.y, B.w, B.h, 16 * q), { fill: PAPER, line: 3.2 * Math.max(0.8, q), seed: 901, grain: 0, breaks: 0.06, off: [0, 0] });
   [B.x + 40 * q, B.x + B.w - 40 * q].forEach(x => star(ctx, x, B.y + B.h / 2, 13 * q, { n: 8, inner: 0.42, fill: INK, off: [0, 0] }));
 }
-function words(ctx, G) {
+// a card's words; `fit` is only the soft cards' (below): their words' share of the card's own type size
+function words(ctx, G, fit) {
+  if (SOFT === 'soft') return softWords(ctx, G, fit);
+  if (SOFT === 'clean') return cleanWords(ctx, G, fit);
   const { L, px, q, nl, B } = G;
   drawLayout(ctx, L, B.x + B.w / 2, B.y + 22 * q + px * 0.95 + (nl - L.lines.length) * px * 1.24 / 2);
+}
+
+// ---------------------------------------------------------------- the soft cards, an option (cards=soft)
+// Her notes on the story's caption cards, 2 Dec 2026, a mockup at a time: "the card has a loud bold outline which
+// doesn't sit well with rest of the screens" (she picked the card with no outline, on a soft shadow); "its size of font
+// relative to the rest of the card, it needs to be smaller in proportion to the card" (she picked the words at two
+// thirds, in the same card); "remove the *"; "try yuyu for cards" (she picked the smallest of three sizes); and, since
+// Yuyu's figures are easy to misread (605 reads as 6O5), "use 3b and use color for the font for number": a word with a
+// digit in it stays in the site's number font, in Ledger Blue. Then: "build is as an option". So this look is drawn
+// only where the page asks for it (cards=soft in the film's address, /overdrive/home-scroll-soft); without the flag the
+// cards are the film's, as on the live homepage.
+// A soft card keeps the film card's size and place, and its lines break where the film's do: only its face and its
+// lettering change. The wires, rods, chains and tape it hangs from, and the labels inside the scenes, are as they were.
+let SOFT = '';   // '' the film's cards; 'soft' the hand (Yuyu) with blue figures; 'clean' the site's own fonts
+//   font   Yuyu (SIL OFL 1.1, fonts/OFL-yuyu.txt), a light pen hand; Mulish stands in if it cannot load
+//   k      its size against the card's own type size: its letters are narrow and sit low
+//   base   the first baseline, as a share of its size        lh  its line height
+//   fit    the words' share of the card's type size: two thirds
+//   least  the smallest the words get on screen, in CSS px (a small window, or the small tag), by taking a larger
+//          share of the card's size, up to `most`
+//   foot   the share on a narrow window, where a card lies at the window's foot and is read at arm's length
+const HAND = { font: 'Yuyu, Mulish', k: 1.35, base: 0.92, lh: 1.12, fit: 0.67, least: 16, most: 0.85, foot: 0.85 };
+// 'clean' (2 Dec 2026): the card in the picture she sent with "no build this as option", the homepage with the work
+// first. The same soft card, with its words in the site's own fonts and ink, as the film letters them, at two thirds.
+const CLEAN = { k: 1, fit: 0.67, least: 14, most: 0.85, foot: 0.9 };
+const LOOK = { soft: HAND, clean: CLEAN };
+// a white card with no outline and no stars, on a soft shadow with a faint ring, as the product screens sit in the
+// page's tiles. A canvas shadow is set in pixels, whatever the drawing's scale, so it is sized by the scale here.
+function softFace(ctx, B, q) {
+  const m = ctx.getTransform(), k = Math.hypot(m.a, m.b), P = rrect(B.x, B.y, B.w, B.h, 16 * q);
+  ctx.save(); path(ctx, P);
+  ctx.shadowColor = 'rgba(23,21,28,0.20)'; ctx.shadowBlur = 46 * q * k; ctx.shadowOffsetY = 18 * q * k;
+  ctx.fillStyle = PAPER; ctx.fill(); ctx.restore();
+  ctx.save(); path(ctx, P); ctx.strokeStyle = 'rgba(30,39,56,0.13)'; ctx.lineWidth = 1.6 * q; ctx.stroke(); ctx.restore();
+}
+// The card's own lines (the film's layout), as pieces to letter: a word in the hand; a word with a digit in it as a
+// figure, with any stop after it (the comma of "605,") split off, so the stop stays in the hand and in ink. Measured
+// once, at the card's full size; softWords() scales the widths by its fit.
+const SOFT_LINES = new WeakMap();
+function softLines(ctx, L, px) {
+  let ls = SOFT_LINES.get(L);
+  if (!ls) {
+    const fw = `400 ${px * HAND.k}px ${HAND.font}`, fn = `500 ${Math.round(px * 1.08)}px Spartan`, sp = measure(ctx, ' ', fw);
+    ls = L.lines.map(ln => {
+      const bits = [];
+      ln.runs.forEach(r => {
+        const gap = bits.length ? sp : 0;
+        if (!/\d/.test(r.w)) { bits.push({ w: r.w, num: false, gap }); return; }
+        const [, fig, stop] = r.w.match(/^(.*?)([,.;:!?]*)$/);
+        bits.push({ w: fig, num: true, gap });
+        if (stop) bits.push({ w: stop, num: false, gap: 0 });
+      });
+      bits.forEach(b => { b.wd = measure(ctx, b.w, b.num ? fn : fw); });
+      return { bits, w: bits.reduce((a, b) => a + b.gap + b.wd, 0) };
+    });
+    SOFT_LINES.set(L, ls);
+  }
+  return ls;
+}
+// the clean look's words: the film's own lettering, smaller about the card's middle, so its lines and their breaks hold
+function cleanWords(ctx, G, fit = CLEAN.fit) {
+  const { L, px, q, nl, B } = G, cx = B.x + B.w / 2, cy = B.y + B.h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(fit, fit); ctx.translate(-cx, -cy);
+  drawLayout(ctx, L, cx, B.y + 22 * q + px * 0.95 + (nl - L.lines.length) * px * 1.24 / 2);
+  ctx.restore();
+}
+// the words, centred in the card: Yuyu in ink, figures in League Spartan in Ledger Blue
+function softWords(ctx, G, fit = HAND.fit) {
+  const { L, px, B } = G, ph = px * HAND.k * fit, pitch = ph * HAND.lh, ls = softLines(ctx, L, px);
+  const fw = `400 ${+ph.toFixed(2)}px ${HAND.font}`, fn = `500 ${+(Math.round(px * 1.08) * fit).toFixed(2)}px Spartan`;
+  const y0 = B.y + (B.h - ls.length * pitch) / 2 + ph * HAND.base;
+  ls.forEach((ln, i) => {
+    let x = B.x + B.w / 2 - ln.w * fit / 2;
+    for (const b of ln.bits) {
+      x += b.gap * fit;
+      text(ctx, b.w, x, y0 + i * pitch, { font: b.num ? fn : fw, fill: b.num ? BLUE : INK });
+      x += b.wd * fit;
+    }
+  });
 }
 function card(ctx, S, c, now, v) {
   const ph = phase(S, c, now); if (!ph) return;
@@ -1128,9 +1496,11 @@ function card(ctx, S, c, now, v) {
   if (c.how === 'trolley') B.y = RAIL - 62 - B.h;        // riding the strategy line
   if (c.how === 'conveyor') B.y = BELT_Y - 36 - B.h;     // on two posts standing on the belt, clear of its line
   const sw = S.reduce ? 0 : swing(ph.since) + 0.012 * Math.sin(real * 1.1 + c.line * 1.7);
+  // a soft card's words: two thirds of the card's type size, or more of it where that would be under HAND.least on screen
+  const LK = LOOK[SOFT], fit = LK ? clamp(LK.least / (G.px * LK.k * S.cam.k / S.dpr), LK.fit, LK.most) : 1;
   const body = () => {   // the card, at its height as it turns over
     const sy = Math.max(0.02, Math.sin(ph.f * Math.PI / 2)), my = B.y + B.h / 2;
-    ctx.save(); ctx.translate(0, my); ctx.scale(1, sy); ctx.translate(0, -my); face(ctx, B, q); words(ctx, G); ctx.restore();
+    ctx.save(); ctx.translate(0, my); ctx.scale(1, sy); ctx.translate(0, -my); face(ctx, B, q); words(ctx, G, fit); ctx.restore();
   };
   const top = Math.max(v.y0, 1100 - S.D) - 20;   // the top of what the window shows of the level
   ctx.save();
@@ -1183,7 +1553,9 @@ function card(ctx, S, c, now, v) {
     else { drop = (1 - back(seg(ph.e, 0, 0.4), 1.3)) * far; open = eo(seg(ph.e, 0.34, 1)); }
     const ry = rod - drop, by = B.y - drop, shown = (B.h + 10 * q) * open;
     [B.x + 70 * q, B.x + B.w - 70 * q].forEach((x, i) => hair(ctx, [[x, top - 80], [x, ry - 6]], 2.4, INK, 4860 + i));
-    if (shown > 1) { ctx.save(); ctx.beginPath(); ctx.rect(B.x - 40, ry, B.w + 80, by - ry + shown); ctx.clip(); ctx.translate(0, -drop); body(); ctx.restore(); }
+    // a soft card's shadow falls past the banner's foot and sides: let it out as the banner comes to its full length
+    const out = SOFT ? 110 * q * ss(seg(open, 0.9, 1)) : 0;
+    if (shown > 1) { ctx.save(); ctx.beginPath(); ctx.rect(B.x - 40 - out, ry, B.w + 80 + 2 * out, by - ry + shown + out); ctx.clip(); ctx.translate(0, -drop); body(); ctx.restore(); }
     if (open < 0.995) {   // the rest of it, still rolled up, at its foot
       const yy = by + shown;
       ui(ctx, rrect(B.x - 4, yy - 10, B.w + 8, 20, 10), PAPER, 2.4, 4864); hair(ctx, [[B.x + 12, yy], [B.x + B.w - 12, yy]], 1.6, RULE, 4865);
@@ -1267,7 +1639,7 @@ function foot(ctx, S, now, cyW) {
     const sc = ph.x > 0 || c.flip || ph.under ? 1 : lerp(0.9, 1, back(ph.e, 1.6));
     const sy = Math.max(0.02, Math.sin(ph.f * Math.PI / 2));
     ctx.save(); ctx.globalAlpha = a; ctx.setTransform(q * sc, 0, 0, q * sc * sy, cw / 2, cy);
-    face(ctx, G.B, 1); words(ctx, G);
+    face(ctx, G.B, 1); words(ctx, G, SOFT ? LOOK[SOFT].foot : 1);
     ctx.restore();
   });
 }

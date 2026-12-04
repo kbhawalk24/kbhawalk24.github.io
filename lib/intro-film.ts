@@ -6,6 +6,10 @@
 // a time, moved on by the page: components/film-game.tsx, off the page since the evening of 23 Nov 2026 and kept).
 // run=1 (24 Nov 2026) is the film as a runner: her figure runs across the stage while the captions play, and the
 // visitor makes her jump the problems in her way (components/intro-run.tsx, on /overdrive/home-run).
+// story=1 (1 Dec 2026) is the film as the vertical story the homepage scrolls through (components/intro-story.tsx), and
+// with it cards=soft (2 Dec 2026) draws the story's caption cards softer, an option on /overdrive/home-scroll-soft and,
+// since 3 Dec 2026, the homepage's cards. hop=1 (3 Dec 2026) is her leap out of the story, over to the page's
+// projects, alone on a clear frame over the whole window (components/story-hop.tsx).
 
 import { FILM_VERSION } from './intro-film-version'
 
@@ -51,7 +55,8 @@ export const STORY_TITLE = 'A drawing of the story: Kanchi drops through the par
 export const STORY_SCREENS = 9
 
 /** The story's sentences, in order, for screen readers: the film's caption cards, word for word
- *  (private/films/intro-stage/lines.json), with typographic apostrophes. In the drawing each is a caption card hung in
+ *  (private/films/intro-stage/lines.json), with typographic apostrophes, apart from the Collections' sentence, which is
+ *  the story's own since 4 Dec 2026 (CARD in the film's story.js). In the drawing each is a caption card hung in
  *  its part of the story (her notes, 1 Dec 2026: "the scroll should fully take over" and, of the story set as page
  *  text, "this was so much better in the video version? can we bring it back? and have some fun with the lyaout and
  *  positioning of it"), from who she is to what she wants to build next. */
@@ -76,11 +81,14 @@ export const STORY_LINES = [
   'cut decryption access from 9 days to 3, and built the data-quality tooling behind a zero-incident tax season.',
   'I also stayed hands-on as a player-coach, framing problems before anyone designed a screen.',
   'I pooled research into the roadmap: SQL on the platform’s logs, product analytics in Amplitude and the questions people asked in Slack.',
-  'One example: 80% of queries reuse known sources, so I architected Collections, curated data domains, and my team designed the experience.',
-  // Her note on the end (1 Dec 2026): "just flow from this to say that collections later drove precision of the data
-  // agent. no need to inlcude i turned agnets precision". The film took the same sentence that day.
-  // "next": Data Copilot, earlier in the story, is Intuit's first AI data agent; this is the agent that came after it.
-  'Later, Collections gave our next data agent the trusted context that made its precision easy to improve.',
+  // One sentence since 4 Dec 2026, where the film has two ("One example ... and my team designed the experience." and
+  // "Later, Collections gave our next data agent the trusted context that made its precision easy to improve."). Her
+  // note: "we can remove the part which says my team designed the experience but instead say that i architected
+  // collections which in turn was instrumental in improving accuracy. we can skip the part where my team designed it,
+  // it downplays that, also remove those visuals and combine these to be one slide." The film and the runner keep
+  // their two sentences. "next": Data Copilot, earlier in the story, is Intuit's first AI data agent; this is the
+  // agent that came after it.
+  'One example: 80% of queries reuse known sources, so I architected Collections, curated data domains, which in turn were instrumental in improving our next data agent’s accuracy.',
   'Next, I want to build complex AI, data, and developer platforms, bringing an engineer’s systems thinking,',
   'a designer’s focus on the real problem, and a manager’s commitment to growing people.',
 ] as const

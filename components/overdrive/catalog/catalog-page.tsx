@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MotionConfig, animate, useMotionValue, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { EASE_OUT } from '@/components/motion-primitives'
@@ -10,6 +10,8 @@ import { CatalogAi } from '@/components/catalog-ai'
 import { WorkArcs } from '@/components/work-arcs'
 import { TalksRow } from '@/components/talks-row'
 import { ManagementSection } from '@/components/management/management-section'
+import { StoryExit, type StoryLeap } from '@/components/intro-story'
+import { StoryHop, type HopHandle, type HopSpot } from '@/components/story-hop'
 
 // The homepage as a tabbed catalog entry (14 Nov 2026). The live homepage is
 // this page with the band Overview: the description beside the intro film, which
@@ -30,6 +32,61 @@ import { ManagementSection } from '@/components/management/management-section'
 
 /** The opening plays once per page load, not on every return to the page. */
 let openingPlayed = false
+
+// Skipping the scroll story to the projects (3 Dec 2026): "given option to skip to projects where the characters
+// walks/jumps over to that screen", then, of the leap it was first built as, "walk over and it can happen at anypoint
+// in the scroll". Wherever she is in the story she jogs off to the right, and the Design work tab's first project
+// comes up under her feet and rises to its place with her on it, so she ends on its top edge. This is where she stops:
+// her feet in the window, and her size there (smaller than on the stage: on a phone she has to fit under the tab row).
+// She stops a few steps on from where she set off (`from`, across the window, plus `step`), kept on the project's
+// straight edge and, where she is tall enough to stand in front of the header's tab row, to the right of it; with no
+// `from` it is the edge's right end. Until the Design work tab is open its projects are not laid out, so the spot is
+// first reckoned from the header, which shares their margins, and then measured.
+const HER_HEIGHT = 505 // her figure's height, in its own units
+function landingSpot(from?: number, step = 0): HopSpot & { clear: number } {
+  const W = window.innerWidth
+  const tall = W < 640 ? 44 : Math.min(124, Math.max(64, 0.086 * W + 10))
+  const inset = W < 640 ? 36 : W < 1024 ? 56 : 104
+  const half = 0.31 * tall
+  const list = document.querySelector<HTMLElement>('#panel-work ol')?.getBoundingClientRect()
+  const pad = W >= 1024 ? 56 : W >= 768 ? 40 : 24
+  const laid = !!list && list.width > 0
+  const left = laid ? list.left : (W - Math.min(W, 1360)) / 2 + pad
+  const right = laid ? list.right : (W + Math.min(W, 1360)) / 2 - pad
+  const top = laid ? list.top : (document.getElementById('panel-overview')?.getBoundingClientRect().top ?? 160) + window.scrollY + 32
+  // the end of the header's tab row (the tabs, and Resume and LinkedIn after them where they are in the row)
+  const tabs = document.querySelector<HTMLElement>('#main [role="tablist"]')
+  const links = tabs?.nextElementSibling?.getBoundingClientRect()
+  const rowEnd = Math.max(tabs?.getBoundingClientRect().right ?? 0, links && links.width > 0 ? links.right : 0)
+  const max = right - inset
+  // (in front of the row she stands clear of it by her open arms and a little more)
+  const min = Math.min(max, W < 640 ? left + 18 + half : Math.max(left + 18 + half, rowEnd + 40 + 0.55 * tall))
+  const x = from == null ? max : Math.min(max, Math.max(min, from + step))
+  // `clear`: how far across she has to be before she is as high as the header, so she never passes in front of its words
+  return { x, y: top, s: tall / HER_HEIGHT, clear: W < 640 ? 0 : rowEnd + 12 + half }
+}
+const landingX = () => landingSpot().x
+/** How far on from where she set off she stops: a few steps. */
+const stepOn = () => Math.min(200, Math.max(60, 0.12 * window.innerWidth))
+/** Her walk, as the film draws it (hop.js): how long she jogs for, by how far it is at her pace, and where she is along
+ *  it (0..1) after `u` of that time. */
+const walkFor = (far: number, s: number) => Math.min(1100, Math.max(950, (2000 * far) / (1260 * s)))
+/** When the projects start to rise, in ms after she sets off: once they are under her, and late enough that she is
+ *  past the header's tab row before they have lifted her as high as it (she slows as she goes, so from the far left
+ *  she jogs along the project's edge a little longer first). */
+function riseAfter(fromX: number, to: { x: number; clear: number }, T: number) {
+  const far = to.x - fromX
+  if (far <= 0 || fromX >= to.clear) return RISE_AFTER
+  const part = Math.min(1, (to.clear - fromX) / far)
+  const u = 1 - Math.pow(1 - part, 1 / 1.6) // the jog's curve, turned round
+  return Math.max(RISE_AFTER, Math.min(620, u * T - 0.72 * RISE_FOR))
+}
+/** The curve the projects rise on under her: the film's own (RISE in private/films/intro-stage/hop.js), so her feet,
+ *  drawn there, stay on the edge moved here. */
+const riseCurve = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)
+/** How long after she sets off the projects come up under her, and how long they take to rise to their place (ms). */
+const RISE_AFTER = 150
+const RISE_FOR = 520
 
 const tabFromHash = (): CatalogTab => {
   const id = window.location.hash.slice(1)
@@ -160,6 +217,105 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
     }
   }, [])
 
+  // The way out of the scroll story (StoryExit, below). With a walk, she jogs off to the right as the story's stage
+  // fades; a moment later the page is at its top on the Design work tab, laid so far down that its first project's top
+  // edge is at her feet, and it rises to its place with her on it (moved here frame by frame, on the film's clock and
+  // curve, so the edge never leaves her feet). With none (reduced motion, or the film could not say where she
+  // stands) the page changes at once and she is standing there. She stays while that tab is open (the frame is laid at
+  // the page's top then, so she scrolls with the project), and is gone when another tab opens.
+  const hop = useRef<HopHandle>(null)
+  const [guest, setGuest] = useState(false)
+  const here = useRef({ tab, guest, x: undefined as number | undefined })
+  here.current.tab = tab
+  here.current.guest = guest
+  const toWork = useCallback((leap: StoryLeap | null) => {
+    const h = hop.current
+    const walking = !!leap && !!h?.ready()
+    // where she will stop, as near as the header can tell before the projects are laid out, and how long she jogs for
+    const first = landingSpot(leap?.x, leap ? stepOn() : 0)
+    const walk = leap ? walkFor(Math.abs(first.x - leap.x), leap.s) : 0
+    const show = () => {
+      const scrolled = window.scrollY > 8
+      setTab('work')
+      setGuest(true)
+      window.history.replaceState(null, '', '#work')
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      window.setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        document.getElementById('tab-work')?.focus({ preventScroll: true })
+      }, 60)
+      // once the projects are laid out
+      requestAnimationFrame(() => {
+        const to = landingSpot(leap?.x, leap ? stepOn() : 0)
+        here.current.x = to.x
+        const panel = document.getElementById('panel-work')
+        if (!walking || !leap || !panel) {
+          if (h?.ready()) h.stand(to)
+          return
+        }
+        // Each project comes in with a rise of its own; held still here, so the edge she stands on is where it is laid.
+        const cards = Array.from(panel.querySelectorAll<HTMLElement>('ol > li'))
+        cards.forEach((li) => {
+          li.style.setProperty('transform', 'none', 'important')
+          li.style.setProperty('opacity', '1', 'important')
+        })
+        const drop = leap.y - to.y // how far below its place the edge starts: at her feet
+        const from = performance.timeOrigin + performance.now()
+        // two frames on at the soonest, so the film has the word before it starts
+        const at = Math.max(from + 34, leap.at + riseAfter(leap.x, to, walk))
+        h?.rise(to, at, RISE_FOR)
+        const place = (now: number) => {
+          const r = riseCurve(Math.min(1, Math.max(0, (now - at) / RISE_FOR)))
+          panel.style.transform = `translateY(${(drop * (1 - r)).toFixed(2)}px)`
+          panel.style.opacity = String(Math.min(1, Math.max(0, (now - from) / 70)))
+        }
+        const done = () => {
+          panel.style.transform = ''
+          panel.style.opacity = ''
+          window.setTimeout(() => cards.forEach((li) => (li.style.removeProperty('transform'), li.style.removeProperty('opacity'))), 700)
+        }
+        const frame = (ts: number) => {
+          const now = performance.timeOrigin + ts
+          if (now >= at + RISE_FOR) return done()
+          place(now)
+          requestAnimationFrame(frame)
+        }
+        place(from)
+        requestAnimationFrame(frame)
+        // the header, when the story had scrolled it away, comes in with them
+        if (scrolled) {
+          const head = document.getElementById('hero')
+          const fade = head?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' })
+          // A page in the background holds its animations at their first frame; the header is never left unseen.
+          if (fade) window.setTimeout(() => fade.playState !== 'finished' && fade.finish(), 700)
+        }
+      })
+    }
+    if (!walking || !leap) return show()
+    h?.walk({ x: leap.x, y: leap.y, s: leap.s, floor: leap.floor }, first, leap.at, walk)
+    window.setTimeout(show, Math.max(0, leap.at - Date.now()) + RISE_AFTER)
+  }, [])
+  // She leaves with the tab, and keeps her place on the first project when the window changes size.
+  useEffect(() => {
+    if (!guest) return
+    if (tab !== 'work') {
+      hop.current?.clear()
+      setGuest(false)
+      return
+    }
+    const again = () => {
+      const to = landingSpot(here.current.x)
+      here.current.x = to.x
+      hop.current?.stand(to)
+    }
+    window.addEventListener('resize', again)
+    return () => window.removeEventListener('resize', again)
+  }, [guest, tab])
+  // The frame may load after a skip that had no leap to draw: she is standing there once it can draw her.
+  const hopReady = useCallback(() => {
+    if (here.current.guest && here.current.tab === 'work') hop.current?.stand(landingSpot(here.current.x))
+  }, [])
+
   // A click on the tab row: no scroll, and the hash follows without adding a
   // history entry per tab.
   const selectTab = useCallback((next: CatalogTab) => {
@@ -195,6 +351,7 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
           )}
           {/* The film version's opening is the name alone: no thread and no title. */}
           {introOn && !film && <CatalogOpening progress={progress} stageId="catalog-stage" />}
+          <StoryExit label="Skip to projects" toward={landingX} onLeave={toWork}>
           <main id="main" className="relative flex flex-1 flex-col">
             <CatalogHero tab={tab} onTab={selectTab} intro={intro} links={option === 'scroll'} />
             {/* The sections under the tabs take the header's width. */}
@@ -237,6 +394,9 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
               ))}
             </div>
           </main>
+          </StoryExit>
+          {/* Her walk from the story over to the projects is drawn on a frame of its own, over the page. */}
+          {option === 'scroll' && <StoryHop ref={hop} anchored={guest && tab === 'work'} onReady={hopReady} />}
           {/* No footer on the homepage (16 Nov 2026): Resume and LinkedIn are
               buttons in the Overview, and that is where #contact lands. The
               intro film as a runner was its footer from 25 Nov 2026 until
