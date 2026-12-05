@@ -7,8 +7,8 @@ import { filmSrc } from '@/lib/intro-film'
 // it should replace the live one, she answered: "actually, keep current homepage, maybe just use the new font, and
 // given option to skip to projects where the characters walks/jumps over to that screen maybe?" It was first built as
 // a leap; asked whether the leap was right or she should walk over, she answered: "walk over and it can happen at
-// anypoint in the scroll". So the story has a Skip to projects button through all of its parts
-// (components/intro-story.tsx), and pressing it sends her over on foot from wherever she is: she jogs to the right, the
+// anypoint in the scroll". So opening the Design work tab from the story (a Skip to projects button in the story until
+// 5 Dec 2026; components/intro-story.tsx) sends her over on foot from wherever she is: she jogs to the right, the
 // story fades, the page's projects come up under her feet and rise to their place with her on them, and she stops on
 // the top edge of the first project, where she stays while that tab is open.
 // The story's own frame is only the story's stage, so the walk is drawn on this one: the film's hop mode

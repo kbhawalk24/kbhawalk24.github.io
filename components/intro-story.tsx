@@ -1,7 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { event } from '@/lib/analytics'
+import { createContext, forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react'
 import { STORY_LINES, STORY_SCREENS, STORY_TITLE, filmSrc } from '@/lib/intro-film'
 
 // The intro film as a vertical story (/overdrive/home-scroll, 1 Dec 2026). Her note: "can we draw the whole story
@@ -43,41 +42,42 @@ export function StoryCards({ look, children }: { look: StoryCardLook; children: 
 
 // A way out of the story, to the page's projects (3 Dec 2026). Shown the homepage with the work first and asked whether
 // it should replace the live one, she answered: "actually, keep current homepage, maybe just use the new font, and
-// given option to skip to projects where the characters walks/jumps over to that screen maybe?" So a page that has its
-// projects on another screen wraps the story in StoryExit, and the story shows a Skip to projects button at the top
-// right of its stage, through every part. It was first a leap; asked whether the leap was right or she should walk
-// over, she answered: "walk over and it can happen at anypoint in the scroll". Pressed, wherever she is, she turns the
-// way out and jogs off (the film draws her turning; the page draws her walk on a frame of its own,
-// components/story-hop.tsx), the stage fades, and the page brings its projects up under her feet. Under reduced
-// motion, or if the film cannot say where she stands, the page changes at once.
-// The button records `nav`, item "Skip to projects".
+// given option to skip to projects where the characters walks/jumps over to that screen maybe?" It was first a leap;
+// asked whether the leap was right or she should walk over, she answered: "walk over and it can happen at anypoint in
+// the scroll". So wherever she is in the story, she turns the way out and jogs off (the film draws her turning; the
+// page draws her walk on a frame of its own, components/story-hop.tsx), the stage fades, and the page brings its
+// projects up under her feet. Under reduced motion, or if the film cannot say where she stands, the page changes at
+// once.
+// Until 5 Dec 2026 the way out was a Skip to projects button at the top right of the stage. Over a picture of it she
+// wrote: "remove I think, also let the character stay as is if user moves to work tab". Asked what her character
+// should do then, she asked for a recommendation, which was to keep the walk as it is and let the move to the Design
+// work tab start it. So the story shows no button: a page that has its projects on another screen wraps the story in
+// StoryExit and asks it, through its handle, to send her off when the reader opens that screen from the story.
 
 /** Where she stands when she leaves the stage: what her feet are on, in CSS pixels of the window, CSS pixels to a unit
  *  of her figure, when she sets off (a time of day in ms), and whether that is the story's floor line (not her risers,
  *  a platform or mid air). */
 export type StoryLeap = { x: number; y: number; s: number; at: number; floor: boolean }
-type Exit = { label: string; toward: () => number; leave: (leap: StoryLeap | null) => void }
+/** What a page holds of the story's way out. `leave` sends her off, if the story is playing: true when the story took
+ *  it (the page's `onLeave` follows, with the walk to draw), false when there is no story to leave from, and the page
+ *  changes screens by itself. */
+export type StoryExitHandle = { leave: () => boolean }
+type Exit = { toward: () => number; leave: (leap: StoryLeap | null) => void; story: MutableRefObject<(() => boolean) | null> }
 const ExitContext = createContext<Exit | null>(null)
 
-/** Wraps a page whose story offers a way out to its projects. `toward` is where across the window she will stop (she
- *  turns that way); `onLeave` is told when the reader takes it, with where she sets off from, or null when there is no
- *  walk to draw. */
-export function StoryExit({
-  label,
-  toward,
-  onLeave,
-  children,
-}: {
-  label: string
-  toward: () => number
-  onLeave: (leap: StoryLeap | null) => void
-  children: ReactNode
-}) {
-  const value = useMemo(() => ({ label, toward, leave: onLeave }), [label, toward, onLeave])
-  return <ExitContext.Provider value={value}>{children}</ExitContext.Provider>
-}
+/** Wraps a page whose story has a way out to its projects. `toward` is where across the window she will stop (she
+ *  turns that way); `onLeave` is told when she goes, with where she sets off from, or null when there is no walk to
+ *  draw. */
+export const StoryExit = forwardRef<StoryExitHandle, { toward: () => number; onLeave: (leap: StoryLeap | null) => void; children: ReactNode }>(
+  function StoryExit({ toward, onLeave, children }, ref) {
+    const story = useRef<(() => boolean) | null>(null)
+    useImperativeHandle(ref, () => ({ leave: () => story.current?.() ?? false }), [])
+    const value = useMemo(() => ({ toward, leave: onLeave, story }), [toward, onLeave])
+    return <ExitContext.Provider value={value}>{children}</ExitContext.Provider>
+  },
+)
 
-/** From the press to her setting off: she turns to go. */
+/** From the word to go to her setting off: she turns to go. */
 const CROUCH = 130
 
 /** The track and its pinned stage. While the page's opening runs (`waiting`), the story holds still; then its first
@@ -85,10 +85,8 @@ const CROUCH = 130
 export function StoryTrack({ waiting }: { waiting: boolean }) {
   const look = useContext(CardLook)
   const exit = useContext(ExitContext)
-  // The way out: offered once the story has begun; `away` follows a leave (the stage fading, then the track hidden with
-  // its tab) so that she is back on the stage when the reader returns to it.
-  const [offered, setOffered] = useState(false)
-  const [leaving, setLeaving] = useState(false)
+  // The way out: `away` follows a leave (the stage fading, then the track hidden with its tab) so that she is back on
+  // the stage when the reader returns to it.
   const away = useRef<'no' | 'leaving' | 'gone'>('no')
   const fade = useRef<Animation | null>(null)
   const spotFor = useRef<((d: { x?: number; y?: number; s?: number; floor?: boolean }) => void) | null>(null)
@@ -187,7 +185,6 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
         fade.current?.cancel()
         fade.current = null
         send({ film: 'back' })
-        setLeaving(false)
       }
       const vh = window.innerHeight
       const screen = Math.max(1, st.getBoundingClientRect().height)
@@ -197,8 +194,6 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
       const key = `${s.toFixed(4)}|${Math.round(top)}|${vh}`
       if (key === sent) return
       sent = key
-      // how far the stage is below the window's top, for the Skip button, which keeps clear of the site's floating nav
-      t.style.setProperty('--story-top', `${Math.max(0, Math.round(top))}px`)
       send({ film: 'story', s, p, top, vh })
     }
     const kick = () => {
@@ -238,18 +233,15 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
     played.current = true
     frame.current?.contentWindow?.postMessage({ film: 'play' }, window.location.origin)
   }, [waiting, ready])
-  // The Skip button comes in a moment after the story begins, once its first card is on its way.
-  useEffect(() => {
-    if (!exit || waiting || !ready) return
-    const t = window.setTimeout(() => setOffered(true), 900)
-    return () => window.clearTimeout(t)
-  }, [exit, waiting, ready])
-  const skip = () => {
+  // She leaves for the page's projects: the page asks, through StoryExit's handle, when the reader opens them from the
+  // story. True when the story takes it: the page's onLeave follows, at once or as soon as the film has said where she
+  // stands.
+  const leave = (): boolean => {
     const f = frame.current
-    if (!exit || away.current !== 'no') return
+    if (!exit || !played.current || away.current === 'gone') return false   // no story playing to leave from
+    if (away.current === 'leaving') return true   // she is on her way already
+    away.current = 'leaving'
     const go = (leap: StoryLeap | null) => {
-      away.current = 'leaving'
-      setLeaving(true)
       exit.leave(leap)
       // if the page did not take her anywhere, the story is as it was
       window.setTimeout(() => {
@@ -258,10 +250,12 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
         fade.current?.cancel()
         fade.current = null
         f?.contentWindow?.postMessage({ film: 'back' }, window.location.origin)
-        setLeaving(false)
       }, 2500)
     }
-    if (!f?.contentWindow || !ready || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return go(null)
+    if (!f?.contentWindow || !ready || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      go(null)
+      return true
+    }
     // Ask the film where she stands; it has her turn to go until `at`, when the page's own drawing of her takes over.
     const at = Date.now() + CROUCH
     const box = f.getBoundingClientRect()
@@ -282,8 +276,20 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
       go({ x: box.left + d.x, y: box.top + d.y, s: d.s, at, floor: d.floor === true })
     }
     f.contentWindow.postMessage({ film: 'skip', at, tx: exit.toward() - box.left }, window.location.origin)
+    return true
   }
-  const skippable = offered && !leaving
+  // the page reaches the latest of it through StoryExit
+  const leaveNow = useRef(leave)
+  useEffect(() => {
+    leaveNow.current = leave
+  })
+  useEffect(() => {
+    if (!exit) return
+    exit.story.current = () => leaveNow.current()
+    return () => {
+      exit.story.current = null
+    }
+  }, [exit])
   return (
     <div ref={track} className="relative" style={{ height: `${(STORY_SCREENS + 1) * 100}svh` }}>
       {/* A stop for each part between the first and the last: the first is the page's top, and the last is the page's
@@ -299,37 +305,6 @@ export function StoryTrack({ waiting }: { waiting: boolean }) {
           style={{ top: `${(i + 1) * 100}svh` }}
         />
       ))}
-      {/* The way out, at the top right of the stage, in the header's own margins: under the header's rule while the
-          page is at its top, and clear of the site's floating nav once the stage is pinned (beside it on a wide
-          window, under it on a narrower one). It is pinned with the stage but is not inside it: its holder, which has
-          no height of its own, is laid over the site's header. The header lays a white fade across the top of the
-          window for whatever scrolls under its floating nav, and inside the stage the button sat under that fade, so
-          it showed faint from the second part on (found and fixed on 4 Dec 2026; "it can happen at anypoint in the
-          scroll"). */}
-      {exit && (
-        <div className="pointer-events-none sticky top-0 z-[60] h-0">
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-[85rem] justify-end px-6 [--skip-pin:72px] md:px-10 md:[--skip-pin:84px] lg:px-14 xl:[--skip-pin:30px]"
-            style={{ paddingTop: 'max(12px, calc(var(--skip-pin) - var(--story-top, 0px)))' }}
-          >
-            <button
-              type="button"
-              onClick={skip}
-              tabIndex={skippable ? 0 : -1}
-              aria-hidden={!skippable}
-              {...event('nav', { item: exit.label })}
-              className={`relative inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-card pl-3.5 pr-3 font-sans text-[13px] font-semibold text-foreground shadow-[0_0_0_1px_rgb(23_21_28/0.08),0_10px_26px_-14px_rgb(23_21_28/0.35)] transition-[opacity,transform,box-shadow] duration-200 ease-out after:absolute after:-inset-2 hover:shadow-[0_0_0_1px_rgb(23_21_28/0.12),0_14px_28px_-14px_rgb(23_21_28/0.45)] active:scale-[0.97] ${
-                skippable ? 'pointer-events-auto opacity-100' : 'opacity-0'
-              }`}
-            >
-              {exit.label}
-              <svg aria-hidden="true" width="12" height="10" viewBox="0 0 12 10" className="text-accent-brand">
-                <path d="M1.5 1.2 5.3 5 1.5 8.8M6.7 1.2 10.5 5 6.7 8.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
       <div ref={stage} className="sticky top-0 h-svh w-full">
         <iframe
           ref={frame}

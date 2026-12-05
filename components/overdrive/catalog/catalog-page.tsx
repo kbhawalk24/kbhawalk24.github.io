@@ -10,7 +10,7 @@ import { CatalogAi } from '@/components/catalog-ai'
 import { WorkArcs } from '@/components/work-arcs'
 import { TalksRow } from '@/components/talks-row'
 import { ManagementSection } from '@/components/management/management-section'
-import { StoryExit, type StoryLeap } from '@/components/intro-story'
+import { StoryExit, type StoryExitHandle, type StoryLeap } from '@/components/intro-story'
 import { StoryHop, type HopHandle, type HopSpot } from '@/components/story-hop'
 
 // The homepage as a tabbed catalog entry (14 Nov 2026). The live homepage is
@@ -164,19 +164,26 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
   // Links are caught on click because the router changes the hash without a
   // hashchange event.
   useEffect(() => {
-    const open = (next: CatalogTab) => {
+    const open = (next: CatalogTab, top = 0) => {
       setTab(next)
-      window.scrollTo({ top: 0 })
+      window.scrollTo({ top })
       // The router scrolls to the hash target once the panel shows; undo it,
       // and move focus to the tab, since the link pressed may now be hidden.
       window.setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'instant' })
+        window.scrollTo({ top, behavior: 'instant' })
         document.getElementById(`tab-${next}`)?.focus({ preventScroll: true })
       }, 60)
     }
+    // Back and Forward fire a popstate and then, when the entries differ by
+    // their hash, a hashchange. Both land here (restore, then sync), and each
+    // sets the scroll a moment later; which came last used to depend on how
+    // far apart the two events arrived (about 10 ms to spare on the live
+    // site, and the wrong way round on a slower page, found 5 Dec 2026). So
+    // the hashchange that follows a popstate goes where the popstate said.
+    let traversed = { at: -1e9, y: undefined as number | undefined }
     // #contact is the Resume and LinkedIn buttons in the Overview, so it
     // opens the Overview like any hash that is not a tab's.
-    const sync = () => open(tabFromHash())
+    const sync = () => open(tabFromHash(), performance.now() - traversed.at < 400 ? traversed.y ?? 0 : 0)
     // Back and forward: show the entry's tab and return to where the reader
     // was on it (the position is kept on the history entry, below), instead
     // of sending them to the top.
@@ -184,6 +191,10 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
       setTab(tabFromHash())
       const y = (window.history.state as { catalogY?: number } | null)?.catalogY
       if (typeof y === 'number') window.setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 80)
+      return typeof y === 'number' ? y : undefined
+    }
+    const onPop = () => {
+      traversed = { at: performance.now(), y: restore() }
     }
     let saving = 0
     const remember = () => {
@@ -194,7 +205,23 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
         } catch {}
       }, 160)
     }
+    // From the story, a link to the projects (the site nav's Design work) sends her over on foot, as the tab does
+    // (selectTab, below). It is caught before the router, which would scroll the page to its top under her; the walk
+    // adds the history entry the router would have, so Back returns to the story.
+    const walked = new WeakSet<Event>()
+    const onLinkFirst = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (!a || a.target === '_blank' || a.pathname !== window.location.pathname || a.hash !== '#work') return
+      if (here.current.tab !== 'overview') return
+      here.current.push = true
+      if (exit.current?.leave()) {
+        walked.add(e)
+        e.preventDefault()
+      } else here.current.push = false
+    }
     const onClick = (e: MouseEvent) => {
+      if (walked.has(e)) return
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!a || a.target === '_blank' || a.pathname !== window.location.pathname) return
       const id = a.hash.slice(1)
@@ -205,27 +232,34 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
     }
     restore()
     window.addEventListener('hashchange', sync)
-    window.addEventListener('popstate', restore)
+    window.addEventListener('popstate', onPop)
     window.addEventListener('scroll', remember, { passive: true })
+    document.addEventListener('click', onLinkFirst, true)
     document.addEventListener('click', onClick)
     return () => {
       window.clearTimeout(saving)
       window.removeEventListener('hashchange', sync)
-      window.removeEventListener('popstate', restore)
+      window.removeEventListener('popstate', onPop)
       window.removeEventListener('scroll', remember)
+      document.removeEventListener('click', onLinkFirst, true)
       document.removeEventListener('click', onClick)
     }
   }, [])
 
-  // The way out of the scroll story (StoryExit, below). With a walk, she jogs off to the right as the story's stage
+  // The way out of the scroll story (StoryExit, below): when the reader opens Design work from the story, by its tab
+  // (selectTab) or by a link to it (the site nav's; onLinkFirst, above), the story is asked to send her off, and tells
+  // this page where she sets off from. Until 5 Dec 2026 a Skip to projects button in the story did the asking ("remove
+  // I think, also let the character stay as is if user moves to work tab"). With a walk, she jogs off to the right as the story's stage
   // fades; a moment later the page is at its top on the Design work tab, laid so far down that its first project's top
   // edge is at her feet, and it rises to its place with her on it (moved here frame by frame, on the film's clock and
   // curve, so the edge never leaves her feet). With none (reduced motion, or the film could not say where she
   // stands) the page changes at once and she is standing there. She stays while that tab is open (the frame is laid at
   // the page's top then, so she scrolls with the project), and is gone when another tab opens.
   const hop = useRef<HopHandle>(null)
+  const exit = useRef<StoryExitHandle>(null)
   const [guest, setGuest] = useState(false)
-  const here = useRef({ tab, guest, x: undefined as number | undefined })
+  // (push: the walk was asked for by a link, and adds a history entry as the router would have)
+  const here = useRef({ tab, guest, x: undefined as number | undefined, push: false })
   here.current.tab = tab
   here.current.guest = guest
   const toWork = useCallback((leap: StoryLeap | null) => {
@@ -238,7 +272,9 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
       const scrolled = window.scrollY > 8
       setTab('work')
       setGuest(true)
-      window.history.replaceState(null, '', '#work')
+      const push = here.current.push
+      here.current.push = false
+      window.history[push ? 'pushState' : 'replaceState'](null, '', '#work')
       window.scrollTo({ top: 0, behavior: 'instant' })
       window.setTimeout(() => {
         window.scrollTo({ top: 0, behavior: 'instant' })
@@ -319,6 +355,9 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
   // A click on the tab row: no scroll, and the hash follows without adding a
   // history entry per tab.
   const selectTab = useCallback((next: CatalogTab) => {
+    // From the story to the projects she walks over: the story takes the switch (toWork, above). When no story is
+    // playing (the page's opening is still running, or this page has no story) the tab changes as any other does.
+    if (next === 'work' && here.current.tab === 'overview' && exit.current?.leave()) return
     // The router answers a hash change by scrolling to its target; hold the
     // page exactly where it is.
     const y = window.scrollY
@@ -351,7 +390,7 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
           )}
           {/* The film version's opening is the name alone: no thread and no title. */}
           {introOn && !film && <CatalogOpening progress={progress} stageId="catalog-stage" />}
-          <StoryExit label="Skip to projects" toward={landingX} onLeave={toWork}>
+          <StoryExit ref={exit} toward={landingX} onLeave={toWork}>
           <main id="main" className="relative flex flex-1 flex-col">
             <CatalogHero tab={tab} onTab={selectTab} intro={intro} links={option === 'scroll'} />
             {/* The sections under the tabs take the header's width. */}

@@ -425,7 +425,8 @@ function poster() {
 // and asked whether it should replace the live one, she answered: "actually, keep current homepage, maybe just use the
 // new font, and given option to skip to projects where the characters walks/jumps over to that screen maybe?"; of the
 // leap it was first built as, "walk over and it can happen at anypoint in the scroll". The page lays this frame over
-// the whole window, clear and taking no input, and keeps it empty until its Skip to projects button is pressed. Then
+// the whole window, clear and taking no input, and keeps it empty until the reader opens its projects from the story
+// (by a Skip to projects button until 5 Dec 2026, by the Design work tab since). Then
 // it says where she goes, in CSS pixels of this frame, each end with her figure's scale:
 //   {film:'hello'} {film:'walk', from: {x, y, s, floor}, to: {x, y, s}, at, T} (she sets off from `from` at `at`, a time
 //   of day in ms, jogging level toward to.x for T ms; the story's frame draws her turning to go until then) {film:'rise', to, at, T}

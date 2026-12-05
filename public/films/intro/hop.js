@@ -2,8 +2,9 @@
 // whether it should replace the live one, she answered: "actually, keep current homepage, maybe just use the new font,
 // and given option to skip to projects where the characters walks/jumps over to that screen maybe?" It was first built
 // as a leap (kept in backup/hop-leap-3dec.js); asked whether the leap was right or she should walk over, she answered:
-// "walk over and it can happen at anypoint in the scroll". So the story has a Skip to projects button through all of
-// its parts, and pressing it sends her over on foot, from wherever she is: she turns and jogs to the right at the
+// "walk over and it can happen at anypoint in the scroll". So opening the page's projects from the story sends her over
+// on foot, from wherever she is (the story had a Skip to projects button for it until 5 Dec 2026; the Design work tab
+// does it since: "remove I think, also let the character stay as is if user moves to work tab"). She turns and jogs to the right at the
 // height she stands at, the story fades behind her, and the page's projects come up under her feet, their first
 // project's top edge arriving as the ground she is jogging on. That edge then rises to its place with her on it, as a
 // level of the story rises when she goes down to the next, and she jogs on a little, stops, opens her hands to the work
