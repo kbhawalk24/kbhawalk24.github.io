@@ -29,6 +29,12 @@ import type { TilePattern } from './tile-patterns'
 // are in its comment. The same evening she wrote "get rid of the graph background, only keep the diagonal lines,
 // contour etc": the grid is off Search's tile, which has waves of its own seed, as 605 has at the other end of the
 // list (with three patterns kept for four tiles, the waves are the one that repeats furthest apart).
+//
+// Keywords on each card (15 Dec 2026). Over the data agent card's top line she wrote: "call me design manager here ,
+// also I need so eye catching keywords here on this page in general". Of eight treatments drawn on the tab she first
+// asked for option 5's pills at the corners of the recording, then sent a picture of option 4 with "build this": white
+// tags at the top of the small card, above the line with the company, her title and the years. The mockups are in
+// private/mockups/design-work-keywords/.
 
 export interface FullTile {
   /** The `card` of the tile's events: the case study's slug. */
@@ -38,6 +44,10 @@ export interface FullTile {
   company: string
   role: string
   note: string
+  /** Three keywords for the project, drawn as white tags at the top of the card. Each is a term her vocabulary map
+   *  (private/vocabulary-map.md) marks as direct for that work, or one from her resume's skills line; she saw all
+   *  fifteen on a sheet before asking for the build. */
+  keywords: string[]
   href: string
   /** One sentence on what she did and its result. It reads `lead`, then `result` under the highlighter, then `tail`.
    *  Every figure in it is one the site already carries. */
@@ -75,10 +85,15 @@ export const WORK_FULL: FullTile[] = [
   // before, its hatch fading from the top right) and Search's on the left (right before).
   {
     id: 'agentic-discovery',
-    title: 'Intuit’s data agent',
+    // "Intuit’s data agent" until 15 Dec 2026, when she wrote over the card's name: "call this data agent instead of
+    // intuit's data agent". The card's top line still gives the company.
+    title: 'Data agent',
     company: 'Intuit',
-    role: 'Design lead',
+    // "Design lead" until 15 Dec 2026, when she wrote over this card's top line: "call me design manager here". Her
+    // title from August 2024 was Product Design Manager. The Collections card said Design lead too and changed with it.
+    role: 'Design manager',
     note: yearsOf('agentic-discovery'),
+    keywords: ['Agentic AI', 'Human-AI trust', 'Grounded answers'],
     href: hrefOf('agentic-discovery'),
     lead: 'I wrote the rules for an AI agent that finds data in Intuit’s catalog and shows the proof behind each answer; by March 2026 a question took ',
     result: '4 minutes to a verified answer',
@@ -108,6 +123,7 @@ export const WORK_FULL: FullTile[] = [
     company: 'Intuit',
     role: 'Principal Product Designer',
     note: yearsOf('search-2'),
+    keywords: ['Search and discovery', 'Information architecture', 'Research-led'],
     href: hrefOf('search-2'),
     lead: 'I led the research and wrote the specification for search in Intuit’s internal data catalog; at launch, searches on its Data Map tab put ',
     result: 'the right result first 89.24% of the time',
@@ -134,8 +150,9 @@ export const WORK_FULL: FullTile[] = [
     id: 'collections',
     title: 'Collections in Intuit’s data catalog',
     company: 'Intuit',
-    role: 'Design lead',
+    role: 'Design manager',
     note: '2024–2026',
+    keywords: ['AI context layer', 'Agent memory', 'Product strategy'],
     href: '/work/collections',
     lead: 'I set the strategy for Collections, saved sets of tables with a note on why each one is there; when the data agent used a collection as its context, ',
     result: 'search accuracy went over 99%',
@@ -159,6 +176,7 @@ export const WORK_FULL: FullTile[] = [
     company: 'Intuit',
     role: 'Founding designer',
     note: yearsOf('catalog-data-map-lineage'),
+    keywords: ['Zero to one', 'Object model', 'Data lineage'],
     href: hrefOf('catalog-data-map-lineage'),
     lead: 'As the founding designer of Intuit’s internal data catalog I designed it from 2021, and by March 2026 it had ',
     result: '6,673 monthly users',
@@ -183,6 +201,7 @@ export const WORK_FULL: FullTile[] = [
     company: '605',
     role: 'First design hire',
     note: yearsOf('605-tv-analytics'),
+    keywords: ['Data visualization', 'B2B SaaS analytics', 'Zero to one'],
     href: hrefOf('605-tv-analytics'),
     lead: 'As 605’s first design hire I led design for three TV analytics products, and pitches that used the new designs booked ',
     result: '$2M in additional revenue',

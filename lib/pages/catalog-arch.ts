@@ -201,14 +201,14 @@ export const ARCHITECTURE: Architecture = {
 
 // The time to data, as the site states it elsewhere (docs/FINDING-DATA-NARRATIVE.md, "each number labelled with the
 // stage it measures"): 45 days for the whole path in 2021 (her Career Record) and 20 in 2023 (Intuit's public figure at
-// AWS re:Invent 2025); 14.2 to 9.4 hours for the search step alone, August 2024 to July 2025, as on the Search 2.0
-// pages; and 45 minutes to 4 from a question to a verified answer with the data agent, as on its case study. The Career
+// AWS re:Invent 2025); 14.2 to 9.4 hours, the average time one person took to find the right data for a task (her
+// answer of 15 Dec 2026), August 2024 to July 2025, as on the Search 2.0 pages; and 45 minutes to 4 from a question to a verified answer with the data agent, as on its case study. The Career
 // Record reads the days and hours as one chain; the site keeps them apart, so the chart draws three rows.
 export const IMPACT: Impact = {
   id: 'what-it-delivered',
   label: 'So what',
   title: 'What the platform delivered, 2021 to 2026',
-  text: 'In 2021, finding a table, getting access to it and exploring it took 45 days, and by 2023 it took 20. The search step alone went from 14.2 hours in August 2024 to 9.4 by July 2025, and from March 2026 the data agent turned a question into a verified answer in four minutes, where it had taken 45. Over the same years Intuit retired the commercial catalog it paid for, and the share of its data certified as clean grew from under 1% to 80%.',
+  text: 'In 2021, finding a table, getting access to it and exploring it took 45 days, and by 2023 it took 20. Finding the right data for a task took one person 14.2 hours on average in August 2024 and 9.4 by July 2025, and from March 2026 the data agent turned a question into a verified answer in four minutes, where it had taken 45. Over the same years Intuit retired the commercial catalog it paid for, and the share of its data certified as clean, at three or more of five stars, grew from under 1% to 80%.',
   chart: {
     title: 'How long it took to get to data',
     sub: 'Three measures, each of a different step, from its own source.',
@@ -220,8 +220,8 @@ export const IMPACT: Impact = {
         to: { min: 20 * DAY, label: '20 days', when: '2023' },
       },
       {
-        name: 'Finding the right table',
-        what: 'the search step alone',
+        name: 'Finding the right data for a task',
+        what: 'one person, on average',
         from: { min: 14.2 * 60, label: '14.2 hours', when: 'Aug 2024' },
         to: { min: 9.4 * 60, label: '9.4 hours', when: 'Jul 2025' },
       },
@@ -241,7 +241,7 @@ export const IMPACT: Impact = {
     ],
   },
   figures: [
-    { fig: 'Under 1% → 80%', text: 'of Intuit’s data certified to its clean-data standard, by November 2025', whose: 'Shared with many teams' },
+    { fig: 'Under 1% → 80%', text: 'of Intuit’s data certified as clean, at three or more of five stars, by November 2025', whose: 'Shared with many teams' },
     { fig: '17 → 0', text: 'most severe data incidents in tax season, tax year 2025', whose: 'Shared with many teams' },
     { fig: '1,886 → 6,673', text: 'monthly users of the catalog, July 2023 to March 2026', whose: 'A figure many teams share' },
     { fig: '$4.5 million', text: 'in direct productivity savings in 2025, with 22,000 developer hours saved', whose: 'The platform’s 2025 year-end review' },
@@ -254,19 +254,19 @@ export const IMPACT: Impact = {
     title: 'Every result, and whose it was',
     head: ['When', 'What was measured', 'Change', 'Whose result'],
     rows: [
-      ['Jun 2021 to 2023', 'Time to find a table, get access to it and explore it, the whole path', '45 days → 20 days', 'Shared across the platform'],
-      ['Apr 2022 to Apr 2023', 'Searches with a click in the top five results', '68% → 96%', 'My design; engineering built the catalog'],
+      ['Jun 2021 to 2023', 'Time to find a table, get access to it and explore it, the whole path', '45 days → 20 days', 'Shared; 45 days was measured in 2021, and 20 days is Intuit’s public figure'],
+      ['Apr 2022 to Apr 2023', 'Of searches where someone clicked a result, the share that clicked one of the first five', '68% → 96%', 'My design; engineering built the catalog'],
       ['Fiscal 2023', 'The commercial catalog Intuit paid for', 'Retired', 'My design, with the catalog team'],
       ['Dec 2023', 'Lineage, four weeks after the brief', 'About 30,000 tables and 7,000 pipelines', 'My design'],
       ['Fiscal 2024', 'Data products newly at the standard’s third level, and discoverable', '1,600', 'Shared with the platform organisation'],
       ['Jul 2023 to Mar 2026', 'Monthly users of the catalog', '1,886 → 6,673', 'A figure many teams share'],
-      ['Jan 2024 to Jan 2026', 'Search sessions that ended in a click', '32% → 63%', 'Across the platform, measured in Amplitude, a product analytics tool'],
-      ['Aug 2024 to Jul 2025', 'Time to discover data, the search step alone', '14.2 hours → 9.4 hours', 'Across the platform; Intuit’s public figure'],
+      ['Jan 2024 to Jan 2026', 'Of all search sessions, the share that ended in a click', '32% → 63%', 'Across the platform, measured in Amplitude, a product analytics tool'],
+      ['Aug 2024 to Jul 2025', 'Average time one person took to find the right data for a task', '14.2 hours → 9.4 hours', 'Across the platform; Intuit’s public figure'],
       ['Oct 2024', 'Time to onboard data for marketing', '1 to 2 weeks → under 24 hours', 'My design; engineering built it'],
       ['Mar 2025', 'Data Map searches with the right first result', '81.31% → 89.24%', 'My design, taken to launch by a designer on my team'],
       ['Mar 2025', 'Time to get access to a real-time stream', '2 to 3 weeks → 3 days', 'A designer on my team'],
       ['Aug 2025', 'Time to get access to encrypted columns', '9 days → 3 days', 'A designer on my team'],
-      ['Nov 2025', 'Share of Intuit’s data certified to its clean-data standard', 'Under 1% → 80%', 'Shared with many teams'],
+      ['Nov 2025', 'Share of Intuit’s data certified as clean, at three or more of the standard’s five stars', 'Under 1% → 80%', 'Shared with many teams'],
       ['Tax year 2025', 'Most severe data incidents in tax season', '17 → 0', 'Shared with many teams'],
       ['2025', 'Direct productivity savings, and developer hours saved', '$4.5 million; 22,000 hours', 'The platform’s 2025 year-end review'],
       ['Mar 2026', 'Time from a question to a verified answer, with the data agent', '45 minutes → 4 minutes', 'My interaction model; a designer on my team and engineering built the agent'],

@@ -469,6 +469,22 @@ html:has(.cs-wrap) header nav[aria-label='Site'] ul::after {
   display: inline-block;
   white-space: nowrap;
 }
+/* The project's keywords (15 Dec 2026, her pick of eight treatments: "build this", over a picture of the fourth):
+   white tags at the top of the small card, above its top line. A tag never breaks inside; the row wraps. */
+.work-full-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.work-full-tags > li {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
 @container work-full (min-width: 560px) {
   .work-full-body {
     gap: 20px;

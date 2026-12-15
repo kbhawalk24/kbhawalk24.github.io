@@ -83,7 +83,7 @@ export const CATALOG_CS: CsPage = {
     },
     {
       label: 'Why it matters.',
-      text: 'Searches with a click in the top five results went from 68% to 96%, and the commercial catalog was retired. Onboarding data for marketing went from one to two weeks to under 24 hours.',
+      text: 'The share of clicks on search results that were in the top five went from 68% to 96%, and the commercial catalog was retired. Onboarding data for marketing went from one to two weeks to under 24 hours.',
     },
   ],
   blocks: [
@@ -105,7 +105,7 @@ export const CATALOG_CS: CsPage = {
       text: 'The evidence is on the result',
       nav: 'Evidence on the result',
       year: '2021 to 2024',
-      result: { fig: '68% → 96%', what: 'of searches had a click in the top five' },
+      result: { fig: '68% → 96%', what: 'of clicks on search results were in the top five' },
     },
     {
       kind: 'p',

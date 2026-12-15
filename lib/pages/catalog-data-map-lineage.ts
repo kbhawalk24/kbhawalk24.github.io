@@ -42,7 +42,7 @@ export const CATALOG_DATA_MAP_LINEAGE: ShortPage = {
     },
   ],
   stats: [
-    { value: '68% → 96%', label: 'Searches with a click in the top five, Apr 2022 to Apr 2023' },
+    { value: '68% → 96%', label: 'Clicks on search results that were in the top five, Apr 2022 to Apr 2023' },
     { value: '1–2 weeks → under 24 hours', label: 'To get marketing data onboarded' },
     { value: '4 weeks', label: 'From the brief to the lineage launch, Dec 2023' },
   ],
@@ -116,7 +116,7 @@ export const CATALOG_DATA_MAP_LINEAGE: ShortPage = {
           items: [
             { value: '2', title: 'customer tables with nearly identical names', text: 'One analyst had to ask the help channel which to trust. One of the two had not been refreshed in over a year.' },
             { value: '7', title: 'signals added in the first year', text: 'Description, trust flags, ownership, the SQL behind a view, column popularity, open in a notebook, and search inside a schema.' },
-            { value: '68% → 96%', title: 'searches with a click in the top five, by April 2023', text: 'The commercial catalog was retired in fiscal 2023.' },
+            { value: '68% → 96%', title: 'clicks on search results that were in the top five, by April 2023', text: 'The commercial catalog was retired in fiscal 2023.' },
           ],
         },
       ],
@@ -233,7 +233,7 @@ export const CATALOG_DATA_MAP_LINEAGE: ShortPage = {
           type: 'table',
           head: ['When', 'What was measured', 'Change', 'Whose result'],
           rows: [
-            ['Apr 2022 to Apr 2023', 'Searches with a click in the top five results', '68% → 96%', 'My design; engineering built the catalog'],
+            ['Apr 2022 to Apr 2023', 'Of searches where someone clicked a result, the share that clicked one of the first five', '68% → 96%', 'My design; engineering built the catalog'],
             ['FY23', 'The commercial catalog', 'Retired', 'My design; shared with the catalog team'],
             ['Dec 6, 2023', 'Lineage, 4 weeks from the brief', 'About 30,000 tables and 7,000 pipelines', 'My design'],
             ['Jul 2024', 'Monthly users of lineage', '450–500', 'My design'],

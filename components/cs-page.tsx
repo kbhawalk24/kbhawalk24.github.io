@@ -489,7 +489,7 @@ const OUTCOMES = [
     k: 'search',
     label: 'Search',
     figure: '68% → 96%',
-    text: 'of searches had a click in the top five results, from April 2022 to April 2023',
+    text: 'of clicks on search results were in the top five, from April 2022 to April 2023',
     whose: 'My design; engineering built the catalog',
   },
   {
@@ -634,9 +634,9 @@ const FIGURES = [
     whose: 'Across the platform, measured in Amplitude, a product analytics tool',
   },
   {
-    label: 'Time to discover data',
+    label: 'Time to find the right data',
     figure: '14.2 h → 9.4 h',
-    text: 'for the search step alone, August 2024 to July 2025',
+    text: 'on average for one person on one task, August 2024 to July 2025',
     whose: 'Across the platform',
   },
 ]

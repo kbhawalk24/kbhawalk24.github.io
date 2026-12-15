@@ -57,7 +57,7 @@ export const SEARCH_2: ShortPage = {
   stats: [
     { value: '81.31% → 89.24%', label: 'How often the first result was the right one, Data Map search, at launch in Mar 2025' },
     { value: '32% → 63%', label: 'Search sessions that ended in a click, Jan 2024 to Jan 2026 (41% in Aug 2024, before the first launch)' },
-    { value: '14.2 h → 9.4 h', label: 'Time to discover data, the search step only, Aug 2024 to Jul 2025' },
+    { value: '14.2 h → 9.4 h', label: 'Average time one person took to find the right data for a task, Aug 2024 to Jul 2025' },
   ],
   hero: {
     src: '/work/search-2/recreated/hero.mp4',
@@ -389,7 +389,7 @@ export const SEARCH_2: ShortPage = {
             },
             {
               tension: 'I left measurement out of the first scope.',
-              decision: 'That was my miss. When someone searched for an exact table name, results that were close in meaning could rank above it. The share of searches with a click in the top five results fell from 96% on the old search to 94% in July 2025, and we saw it only after launch. A fast path for exact names fixed the ranking, and the figure was 95% by January 2026.',
+              decision: 'That was my miss. When someone searched for an exact table name, results that were close in meaning could rank above it. The share of clicks on search results that were in the top five fell from 96% on the old search to 94% in July 2025, and we saw it only after launch. A fast path for exact names fixed the ranking, and the figure was 95% by January 2026.',
             },
             {
               tension: 'The search service cannot change a group of filter values once it is applied.',
@@ -411,7 +411,7 @@ export const SEARCH_2: ShortPage = {
             { value: '81.31% → 89.24%', title: 'first-result precision, Data Map search, Mar 2025', text: 'Across 10,000 data products and 460,000 attributes. My design and specification, carried to launch by a designer on my team; ranking by search engineering.' },
             { value: '+58%', title: 'more precise results when the search is phrased by meaning, table search, Nov 2024', text: '+12.5% for keyword searches, across 320,000 tables. My design; the search-model team built the ranking.' },
             { value: '32% → 63%', title: 'of searches ended in a click, Jan 2024 to Jan 2026', text: '41% in Aug 2024, 61% in Jul 2025. Platform-wide, tracked in Amplitude, a product analytics tool.' },
-            { value: '14.2 h → 9.4 h', title: 'time to discover data, Aug 2024 to Jul 2025', text: 'Platform-wide; Intuit’s public figure, AWS re:Invent 2025.' },
+            { value: '14.2 h → 9.4 h', title: 'average time one person took to find the right data for a task, Aug 2024 to Jul 2025', text: 'Platform-wide; Intuit’s public figure, AWS re:Invent 2025.' },
           ],
         },
         { type: 'subhead', text: 'What it set up' },

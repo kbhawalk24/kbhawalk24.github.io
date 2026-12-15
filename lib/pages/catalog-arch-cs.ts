@@ -39,7 +39,7 @@ export const CATALOG_ARCH_CS: CsPage = {
     },
     {
       label: 'Why it matters.',
-      text: 'Intuit retired the commercial catalog in fiscal 2023. By March 2026 the catalog had 6,673 monthly users, and the share of Intuit’s data certified as clean had grown from under 1% to 80%. Both are results many teams share.',
+      text: 'Intuit retired the commercial catalog in fiscal 2023. By March 2026 the catalog had 6,673 monthly users, and the share of Intuit’s data certified as clean, at three or more of five stars, had grown from under 1% to 80%. Both are results many teams share.',
     },
   ],
   blocks: [
@@ -78,7 +78,7 @@ export const CATALOG_ARCH_CS: CsPage = {
       text: 'Where is the data I need?',
       nav: 'Find it',
       year: 'Fiscal 2022 to 2025',
-      result: { fig: '68% → 96%', what: 'of searches had a click in the top five, fiscal 2023' },
+      result: { fig: '68% → 96%', what: 'of clicks on search results were in the top five, fiscal 2023' },
     },
     {
       kind: 'p',
@@ -101,7 +101,7 @@ export const CATALOG_ARCH_CS: CsPage = {
     },
     {
       kind: 'p',
-      text: 'With the catalog’s first version and the Data Map, searches with a click in the top five results went from 68% to 96%, and in fiscal 2023 the catalog replaced the commercial catalog.',
+      text: 'With the catalog’s first version and the Data Map, the share of clicks on search results that were in the top five went from 68% to 96%, and in fiscal 2023 the catalog replaced the commercial catalog.',
     },
     { kind: 'h3', id: 'one-search', label: 'Nov 2024 to Aug 2025', text: 'One search for every kind of data' },
     {
@@ -262,7 +262,7 @@ export const CATALOG_ARCH_CS: CsPage = {
       text: 'What does my data still need from me?',
       nav: 'Look after it',
       year: 'Fiscal 2022 to 2026',
-      result: { fig: 'Under 1% → 80%', what: 'of data certified to the clean-data standard, a shared result' },
+      result: { fig: 'Under 1% → 80%', what: 'of data certified as clean, at three or more of five stars, a shared result' },
     },
     {
       kind: 'p',
@@ -287,7 +287,7 @@ export const CATALOG_ARCH_CS: CsPage = {
     { kind: 'h3', id: 'promotion', label: 'Nov 2025 · My team, with partner designers', text: 'Fix the gaps, earn the next star' },
     {
       kind: 'p',
-      text: 'Owners also needed a way to raise their score in the catalog itself. The standard rolled out in two stages, from two stars to three and then from three to four. With partner designers, my team designed the promotion path for each way data enters the platform, using the request and tracker from onboarding. Four stars launched in November 2025, and the share of data certified to the standard went from under 1% to 80%, a result shared with many teams.',
+      text: 'Owners also needed a way to raise their score in the catalog itself. The standard rolled out in two stages, from two stars to three and then from three to four. With partner designers, my team designed the promotion path for each way data enters the platform, using the request and tracker from onboarding. Four stars launched in November 2025, and the share of data certified as clean, at three stars or more, went from under 1% to 80%, a result shared with many teams.',
     },
     {
       kind: 'clip',
@@ -307,7 +307,7 @@ export const CATALOG_ARCH_CS: CsPage = {
     },
     {
       kind: 'p',
-      text: 'In 2021, finding a table, getting access to it and exploring it took 45 days, and by 2023 it took 20. The search step alone went from 14.2 hours in August 2024 to 9.4 by July 2025, and from March 2026 the data agent turned a question into a verified answer in four minutes, where it had taken 45.',
+      text: 'In 2021, finding a table, getting access to it and exploring it took 45 days, and by 2023 it took 20. Finding the right data for a task took one person 14.2 hours on average in August 2024 and 9.4 by July 2025, and from March 2026 the data agent turned a question into a verified answer in four minutes, where it had taken 45.',
     },
     {
       kind: 'p',
@@ -432,7 +432,7 @@ export const ARCH_SUMMARY: ArchSummaryData = {
     figures: [
       { fig: 'Retired', what: 'the commercial catalog, in fiscal 2023' },
       { fig: '6,673', what: 'monthly users in March 2026' },
-      { fig: 'Under 1% → 80%', what: 'of Intuit’s data certified as clean' },
+      { fig: 'Under 1% → 80%', what: 'of Intuit’s data certified as clean, at three or more of five stars' },
     ],
     note: 'The last two are results many teams share.',
   },
@@ -484,7 +484,7 @@ export const ARCH_FACTS: {
     {
       label: 'Impact',
       lines: [
-        { fig: '68% → 96%', text: 'of searches with a click in the top five', note: 'fiscal 2023' },
+        { fig: '68% → 96%', text: 'of clicks on search results were in the top five', note: 'fiscal 2023' },
         { fig: '45 → 20 days', text: 'to find, get access to and explore a table', note: '2021 to 2023' },
         { fig: '6,673', text: 'monthly users', note: 'Mar 2026' },
       ],
@@ -512,12 +512,12 @@ const RESULT: Record<string, { fig?: string; what?: string; whose: Whose }> = {
   // The Access stop keeps the access designer's three days. For an hour it led with onboarding's under 24 hours, to
   // "lead with hers"; she asked "what does access have to do with under 24 hours", and it has nothing to do with it.
   'get-it': { whose: 'team' },
-  'look-after-it': { what: 'of data certified to the clean-data standard', whose: 'shared' },
+  'look-after-it': { what: 'of data certified as clean, at three or more of five stars', whose: 'shared' },
   'so-what': { whose: 'shared' },
 }
 
 const WHOSE_CELL: Record<string, string> = {
-  'Shared across the platform': '((shared)) Across the platform',
+  'Shared; 45 days was measured in 2021, and 20 days is Intuit’s public figure': '((shared)) 45 days was measured in 2021; 20 days is Intuit’s public figure',
   'My design; engineering built the catalog': '((mine)) Engineering built the catalog',
   'My design, with the catalog team': '((mine)) With the catalog team',
   'My design': '((mine))',
@@ -594,58 +594,24 @@ export const ARCH_SUMMARY4: ArchSummaryData = {
     figures: [
       { fig: 'Retired', what: 'the commercial catalog, in fiscal 2023', whose: 'mine' },
       { fig: '6,673', what: 'monthly users in March 2026', whose: 'shared' },
-      { fig: 'Under 1% → 80%', what: 'of Intuit’s data certified as clean', whose: 'shared' },
+      { fig: 'Under 1% → 80%', what: 'of Intuit’s data certified as clean, at three or more of five stars', whose: 'shared' },
     ],
   },
 }
 
-/**
- * Item 4, proposed (15 Dec 2026): figures that clashed or did not say what they measure. Three facts are hers, each
- * asked on its own and recorded in private/shipped.md:
+/*
+ * Item 4, kept (15 Dec 2026, "Keep it"): figures that clashed or did not say what they measure. Three facts are hers,
+ * each asked on its own and recorded in private/shipped.md:
  *   - 68% to 96% counts, of the searches where someone clicked a result, the share that clicked one of the first five
  *     ("Yes, that's right"). A reader had set it beside the 63% of search sessions that end in a click and taken the
  *     two to contradict each other.
  *   - 14.2 and 9.4 hours are the average time one person took to find the right data for a task ("Yes, that's right").
  *   - "Certified" in under 1% to 80% means three stars or more on the standard's five levels ("Three stars or more").
  * The fourth is in the sources: 45 days was measured in 2021 (her Career Record) and 20 days is Intuit's public figure
- * for 2023. Each pair below is the page's old wording and its new one; `reworded` fails on the dev server if a pair no
- * longer finds its words.
+ * for 2023. It was first built as a rewording of ?v=arch-7 alone. Once she kept it, the words went into the data every
+ * version of 14 Dec reads (above, and IMPACT in catalog-arch.ts) and into every other page that states these figures,
+ * as corrections of fact made in place.
  */
-const REWORD: [string, string][] = [
-  ['of searches had a click in the top five, fiscal 2023', 'of clicks on search results were in the top five, fiscal 2023'],
-  ['searches with a click in the top five results went from 68% to 96%', 'the share of clicks on search results that were in the top five went from 68% to 96%'],
-  ['Searches with a click in the top five results', 'Of searches where someone clicked a result, the share that clicked one of the first five'],
-  ['Search sessions that ended in a click', 'Of all search sessions, the share that ended in a click'],
-  [
-    'The search step alone went from 14.2 hours in August 2024 to 9.4 by July 2025',
-    'Finding the right data for a task took one person 14.2 hours on average in August 2024 and 9.4 by July 2025',
-  ],
-  ['Time to discover data, the search step alone', 'Average time one person took to find the right data for a task'],
-  ['of data certified to the clean-data standard', 'of data certified as clean, at three or more of five stars'],
-  ['Share of Intuit’s data certified to its clean-data standard', 'Share of Intuit’s data certified as clean, at three or more of the standard’s five stars'],
-  ['((shared)) Across the platform', '((shared)) 45 days was measured in 2021; 20 days is Intuit’s public figure'],
-]
-const reworded = <T,>(value: T): T => {
-  let json = JSON.stringify(value)
-  for (const [from, to] of REWORD) {
-    if (!json.includes(from)) {
-      if (process.env.NODE_ENV !== 'production') throw new Error(`Item 4: "${from}" is no longer on the page`)
-      continue
-    }
-    json = json.split(from).join(to)
-  }
-  return JSON.parse(json) as T
-}
-
-export const CATALOG_ARCH_CS6: CsPage = { ...CATALOG_ARCH_CS5, blocks: reworded(CATALOG_ARCH_CS5.blocks) }
-
-export const ARCH_FACTS4: typeof ARCH_FACTS = {
-  ...ARCH_FACTS3,
-  cards: ARCH_FACTS3.cards.map((c) => ({
-    ...c,
-    lines: c.lines.map((l) => (l.fig === '68% → 96%' ? { ...l, text: 'of clicks on search results were in the top five' } : l)),
-  })),
-}
 
 /** The four platform figures, each tagged Shared; the last one's source moves from the owner's line into its words. */
 export const IMPACT_FIGURES2: Impact['figures'] = IMPACT.figures.map((f) => ({
@@ -654,21 +620,45 @@ export const IMPACT_FIGURES2: Impact['figures'] = IMPACT.figures.map((f) => ({
   text: f.whose.startsWith('The platform') ? `${f.text}, from the platform’s year-end review` : f.text,
 }))
 
-/* Item 4, the rest of it: In 60 seconds, the four figures and the chart's second row. */
-const CLEAN = 'certified as clean, at three or more of five stars'
-export const ARCH_SUMMARY5: ArchSummaryData = {
-  ...ARCH_SUMMARY4,
-  matters: {
-    ...ARCH_SUMMARY4.matters,
-    figures: ARCH_SUMMARY4.matters.figures.map((f) => (f.fig === 'Under 1% → 80%' ? { ...f, what: `of Intuit’s data ${CLEAN}` } : f)),
-  },
+/**
+ * Item 5, proposed (15 Dec 2026): one word for a table's rating. Two readers counted six or seven names on the page
+ * for what they took to be one idea (trust flags, maturity score, maturity scorecard, levels, stars, certified,
+ * certification), and one could not tell a trust flag from a maturity score. They are two things, so the section's
+ * first sentence now names both. A level of the clean-data standard is said once to be shown as stars (her answer of
+ * 16 Nov 2026: the standard has five levels; her Career Record counts them in stars, "2→3 star, then 3→4 star", and
+ * her answer of 15 Dec was "Three stars or more"), and after that the page says stars. The mark that shows them has
+ * one name, the maturity score. Each pair is the page's old wording and its new one; `reworded` fails on the dev
+ * server if a pair no longer finds its words. Dropping the item means pointing `arch-7` back to `CATALOG_ARCH_CS5`.
+ */
+const ONE_WORD: [string, string][] = [
+  // The timeline's result for the section, and the same result in the table.
+  ['more data products at the standard’s third level, fiscal 2024', 'more data products at three stars, fiscal 2024'],
+  ['Data products newly at the standard’s third level, and discoverable', 'Data products newly at three stars, and discoverable'],
+  // The section's first sentence said what the standard is, right over "Trust flags", which are not the standard.
+  [
+    'Intuit’s clean-data standard rates data on five levels, and people needed to see a table’s level where they choose data.',
+    'The catalog shows how far to trust a table in two ways: trust flags, and stars.',
+  ],
+  // The standard is explained where its mark is, a level is said to be a star once, and "scorecard" gives way.
+  [
+    'In fiscal 2024 I designed the maturity scorecard, which shows each table’s level on the standard where you look at the table. That year 1,600 more data products reached the third level and could be found in the catalog',
+    'Intuit’s clean-data standard rates data on five levels, and the catalog shows a table’s level as stars. In fiscal 2024 I designed the maturity score, which shows those stars where you look at the table. That year 1,600 more data products reached three stars and could be found in the catalog',
+  ],
+  ['A table’s maturity score, beside its name. Sample data.', 'A table’s maturity score, three stars, beside its name. Sample data.'],
+  // "Certification" stood two sections before the page says what certified means.
+  ['and certification later reused it too.', 'and promoting a table to its next star later reused it too.'],
+  ['its data product and maturity level,', 'its data product and maturity score,'],
+]
+const reworded = <T,>(value: T, pairs: [string, string][]): T => {
+  let json = JSON.stringify(value)
+  for (const [from, to] of pairs) {
+    if (!json.includes(from)) {
+      if (process.env.NODE_ENV !== 'production') throw new Error(`The review's rewording: "${from}" is no longer on the page`)
+      continue
+    }
+    json = json.split(from).join(to)
+  }
+  return JSON.parse(json) as T
 }
-export const IMPACT_FIGURES3: Impact['figures'] = IMPACT_FIGURES2.map((f) =>
-  f.fig === 'Under 1% → 80%' ? { ...f, text: `of Intuit’s data ${CLEAN}, by November 2025` } : f,
-)
-export const IMPACT_CHART2: Impact['chart'] = {
-  ...IMPACT.chart,
-  rows: IMPACT.chart.rows.map((r) =>
-    r.what === 'the search step alone' ? { ...r, name: 'Finding the right data for a task', what: 'one person, on average' } : r,
-  ),
-}
+
+export const CATALOG_ARCH_CS7: CsPage = { ...CATALOG_ARCH_CS5, blocks: reworded(CATALOG_ARCH_CS5.blocks, ONE_WORD) }

@@ -343,7 +343,7 @@ export const HOW_I_MANAGE = {
   opening: [
     // [[double brackets]] mark the outcomes the page runs a highlighter over.
     'From August 2024 to July 2026 I led product design for Intuit’s enterprise data platform as its Product Design Manager. The platform is where people at the company produce, certify, find and get access to its data. I managed three designers directly and two more indirectly, working with sixteen product managers.',
-    '[[Every designer who reported to me was promoted.]] The platform’s wider design group, which included my team, shipped [[24 launches]] from 2024 to 2026. Its work contributed to two results shared with many other teams. The share of the company’s data certified to its clean-data standard, which rates data on five levels, grew [[from under 1% to 80%]] by November 2025. The most severe data incidents during tax season fell [[from 17 to 0]] in tax year 2025.',
+    '[[Every designer who reported to me was promoted.]] The platform’s wider design group, which included my team, shipped [[24 launches]] from 2024 to 2026. Its work contributed to two results shared with many other teams. The share of the company’s data certified as clean, at three or more of the five levels of its clean-data standard, grew [[from under 1% to 80%]] by November 2025. The most severe data incidents during tax season fell [[from 17 to 0]] in tax year 2025.',
     'I treated the platform’s seven product areas as one connected product.',
   ],
   // Each area with a few words on what it is, for a reader who has never

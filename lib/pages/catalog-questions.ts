@@ -94,7 +94,7 @@ export const CATALOG_QUESTIONS: QuestionPage = {
           when: '2021 to 2024',
           title: 'Five lines to choose a table',
           text: [
-            'In my first year I gave tables their first signals, among them a description, an owner and trust flags. By April 2023, 96% of searches had a click in the top five results, up from 68%, and the commercial catalog was retired. Search 2.0, my 2024 redesign, put the evidence on the result itself.',
+            'In my first year I gave tables their first signals, among them a description, an owner and trust flags. By April 2023, 96% of clicks on search results were in the top five, up from 68%, and the commercial catalog was retired. Search 2.0, my 2024 redesign, put the evidence on the result itself.',
           ],
           links: [{ text: 'Search 2.0', href: '/work/search-2' }],
           clip: {
@@ -300,7 +300,7 @@ export const CATALOG_QUESTIONS: QuestionPage = {
     links: [{ text: 'the Search 2.0 page', href: '/work/search-2' }],
     head: ['When', 'What was measured', 'Change', 'Whose result'],
     rows: [
-      ['Apr 2022 to Apr 2023', 'Searches with a click in the top five results', '68% → 96%', 'My design; engineering built the catalog'],
+      ['Apr 2022 to Apr 2023', 'Of searches where someone clicked a result, the share that clicked one of the first five', '68% → 96%', 'My design; engineering built the catalog'],
       ['Fiscal 2023', 'The commercial catalog', 'Retired', 'My design; shared with the catalog team'],
       ['Dec 6, 2023', 'Lineage, 4 weeks from the brief', 'About 30,000 tables and 7,000 pipelines', 'My design'],
       ['Jul 2024', 'Monthly users of lineage', '450 to 500', 'My design'],

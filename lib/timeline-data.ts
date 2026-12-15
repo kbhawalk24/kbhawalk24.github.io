@@ -111,7 +111,7 @@ export const ROLES: TimelineRole[] = [
         headline: 'Set the design strategy for the clean-data standard',
         detail:
           'Every way data is produced follows the same steps, and producers and consumers see the same display of maturity. Peak-season P0 and P1 incidents fell from 17 to 0, a result many teams share.',
-        impact: { value: '<1% → 80%', label: 'Of the data estate meeting the standard', shared: true },
+        impact: { value: '<1% → 80%', label: 'Of the data estate certified as clean, at three or more of five stars', shared: true },
         href: '/#management',
       },
       {
@@ -190,7 +190,7 @@ export const ROLES: TimelineRole[] = [
         headline: 'Founded the internal data catalog from scratch',
         detail:
           'I added trust flags, documentation, query information, ownership and new sources, enough for the company to retire the third-party catalog it was paying for.',
-        impact: { value: '68% → 96%', label: 'Searches with a click in the top five, Apr 2022 to Apr 2023' },
+        impact: { value: '68% → 96%', label: 'Clicks on search results that were in the top five, Apr 2022 to Apr 2023' },
         href: '/work/catalog-data-map-lineage',
       },
       {

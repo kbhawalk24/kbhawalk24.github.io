@@ -28,20 +28,16 @@ import {
   ARCH_FACTS,
   ARCH_FACTS2,
   ARCH_FACTS3,
-  ARCH_FACTS4,
   ARCH_SUMMARY,
   ARCH_SUMMARY3,
   ARCH_SUMMARY4,
-  ARCH_SUMMARY5,
   CATALOG_ARCH_CS,
   CATALOG_ARCH_CS2,
   CATALOG_ARCH_CS3,
   CATALOG_ARCH_CS4,
   CATALOG_ARCH_CS5,
-  CATALOG_ARCH_CS6,
-  IMPACT_CHART2,
+  CATALOG_ARCH_CS7,
   IMPACT_FIGURES2,
-  IMPACT_FIGURES3,
 } from '@/lib/pages/catalog-arch-cs'
 import { ArchFacts, ArchMap, ArchSummary } from '@/components/catalog-arch-map'
 import { CATALOG_QUESTIONS as CATALOG_QUESTIONS_V1 } from '@/lib/pages/catalog-v1/catalog-questions'
@@ -52,7 +48,7 @@ const VERSIONS: CatalogVersion[] = [
   {
     id: 'arch-7',
     when: '14 Dec, late night',
-    name: 'the review, one item at a time. Item 2, proposed: every result says whose it is',
+    name: 'the review, one item at a time. Items 1 to 4 kept. Item 5, proposed: one word, stars, for a table’s rating',
   },
   {
     id: 'arch-6',
@@ -121,12 +117,12 @@ export function CatalogVersionsPage() {
         // so no map; In 60 seconds lists the page's five parts where it listed the map's six layers.
         'arch-7': (
           <CsPageLayout
-            page={publishable(CATALOG_ARCH_CS6)}
+            page={publishable(CATALOG_ARCH_CS7)}
             timeline="caps"
             leadFirst="fit"
-            metaView={<ArchFacts key="meta" facts={ARCH_FACTS4} />}
-            summaryView={<ArchSummary key="summary" arch={ARCHITECTURE} summary={ARCH_SUMMARY5} />}
-            slots={{ 'time-chart': <TimeChart chart={IMPACT_CHART2} />, figures: <ImpactFigures figures={IMPACT_FIGURES3} /> }}
+            metaView={<ArchFacts key="meta" facts={ARCH_FACTS3} />}
+            summaryView={<ArchSummary key="summary" arch={ARCHITECTURE} summary={ARCH_SUMMARY4} />}
+            slots={{ 'time-chart': archSlots['time-chart'], figures: <ImpactFigures figures={IMPACT_FIGURES2} /> }}
           />
         ),
         'arch-6': (

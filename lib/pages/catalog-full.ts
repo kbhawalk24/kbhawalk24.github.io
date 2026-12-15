@@ -99,7 +99,7 @@ export const CATALOG_FULL: FullPage = {
     {
       label: 'Search',
       figure: '68% → 96%',
-      text: 'of searches had a click in the top five results, from April 2022 to April 2023',
+      text: 'of clicks on search results were in the top five, from April 2022 to April 2023',
       whose: 'My design; engineering built the catalog',
     },
     {
@@ -175,7 +175,7 @@ export const CATALOG_FULL: FullPage = {
       links: [{ text: 'Search 2.0', href: '/work/search-2' }],
       impact: {
         figure: '68% → 96%',
-        text: 'of searches had a click in the top five results, from April 2022 to April 2023, with the first version of the catalog and the Data Map.',
+        text: 'of clicks on search results were in the top five, from April 2022 to April 2023, with the first version of the catalog and the Data Map.',
         whose: 'My design; engineering built the catalog.',
       },
       shot: {

@@ -16,7 +16,8 @@ import { drawPattern } from '@/lib/tile-patterns'
 // recording whole in a white window. Beside it, a
 // card at half white (her pick of 13 Dec, "option 2, white highlight"): the company, the title she held and the years,
 // the project's name, and one sentence on what she did with its result under a white highlighter. The whole tile opens
-// the case study.
+// the case study. Since 15 Dec 2026 the card opens on the project's three keywords as white tags (her pick of eight
+// treatments, "build this" over a picture of the fourth).
 //
 // Each tile fills the screen (14 Dec 2026, "make the full tile occupy full screen"), as a card of its own ("I need this
 // to not bleed into each other, each section still needs to be a huge card and separate", the same day): a rounded card
@@ -157,7 +158,7 @@ function Tile({ tile, first }: { tile: FullTile; first: boolean }) {
       <Link
         href={tile.href}
         aria-labelledby={`${id}-name`}
-        aria-describedby={`${id}-facts ${id}-line ${id}-shows`}
+        aria-describedby={`${id}-tags ${id}-facts ${id}-line ${id}-shows`}
         className="absolute inset-0 block overflow-hidden rounded-[inherit]"
         {...event('work-card', { card: tile.id, via: 'tile' })}
       >
@@ -230,6 +231,14 @@ function Tile({ tile, first }: { tile: FullTile; first: boolean }) {
           )}
         </div>
         <div ref={card} className="work-full-card rounded-[12px] bg-white/50 text-foreground">
+          {/* The project's keywords, as white tags (app/globals.css, .work-full-tags). They are plain text: the whole
+              tile is the one link, so they carry no event. The role is spelled out because Safari drops a list's role
+              once its bullets are styled away. */}
+          <ul id={`${id}-tags`} role="list" aria-label="Keywords" className="work-full-tags font-sans font-semibold text-foreground">
+            {tile.keywords.map((word) => (
+              <li key={word}>{word}</li>
+            ))}
+          </ul>
           {/* The company, the title she held and the years, parted by dots; a part that starts a line drops its dot
               (app/globals.css, .work-full-facts). The quieter text is the ink lightened, not the site's grey: on the
               half-white card over a tile's darker end the grey fell under 4.5:1 on a phone. */}

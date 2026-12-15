@@ -136,7 +136,7 @@ export const CATALOG_CASE: CasePage = {
       problem: [
         'An analyst had to ask a help channel which of two nearly identical customer tables to trust. One had not been refreshed in over a year, and the search results did not say so.',
       ],
-      result: { figure: '68% → 96%', text: 'of searches had a click in the top five results, from April 2022 to April 2023' },
+      result: { figure: '68% → 96%', text: 'of clicks on search results were in the top five, from April 2022 to April 2023' },
       rows: [{ one: 'results' }, { one: 'data-map' }, { one: 'one-search' }],
     },
     {
@@ -335,7 +335,7 @@ export const CATALOG_CASE: CasePage = {
     text: 'By March 2026 the catalog had 6,673 monthly users across 320,000 tables, a figure many teams share. Intuit showed it on stage at AWS re:Invent 2025, Amazon’s cloud conference.',
     head: ['When', 'What was measured', 'Change', 'Whose result'],
     rows: [
-      ['Apr 2022 to Apr 2023', 'Searches with a click in the top five results', '68% → 96%', 'My design; engineering built the catalog'],
+      ['Apr 2022 to Apr 2023', 'Of searches where someone clicked a result, the share that clicked one of the first five', '68% → 96%', 'My design; engineering built the catalog'],
       ['Fiscal 2023', 'The commercial catalog', 'Retired', 'My design; shared with the catalog team'],
       ['Dec 6, 2023', 'Lineage, 4 weeks from the brief', 'About 30,000 tables and 7,000 pipelines', 'My design'],
       ['Jul 2024', 'Monthly users of lineage', '450 to 500', 'My design'],

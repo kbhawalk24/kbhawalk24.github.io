@@ -232,7 +232,7 @@ export const SEARCH_CS: CsPage = {
       items: [
         'I designed columns as results of their own, and engineering vetoed them, because one column name matches across thousands of tables. They have not come back. Of 726 questions to the help channel from January to July 2025, 48% needed a human expert, and 45% of those asked for the column definitions of a single table.',
         'Two lines on the right of the designed result were cut before launch: a table’s size, and its lineage counts, the number of tables that feed it and depend on it.',
-        'When someone searched for an exact table name, results close in meaning could rank above it. The share of searches with a click in the top five results fell from 96% on the old search to 94% in July 2025. A fast path for exact names fixed the ranking, and the figure was 95% by January 2026.',
+        'When someone searched for an exact table name, results close in meaning could rank above it. The share of clicks on search results that were in the top five fell from 96% on the old search to 94% in July 2025. A fast path for exact names fixed the ranking, and the figure was 95% by January 2026.',
         'The search service cannot change a group of filter values once it is applied, so a person clears the group and picks again. I accepted that rather than ask for a custom backend.',
       ],
     },

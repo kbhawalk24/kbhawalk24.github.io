@@ -213,7 +213,7 @@ export const CATALOG_BUILD: CsPage = {
       text: 'The clean-data standard, shown and earned',
       nav: 'Data maturity',
       year: '2023 to 2025',
-      result: { fig: 'Under 1% → 80%', what: 'of data certified to the clean-data standard, a shared result' },
+      result: { fig: 'Under 1% → 80%', what: 'of data certified as clean, at three or more of five stars, a shared result' },
     },
     {
       kind: 'p',
@@ -231,7 +231,7 @@ export const CATALOG_BUILD: CsPage = {
     {
       kind: 'p',
       // The two stages are in her Career Record; the fourth level's launch and the partner designers in the source kit.
-      text: 'Owners also needed a way to raise their score in the catalog itself. The standard rolled out in two stages, from two stars to three and then from three to four. With partner designers, my team designed the promotion path for each way data enters the platform, using the request and tracker from onboarding. Four stars launched in November 2025, and the share of data certified to the standard went from under 1% to 80%, a result shared with many teams.',
+      text: 'Owners also needed a way to raise their score in the catalog itself. The standard rolled out in two stages, from two stars to three and then from three to four. With partner designers, my team designed the promotion path for each way data enters the platform, using the request and tracker from onboarding. Four stars launched in November 2025, and the share of data certified as clean, at three stars or more, went from under 1% to 80%, a result shared with many teams.',
     },
     {
       kind: 'p',
@@ -278,11 +278,11 @@ export const CATALOG_BUILD: CsPage = {
       text: 'Search, redone as the catalog grew',
       nav: 'Search',
       year: '2021 to 2026',
-      result: { fig: '68% → 96%', what: 'of searches had a click in the top five, fiscal 2023' },
+      result: { fig: '68% → 96%', what: 'of clicks on search results were in the top five, fiscal 2023' },
     },
     {
       kind: 'p',
-      text: 'With the catalog’s first version and the Data Map, searches with a click in the top five results went from 68% to 96%. In 2023 I led the design of Data Copilot, Intuit’s first AI data agent, which found tables, wrote and explained SQL, and let people explore data by asking questions. In 2024 I redesigned search from research as [Search 2.0](/work/search-2), and in 2026 the catalog moved into the tools engineers work in, as [a data agent](/work/agentic-discovery).',
+      text: 'With the catalog’s first version and the Data Map, the share of clicks on search results that were in the top five went from 68% to 96%. In 2023 I led the design of Data Copilot, Intuit’s first AI data agent, which found tables, wrote and explained SQL, and let people explore data by asking questions. In 2024 I redesigned search from research as [Search 2.0](/work/search-2), and in 2026 the catalog moved into the tools engineers work in, as [a data agent](/work/agentic-discovery).',
     },
 
     { kind: 'h2', id: 'the-result', text: 'The result', year: 'March 2026', result: { fig: '6,673', what: 'monthly users, a figure many teams share' } },

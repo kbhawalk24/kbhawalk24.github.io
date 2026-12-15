@@ -42,7 +42,7 @@ const ROWS: Row[] = [
     label: 'Data maturity',
     kind: 'area',
     wins: [
-      { id: 'clean', value: MANAGEMENT.shipped.lead.value, caption: 'Share of the company’s data certified to the clean-data standard, by Nov 2025' },
+      { id: 'clean', value: MANAGEMENT.shipped.lead.value, caption: 'Share of the company’s data certified as clean, at three or more of five levels, by Nov 2025' },
       { id: 'p0', value: fig('17 → 0'), caption: 'Most severe data incidents during tax season, tax year 2025' },
     ],
   },

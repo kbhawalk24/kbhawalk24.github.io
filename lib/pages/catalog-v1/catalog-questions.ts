@@ -81,7 +81,7 @@ export const CATALOG_QUESTIONS: QuestionPage = {
           when: '2021 to 2024',
           title: 'Enough on every result to choose without opening it',
           text: [
-            'In my first year I added the signals a person needs to judge a table without asking anyone, among them a description, an owner, and flags that warn about a table or vouch for it. By April 2023, 96% of searches had a click in the top five results, up from 68% a year earlier, and the commercial catalog was retired.',
+            'In my first year I added the signals a person needs to judge a table without asking anyone, among them a description, an owner, and flags that warn about a table or vouch for it. By April 2023, 96% of clicks on search results were in the top five, up from 68% a year earlier, and the commercial catalog was retired.',
             'When I redesigned search in 2024, I put the evidence on the result itself: who owns the table, when it was last refreshed, how big it is, how many people query it and what it is connected to. A person can rule a table out from the list. That redesign has its own page, Search 2.0.',
           ],
           links: [{ text: 'Search 2.0', href: '/work/search-2' }],
@@ -317,7 +317,7 @@ export const CATALOG_QUESTIONS: QuestionPage = {
     links: [{ text: 'the Search 2.0 page', href: '/work/search-2' }],
     head: ['When', 'What was measured', 'Change', 'Whose result'],
     rows: [
-      ['Apr 2022 to Apr 2023', 'Searches with a click in the top five results', '68% → 96%', 'My design; engineering built the catalog'],
+      ['Apr 2022 to Apr 2023', 'Of searches where someone clicked a result, the share that clicked one of the first five', '68% → 96%', 'My design; engineering built the catalog'],
       ['Fiscal 2023', 'The commercial catalog', 'Retired', 'My design; shared with the catalog team'],
       ['Dec 6, 2023', 'Lineage, 4 weeks from the brief', 'About 30,000 tables and 7,000 pipelines', 'My design'],
       ['Jul 2024', 'Monthly users of lineage', '450–500', 'My design'],

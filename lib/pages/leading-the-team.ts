@@ -248,7 +248,7 @@ export const LEADING_THE_TEAM: ShortPage = {
             ['Dec 2024 to Sep 2025', 'Access requests, six launches', 'Streams 2–3 weeks → 3 days; decryption 9 → 3 days', 'The access designer on my team; I kept the designer on access'],
             ['Aug 7, 2025', 'Collections shipped', 'A saved working set of data, now the agent’s context', 'My strategy; designed by my team'],
             ['Tax year 2025', 'Incident investigations with column-level lineage', 'About 4 hours → minutes', 'The lineage designer on my team'],
-            ['Nov 2025', 'Share of the data estate meeting the clean-data standard, fourth-level certification', 'Under 1% → 80%', 'Platform-wide; my team designed the certification flow'],
+            ['Nov 2025', 'Share of the data estate certified as clean, at three or more of the clean-data standard’s five levels', 'Under 1% → 80%', 'Platform-wide; my team designed the certification flow'],
             ['FY25', 'Development time on one redesign, prototyped in code', '90% less', 'A designer on my team; the practice I set'],
             ['Jul 2024 to Mar 2026', 'Monthly users of the platform', '2,664 → 6,673', 'Shared'],
           ],

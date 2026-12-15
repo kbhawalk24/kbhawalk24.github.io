@@ -197,7 +197,7 @@ export const CATALOG_FIGURES: FigurePage = {
       'In 2021 the catalog searched tables by name and said nothing about whether a table was live or stale. The brief was to retire the commercial catalog that ran beside it.',
     how: 'About 20 feedback sessions in 2022, research sessions in April 2024, state and edge-case maps, and product analytics in Amplitude.',
     impact: [
-      { figure: '68% to 96%', text: 'of searches with a click in the top five results', when: 'Apr 2022 to Apr 2023' },
+      { figure: '68% to 96%', text: 'of clicks on search results were in the top five', when: 'Apr 2022 to Apr 2023' },
       { figure: 'Retired', text: 'the commercial catalog', when: 'fiscal 2023' },
       { figure: 'Under 24 hours', text: 'to onboard marketing data, from 1 to 2 weeks', when: 'Oct 2024' },
       { figure: '6,673', text: 'monthly users across 320,000 tables, shared with many teams', when: 'Mar 2026' },
