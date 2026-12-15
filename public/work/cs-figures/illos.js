@@ -510,7 +510,49 @@
       <ol class="fu">${rows.map(([m, l, t, h], i) => `<li><div class="sv-l"><p class="fu-q"><span class="kn-n">${pad(i + 1)}</span>${esc(m)}</p><p class="sv-sub">${esc(l)}</p></div><i class="fu-arrow" aria-hidden="true"></i><div class="kn-tile fu-a"><p class="fu-t">${esc(t)}</p>${h}</div></li>`).join('')}</ol>`;
   }
 
-  const MOUNT = { screenvs: screenVs, twoanswers: twoAnswers, followups, shot, rounds, qmix, line, anatomy, twoplaces: twoPlaces, eval: evalIllo, who: whoActs, thread, merge, ai: builtWithAI, reviewer };
-  // On the portfolio each figure is mounted by components/cs-embed.tsx, inside its own shadow root.
+  // Dec 15: the opening figure of case study B, retold as a knowledge graph. Three layers, bottom first, each with
+  // what is in it and whether it shipped. Static, like the others.
+  function layers(root) {
+    const body = stage(root, 'The semantic context layer, in three stages');
+    const rows = [
+      ['3', 'Relationships', 'Knowledge graph', 'Entities and joins, with provenance on every edge: observed, declared or inferred.',
+        '<svg class="ly-g" viewBox="0 0 250 34" aria-hidden="true"><rect x=".5" y=".5" width="62" height="33" rx="6"/><text x="31" y="21">Filer</text><line x1="63" y1="17" x2="93" y2="17"/><rect x="93.5" y=".5" width="84" height="33" rx="6"/><text x="135" y="21">Tax return</text><line class="dash" x1="178" y1="17" x2="198" y2="17"/><rect x="198.5" y=".5" width="51" height="33" rx="6"/><text x="224" y="21">Order</text></svg>',
+        'Concept', 'In the prototype', 0],
+      ['2', 'Semantics', 'Semantic layer', 'Annotations on tables, queries and documents aggregate into the team’s term definitions.',
+        '<p class="ly-term"><b>Returning filer</b><span>Filed last season and e-filed again this season.</span></p>',
+        'Concept', 'In the prototype', 0],
+      ['1', 'Curated assets', 'Collections with annotations', 'A team’s set of tables, each with a free-text annotation on why it belongs.',
+        '<p class="ly-note">“Count only complete orders.”</p>',
+        'Shipped', 'Aug 2025. Ranked first at retrieval, Feb 2026', 1],
+    ];
+    body.innerHTML = `<ol class="ly">${rows.map(([n, q, name, what, pic, st, when, on]) => `<li class="kn-tile${on ? ' on' : ''}">
+      <div class="ly-l"><p class="kn-mono">${esc(q)}</p><p class="ly-name"><span class="kn-n">${pad(Number(n))}</span>${esc(name)}</p><p class="ly-what">${esc(what)}</p></div>
+      <div class="ly-pic">${pic}</div>
+      <div class="ly-st"><p class="kn-status"><i${on ? '' : ' class="wait"'}></i>${esc(st)}</p><p class="ly-when">${esc(when)}</p></div></li>`).join('')}</ol>
+      <p class="ly-foot">Built bottom-up. Each layer is derived from the one below it.</p>`;
+  }
+
+  // Dec 15: engineering's "query resolution flow", simplified for case study B. Signal categories only: no weights,
+  // service names or table names from the design document.
+  function arch(root) {
+    const body = stage(root, 'How the agent resolves a question, simplified');
+    const derived = ['Catalog search', 'Query history (SQL patterns)', 'Per-user memory', 'Knowledge graph (themes to tables)', 'Business-unit usage', 'Lineage'];
+    const authored = [['Collections', 'Highest weight'], ['Feedback on answers', '']];
+    body.innerHTML = `<div class="ar">
+      <div class="ar-col ar-q"><p class="kn-mono">Question</p><div class="kn-tile ar-box"><b>Intent classification</b><span>Discovery, schema, query or access</span></div></div>
+      <i class="ar-to" aria-hidden="true"></i>
+      <div class="ar-col ar-sig"><p class="kn-mono">Parallel retrieval</p>
+        <div class="kn-tile ar-grp"><p class="ar-h">Derived signals</p><ul>${derived.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+        <div class="kn-tile ar-grp on"><p class="ar-h">Authored signals</p><ul>${authored.map(([d, n]) => `<li>${esc(d)}${n ? `<em>${esc(n)}</em>` : ''}</li>`).join('')}</ul></div></div>
+      <i class="ar-to" aria-hidden="true"></i>
+      <div class="ar-col ar-f"><p class="kn-mono">Ranking</p><div class="kn-tile ar-box"><b>Evidence fusion</b><span>One score per candidate table</span></div>
+        <div class="kn-tile ar-box"><b>Ranked tables</b><span>Passed to the model as an evidence brief</span></div>
+        <div class="kn-tile ar-box"><b>Response</b><span>Tables, SQL, answer</span></div></div>
+    </div>
+    <p class="ar-loop"><i aria-hidden="true"></i>Traces and feedback from each response are promoted back into memory and the knowledge graph.</p>
+    <p class="ly-foot">Simplified from engineering’s design document. The interface work in this case study is the authored group, and making the whole ranking inspectable.</p>`;
+  }
+
+  const MOUNT = { arch, layers, screenvs: screenVs, twoanswers: twoAnswers, followups, shot, rounds, qmix, line, anatomy, twoplaces: twoPlaces, eval: evalIllo, who: whoActs, thread, merge, ai: builtWithAI, reviewer };
   window.__csIllos = MOUNT;
 })();

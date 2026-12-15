@@ -532,3 +532,38 @@ ol.fu > li { margin: 0 !important; padding: 0 !important; }
 .kn-twhen > .kn-mono, .kn-twho > .kn-mono { display: block; line-height: 16px; }
 .kn-loop > li .kn-n { display: block; line-height: 16px; }
 .kn-loop > li .kn-n { margin-top: 0; }
+
+/* Dec 15: "One collection, three layers", the opening figure of case study B. */
+.ly { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ly > li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 190px; gap: 24px; align-items: center; padding: 20px 24px; }
+.ly > li.on { box-shadow: 0 0 0 1.5px var(--accent), 0 8px 24px rgba(13, 51, 63, .06); }
+.ly-name { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 4px !important; font: 600 20px/28px var(--tight); color: var(--t1); }
+.ly-what { margin: 0 !important; font: 400 14px/22px var(--sans); color: var(--t2); }
+.ly-pic { min-width: 0; }
+.ly-note, .ly-term { margin: 0 !important; padding: 10px 14px; border-radius: 8px; background: var(--wash, #f4f6f8); font: 400 14px/22px var(--sans); color: var(--t1); }
+.ly-term b { display: block; font-weight: 600; }
+.ly-term span { color: var(--t2); }
+.ly-g { display: block; width: 100%; max-width: 250px; height: auto; overflow: visible; }
+.ly-g rect { fill: #fff; stroke: rgba(13, 51, 63, .28); }
+.ly-g text { font: 500 12px var(--sans); fill: var(--t1); text-anchor: middle; }
+.ly-g line { stroke: var(--accent); stroke-width: 1.5; }
+.ly-g line.dash { stroke-dasharray: 3 3; stroke: var(--t3); }
+.ly-when { margin: 4px 0 0 16px !important; font: 400 13px/18px var(--sans); color: var(--t2); }
+.ly-foot { margin: 16px 0 0 !important; font: 400 13px/20px var(--sans); color: var(--t2); }
+
+/* Dec 15: the simplified query resolution flow (case study B, section 4). */
+.ar { display: grid; grid-template-columns: minmax(0, .8fr) 28px minmax(0, 1.25fr) 28px minmax(0, 1fr); align-items: center; }
+.ar-col { display: grid; gap: 10px; align-content: center; }
+.ar-col > .kn-mono { margin: 0 0 2px !important; }
+.ar-box, .ar-grp { padding: 14px 16px; }
+.ar-box b { display: block; font: 600 15px/22px var(--tight); color: var(--t1); }
+.ar-box span { display: block; font: 400 13px/19px var(--sans); color: var(--t2); }
+.ar-grp.on { box-shadow: 0 0 0 1.5px var(--accent), 0 8px 24px rgba(13, 51, 63, .06); }
+.ar-h { margin: 0 0 6px !important; font: 600 13px/18px var(--sans); color: var(--t1); }
+.ar-grp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ar-grp li { display: flex; justify-content: space-between; gap: 12px; font: 400 13px/20px var(--sans); color: var(--t2); }
+.ar-grp li em { font: 500 11px/20px var(--mono); font-style: normal; color: var(--accent); white-space: nowrap; }
+.ar-to { justify-self: center; width: 16px; height: 1.5px; background: var(--t3); position: relative; }
+.ar-to::after { content: ''; position: absolute; right: -1px; top: -3.5px; width: 7px; height: 7px; border-top: 1.5px solid var(--t3); border-right: 1.5px solid var(--t3); transform: rotate(45deg); }
+.ar-loop { display: flex; align-items: center; gap: 10px; margin: 18px 0 0 !important; padding-top: 14px; border-top: 1px dashed rgba(13, 51, 63, .22); font: 400 13px/20px var(--sans); color: var(--t2); }
+.ar-loop i { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--t3); border-radius: 50%; border-right-color: transparent; }

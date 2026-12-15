@@ -15,7 +15,7 @@ import { useEffect, useRef } from 'react'
 
 const BASE = '/work/cs-figures'
 /** The copies' version: change it when the files in public/work/cs-figures change, so a browser loads the new ones. */
-const V = '1'
+const V = '2'
 
 type Mount = (root: HTMLElement) => void
 declare global {
