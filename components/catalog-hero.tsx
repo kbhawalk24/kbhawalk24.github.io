@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { easeInOut, easeOut, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'motion/react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
@@ -479,6 +479,12 @@ export function CatalogHero({
   // The load-in. Initial states always render, so SSR and hydration agree;
   // reduced motion gets a zero-length transition instead of the choreography.
   const reduce = useReducedMotion() === true
+  // The server cannot know the reader's motion setting, so its HTML always has
+  // the tab row's packet. The packet is left out for reduced motion only after
+  // mount, so the first render in the browser matches that HTML (React error
+  // #418 on the live homepage under reduced motion, found 1 Dec 2026).
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const enter = (duration: number, delay = 0) => (reduce ? { duration: 0 } : { duration, delay, ease: EASE_OUT })
   // Pieces the opening reveals itself, and everything on a return visit,
   // skip their timed load-in.
@@ -600,7 +606,7 @@ export function CatalogHero({
               transition={settle(1.1, 0.65)}
               className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-foreground/10"
             />
-            {!reduce && !instant && (
+            {!(mounted && reduce) && !instant && (
               <motion.span
                 aria-hidden="true"
                 initial={{ transform: 'translateX(-100%)', opacity: 0 }}

@@ -1,0 +1,5 @@
+/* The portfolio's own fonts: League Spartan for titles and numerals, Mulish for captions and labels,
+   IBM Plex Mono for years and part labels (all SIL OFL 1.1). */
+@font-face { font-family: 'Spartan'; src: url(LeagueSpartan.ttf) format('truetype'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Mulish'; src: url(Mulish.ttf) format('truetype'); font-weight: 200 1000; font-display: block; }
+@font-face { font-family: 'Plex'; src: url(IBMPlexMono.ttf) format('truetype'); font-weight: 500; font-display: block; }

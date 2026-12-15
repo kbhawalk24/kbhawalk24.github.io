@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import { useState } from 'react'
 import { Plus } from 'lucide-react'
 
 import { event } from '@/lib/analytics'
@@ -24,8 +26,8 @@ import { Sketch, drawSlot } from './sketch'
 // markers on localhost only, so an empty slot can never reach the live site.
 
 const H = HOW_I_MANAGE
-const PARTS = [...H.parts.map((c) => ({ id: c.id, label: c.label })), { id: H.impact.id, label: H.impact.label }]
-const SHOW_SLOTS = process.env.NODE_ENV !== 'production'
+export const PARTS = [...H.parts.map((c) => ({ id: c.id, label: c.label })), { id: H.impact.id, label: H.impact.label }]
+export const SHOW_SLOTS = process.env.NODE_ENV !== 'production'
 
 // Type, one scale under the page header (the name is 56px, heavy):
 //   24  a part's heading                   League Spartan 600
@@ -36,13 +38,13 @@ const SHOW_SLOTS = process.env.NODE_ENV !== 'production'
 //   11  "Before", "After" and the three    the site's mono micro label
 //       labels over a part's gist
 // Nothing is bold inside a paragraph, and no size is used for two jobs.
-const PART = 'font-heading text-[22px] font-semibold leading-[1.15] tracking-[-0.015em] text-foreground md:text-2xl'
-const SUB = 'font-heading text-xl font-semibold leading-[1.2] tracking-[-0.01em] text-foreground'
-const PROSE = 'font-sans text-[17px] leading-[1.65] text-[#33332f] md:text-lg md:leading-[1.65]'
-const CAPTION = 'mt-3 font-sans text-sm leading-[1.45] text-muted-foreground'
+export const PART = 'font-heading text-[22px] font-semibold leading-[1.15] tracking-[-0.015em] text-foreground md:text-2xl'
+export const SUB = 'font-heading text-xl font-semibold leading-[1.2] tracking-[-0.01em] text-foreground'
+export const PROSE = 'font-sans text-[17px] leading-[1.65] text-[#33332f] md:text-lg md:leading-[1.65]'
+export const CAPTION = 'mt-3 font-sans text-sm leading-[1.45] text-muted-foreground'
 
-type Fig = { src: string; width: number; height: number; alt: string; caption: string; tint: string; zoom: string; at: string; wide?: boolean }
-type Row = {
+export type Fig = { src: string; width: number; height: number; alt: string; caption: string; tint: string; zoom: string; at: string; wide?: boolean }
+export type Row = {
   paras: readonly string[]
   figure?: Fig
   /** More than one artifact under the same paragraphs, stacked. */
@@ -55,7 +57,7 @@ type Row = {
 /** An artifact, large and plain: the screenshot zoomed to the part worth
  *  reading, flat on a white card. No device frame, tint or tilt, so the
  *  interface itself is what the reader sees. */
-function Artifact({ f }: { f: Fig }) {
+export function Artifact({ f }: { f: Fig }) {
   return (
     <figure>
       <div
@@ -70,7 +72,7 @@ function Artifact({ f }: { f: Fig }) {
 }
 
 /** Where an artifact will go. Localhost only. */
-function Slot({ label }: { label: string }) {
+export function Slot({ label }: { label: string }) {
   if (!SHOW_SLOTS) return null
   return (
     <p className="relative flex items-start gap-2.5 px-3.5 py-2.5 font-sans text-sm leading-[1.4] text-accent-brand">
@@ -83,7 +85,7 @@ function Slot({ label }: { label: string }) {
   )
 }
 
-function Slides({ steps }: { steps: readonly string[] }) {
+export function Slides({ steps }: { steps: readonly string[] }) {
   return (
     <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {steps.map((s, i) => (
@@ -97,7 +99,7 @@ function Slides({ steps }: { steps: readonly string[] }) {
 }
 
 /** The opening paragraph, with a highlighter run over each [[marked]] outcome. */
-function Marked({ text }: { text: string }) {
+export function Marked({ text }: { text: string }) {
   return (
     <>
       {text.split(/\[\[|\]\]/).map((part, i) =>
@@ -148,7 +150,7 @@ function StoryRow({ row, paired }: { row: Row; paired: boolean }) {
   )
 }
 
-export function HowIManage() {
+function HowIManageNow() {
   // The same marker the case studies' Contents card uses.
   const current = useActiveSection(PARTS.map((p) => `manage-${p.id}`)).replace('manage-', '')
 
@@ -268,3 +270,41 @@ export function HowIManage() {
     </div>
   )
 }
+
+// On localhost the tab has three more versions beside this one (14 Dec 2026): her pick of the mockups, the blueprint
+// drawings with fewer words (how-i-manage-blueprint.tsx); the same with nothing the story or the case studies already
+// say (how-i-manage-no-repeats.tsx); and that one with its pictures as a Mid-century Cartoon, her pick of ten styles
+// (how-i-manage-cartoon.tsx). A Version menu at the bottom right switches between them, and ?mgmt=blueprint,
+// ?mgmt=no-repeats or ?mgmt=cartoon opens one (management-versions.tsx). None is in a production build, where HowIManage
+// is the tab above.
+const LOCAL = process.env.NODE_ENV !== 'production'
+const Blueprint = LOCAL
+  ? dynamic(() => import('./how-i-manage-blueprint').then((m) => m.HowIManageBlueprint), { ssr: false, loading: () => <HowIManageNow /> })
+  : null
+const NoRepeats = LOCAL
+  ? dynamic(() => import('./how-i-manage-no-repeats').then((m) => m.HowIManageNoRepeats), { ssr: false, loading: () => <HowIManageNow /> })
+  : null
+const Cartoon = LOCAL
+  ? dynamic(() => import('./how-i-manage-cartoon').then((m) => m.HowIManageCartoon), { ssr: false, loading: () => <HowIManageNow /> })
+  : null
+const Versions = LOCAL ? dynamic(() => import('./management-versions').then((m) => m.ManagementVersions), { ssr: false }) : null
+
+function HowIManageLocal() {
+  const [version, setVersion] = useState('now')
+  return (
+    <>
+      {Blueprint && version === 'blueprint' ? (
+        <Blueprint />
+      ) : NoRepeats && version === 'no-repeats' ? (
+        <NoRepeats />
+      ) : Cartoon && version === 'cartoon' ? (
+        <Cartoon />
+      ) : (
+        <HowIManageNow />
+      )}
+      {Versions && <Versions version={version} onPick={setVersion} />}
+    </>
+  )
+}
+
+export const HowIManage = LOCAL ? HowIManageLocal : HowIManageNow

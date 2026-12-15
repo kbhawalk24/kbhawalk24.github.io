@@ -8,6 +8,9 @@ import { SiteHeader } from '@/components/site-header'
 import { CATALOG_TABS, CatalogHero, CatalogIntroContext, CatalogOpening, Step, type CatalogIntro, CatalogOverviewPanel, type CatalogOverview, type CatalogTab } from '@/components/catalog-hero'
 import { CatalogAi } from '@/components/catalog-ai'
 import { WorkArcs } from '@/components/work-arcs'
+import { WorkGrid } from '@/components/work-grid'
+import { WorkFull } from '@/components/work-full'
+import { GRID_GAP } from '@/lib/work-grid'
 import { TalksRow } from '@/components/talks-row'
 import { ManagementSection } from '@/components/management/management-section'
 import { StoryExit, type StoryExitHandle, type StoryLeap } from '@/components/intro-story'
@@ -42,13 +45,18 @@ let openingPlayed = false
 // straight edge and, where she is tall enough to stand in front of the header's tab row, to the right of it; with no
 // `from` it is the edge's right end. Until the Design work tab is open its projects are not laid out, so the spot is
 // first reckoned from the header, which shares their margins, and then measured.
+// Where the projects are the grid of tiles (components/work-grid.tsx, the homepage's Design work tab), that edge is two
+// tiles' top edges with a gap between the two columns, and she never stops over the gap: she stands on the nearer
+// tile, or on the other when that would put her in front of the header's tab row.
 const HER_HEIGHT = 505 // her figure's height, in its own units
 function landingSpot(from?: number, step = 0): HopSpot & { clear: number } {
   const W = window.innerWidth
   const tall = W < 640 ? 44 : Math.min(124, Math.max(64, 0.086 * W + 10))
   const inset = W < 640 ? 36 : W < 1024 ? 56 : 104
   const half = 0.31 * tall
-  const list = document.querySelector<HTMLElement>('#panel-work ol')?.getBoundingClientRect()
+  const projects = document.querySelector<HTMLElement>('#panel-work ol')
+  // (on the full-width cards she stands on the first card itself, which is set in from the list by the column's margins)
+  const list = (projects?.classList.contains('work-full') ? projects.querySelector('li') : projects)?.getBoundingClientRect()
   const pad = W >= 1024 ? 56 : W >= 768 ? 40 : 24
   const laid = !!list && list.width > 0
   const left = laid ? list.left : (W - Math.min(W, 1360)) / 2 + pad
@@ -61,7 +69,18 @@ function landingSpot(from?: number, step = 0): HopSpot & { clear: number } {
   const max = right - inset
   // (in front of the row she stands clear of it by her open arms and a little more)
   const min = Math.min(max, W < 640 ? left + 18 + half : Math.max(left + 18 + half, rowEnd + 40 + 0.55 * tall))
-  const x = from == null ? max : Math.min(max, Math.max(min, from + step))
+  let x = from == null ? max : Math.min(max, Math.max(min, from + step))
+  if (projects?.classList.contains('work-grid') && right - left >= GRID_GAP.wide) {
+    // (clear of the gap by her open arms, so neither hand hangs over it)
+    const before = left + (right - left) * GRID_GAP.from - 0.5 * tall
+    const after = left + (right - left) * GRID_GAP.to + 0.5 * tall
+    if (x > before && x < after) {
+      const nearer = x - before <= after - x ? before : after
+      const other = nearer === before ? after : before
+      const fits = (at: number) => at >= min && at <= max
+      x = fits(nearer) ? nearer : fits(other) ? other : x
+    }
+  }
   // `clear`: how far across she has to be before she is as high as the header, so she never passes in front of its words
   return { x, y: top, s: tall / HER_HEIGHT, clear: W < 640 ? 0 : rowEnd + 12 + half }
 }
@@ -93,7 +112,10 @@ const tabFromHash = (): CatalogTab => {
   return CATALOG_TABS.some((t) => t.id === id) ? (id as CatalogTab) : 'overview'
 }
 
-export function CatalogPage({ option }: { option: CatalogOverview }) {
+/** `work`: what the Design work tab holds. 'cards' is the run of full-width cards, the homepage's until 8 Dec 2026 and
+ *  still the experimental pages'; 'grid' is the four case studies as tiles of mixed heights ("Build C3"), the
+ *  homepage's since then (app/page.tsx). */
+export function CatalogPage({ option, work = 'cards' }: { option: CatalogOverview; work?: 'cards' | 'grid' | 'full' }) {
   const [tab, setTab] = useState<CatalogTab>('overview')
 
   // The opening: on a desktop with motion allowed, the page loads with the
@@ -407,11 +429,7 @@ export function CatalogPage({ option }: { option: CatalogOverview }) {
                   className="catalog-panel relative flex-1 [&_.max-w-6xl]:max-w-[85rem]"
                 >
                   {t.id === 'overview' && <CatalogOverviewPanel overview={option} />}
-                  {t.id === 'work' && (
-                    <Step at={3}>
-                      <WorkArcs heading={false} />
-                    </Step>
-                  )}
+                  {t.id === 'work' && <Step at={3}>{work === 'full' ? <WorkFull /> : work === 'grid' ? <WorkGrid /> : <WorkArcs heading={false} />}</Step>}
                   {t.id === 'management' && (
                     // The lineage graph measures itself, so it mounts afresh
                     // each time its tab opens.

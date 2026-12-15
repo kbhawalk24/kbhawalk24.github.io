@@ -13,11 +13,20 @@ import { StoryCards } from '@/components/intro-story'
 // maybe?" So the story is as it was, with its cards in the Yuyu hand (StoryCards look="soft": no outline, a soft shadow,
 // figures in the site's number font in blue), and it offers a way to skip to the projects (catalog-page.tsx).
 // /overdrive/home-scroll keeps the film's own cards.
+// Its Design work tab is a grid of tiles since 8 Dec 2026 (components/work-grid.tsx; her picks are in lib/work-grid.ts).
+// It was built on /overdrive/home-grid with six tiles. Asked whether it should replace the cards here, she answered:
+// "replace only for local and only show it for the actual case studies nothing extra." So this page has the grid, with
+// the four case studies and no other tile, and that change waits here, unpushed, until she says to push it.
+// /overdrive/home-scroll keeps the Design work tab's full-width cards, to compare.
+// Since 13 Dec 2026 the Design work tab is full-width tiles in the grid's style (components/work-full.tsx; her words
+// in lib/work-full.ts): "keep current style of design work page but go back to doing full tile view of projects with
+// not cropped videos of the protoypes along with brief blurb about what each project is about". The grid stays on
+// /overdrive/home-grid.
 
 export default function Page() {
   return (
     <StoryCards look="soft">
-      <CatalogPage option="scroll" />
+      <CatalogPage option="scroll" work="full" />
     </StoryCards>
   )
 }

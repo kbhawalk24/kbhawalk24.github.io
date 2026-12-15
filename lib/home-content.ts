@@ -378,7 +378,7 @@ export const HOW_I_MANAGE = {
         },
         {
           paras: [
-            'Designers were pulled across unrelated areas, design was brought in after a problem had already been framed, and what we knew about the platform’s users sat in scattered notes. So I changed how work reached the designers, and when.',
+            'Design was brought in after a problem had already been framed, and what we knew about the platform’s users sat in scattered notes. So I changed how work reached the designers, and when.',
           ],
         },
       ],
@@ -390,15 +390,15 @@ export const HOW_I_MANAGE = {
       // The part in three lines for a reader who skims: every word is from
       // the paragraphs below it.
       gist: {
-        problem: 'Designers were pulled across unrelated product areas.',
-        bet: 'I put every request into one tracker that every product manager could see, and gave each designer a fixed set of areas.',
+        problem: 'Design work was coordinated case by case.',
+        bet: 'I put every request into one tracker that every product manager could see.',
         outcome: 'The designer for data access shipped six launches in ten months.',
       },
       rows: [
         {
           paras: [
             'I replaced case-by-case coordination with a few fixed routines, starting with intake. Every design request went into one tracker, a shared table of every design project with its status and designer, that every product manager could see, so priority and staffing were weighed in the open.',
-            'Each designer owned a fixed set of product areas and was not moved between them. When leadership wanted the designer for data access to cover instrumentation, an unrelated area, as well, I said no, and that designer shipped six launches in ten months. When a decision stalled, I ran a resolution session, with the product managers and the engineering leads in one room until it was made.',
+            'Each designer owned several product areas: the designer for data access also led instrumentation, and shipped six launches for access in ten months. When a decision stalled, I ran a resolution session, with the product managers and the engineering leads in one room until it was made.',
           ],
           figure: {
             src: '/work/leading-the-team/tracker-2025.jpg',
@@ -466,7 +466,7 @@ export const HOW_I_MANAGE = {
             'Twenty sessions I had led in April 2024, where people walked us through a recent time they looked for data, showed that three in four searches go back to data the person already knows: a working set of ten to fifteen vetted tables kept in spreadsheets and Slack bookmarks. A way to save that set was not on the roadmap, and engineering was sceptical of one.',
             'I used the research base to argue for it, and it went onto the roadmap for fiscal 2025, the year that began in August 2024, as private bookmarks plus the first way to share a set of tables with colleagues. Designers on my team shipped it on August 7, 2025, and it became the first thing the data agent reads before it searches.',
           ],
-          link: { label: 'Read the data agent case study, which covers Collections', href: '/work/agentic-discovery/', card: 'agentic-discovery' },
+          link: { label: 'Read the Collections case study', href: '/work/collections/', card: 'collections' },
           figure: {
             // Her file (17 Nov 2026): the first page of her Collections strategy document.
             src: '/work/leading-the-team/collections-strategy.jpg',

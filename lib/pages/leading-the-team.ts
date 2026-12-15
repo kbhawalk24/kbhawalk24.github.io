@@ -158,7 +158,7 @@ export const LEADING_THE_TEAM: ShortPage = {
             {
               lead: 'Weekly syncs, one intake tracker, decisions that get made.',
               text:
-                'One intake path and one tracker for every design request from the sixteen product managers, visible to all of them. Each designer stayed on one domain: when leadership wanted the access designer to cover instrumentation as well, the answer was no, and that designer shipped six launches in a year. When a decision stalled, I put the engineering leads and the product managers in one room until it was made.',
+                'One intake path and one tracker for every design request from the sixteen product managers, visible to all of them. Each designer owned several areas: the access designer also led instrumentation, and shipped six launches for access in ten months. When a decision stalled, I put the engineering leads and the product managers in one room until it was made.',
             },
             {
               lead: 'AI tools in my own work first.',

@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/management/how-i-manage-blueprint.tsx"
+        ],
+        "createdAt": "2026-12-14T23:08:46.359Z",
+        "reason": "Claude, from the code: the Contents list's current-item marker (a 2px segment on the list's 1px rule), copied unchanged from the live tab (components/management/how-i-manage.tsx L178) and the case studies' Contents (components/section-nav.tsx L81); not a card side border"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/management/how-i-manage-no-repeats.tsx"
+        ],
+        "createdAt": "2026-12-15T01:27:25.934Z",
+        "reason": "Claude, from the code: the Contents list's current-item marker (a 2px segment on the list's 1px rule), copied unchanged from the live tab (components/management/how-i-manage.tsx L180) and the blueprint version; not a card side border"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "components/management/how-i-manage-cartoon.tsx"
+        ],
+        "createdAt": "2026-12-15T06:39:19.298Z",
+        "reason": "Claude, from the code: the Contents list's current-item marker (a 2px segment on the list's 1px rule), copied unchanged from the live tab (components/management/how-i-manage.tsx) and the no-repeats version; not a card side border"
+      }
+    ]
+  }
+}

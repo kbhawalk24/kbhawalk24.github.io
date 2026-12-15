@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 
 import { B, MID, PALE } from './sketch'
@@ -427,7 +428,13 @@ const MADE: { name: string; line: string; Pic: (p: { still: boolean }) => React.
 
 /** The picture for a part of the story. */
 export function PartVisual({ id }: { id: string }) {
-  const still = !!useReducedMotion()
+  // The server cannot know the reader's motion setting, so its HTML has the
+  // loops. They are left out for reduced motion only after mount, so the first
+  // render in the browser matches that HTML (React error #418, 1 Dec 2026).
+  const reduce = useReducedMotion() === true
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const still = mounted && reduce
   if (id === 'situation')
     return (
       <div className={`overflow-x-auto [scrollbar-width:thin] ${BAND}`}>
