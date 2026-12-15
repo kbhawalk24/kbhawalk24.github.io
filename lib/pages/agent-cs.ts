@@ -33,11 +33,11 @@ export const AGENT_CS: CsPage = {
     {
       label: 'My role',
       lines: [
-        { text: 'I lead design for the catalog' },
-        { text: 'I ran the research' },
-        { text: 'I wrote the rules', note: 'where the chat lives, what an answer must show' },
-        { text: 'I defined what a good answer is' },
-        { text: 'I asked for collections to be searched first' },
+        // One line since 15 Dec 2026. Of the five "I ..." lines that stood here she wrote "this looks juvenille", then
+        // "just write one thing". Until then: I lead design for the catalog / I ran the research / I wrote the rules
+        // (where the chat lives, what an answer must show) / I defined what a good answer is / I asked for collections
+        // to be searched first.
+        { text: 'Design manager', note: 'research and interaction design for the data agent' },
       ],
     },
     {

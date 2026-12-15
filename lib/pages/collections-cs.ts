@@ -35,14 +35,15 @@ export const COLLECTIONS_CS: CsPage = {
     {
       label: 'My role',
       lines: [
-        { text: 'I set the collections strategy', note: 'from my research' },
-        { text: 'I pushed it into the roadmap', note: 'against pushback' },
-        { text: 'I proposed collections as the agent’s context and its access boundary' },
-        { text: 'I built a working prototype of that' },
+        // One line since 15 Dec 2026, as on the data agent's page ("this looks juvenille", "just write one thing").
+        // Until then: I set the collections strategy (from my research) / I pushed it into the roadmap (against
+        // pushback) / I proposed collections as the agent's context and its access boundary / I built a working
+        // prototype of that.
+        { text: 'Design manager', note: 'strategy, research and the prototype' },
       ],
     },
     { label: 'Team', lines: [{ text: 'A designer on my team', note: 'designed the screens' }, { text: 'Engineering', note: 'built the agent’s tool' }] },
-    { label: 'Timeline', lines: [{ text: '2024 to 2026' }] },
+    { label: 'Timeline', lines: [{ text: '2023 to 2026' }] },
     {
       label: 'Status',
       lines: [{ text: 'Collections, with the note', note: 'shipped August 2025' }, { text: 'The agent reads your collections first', note: 'by February 2026' }],
