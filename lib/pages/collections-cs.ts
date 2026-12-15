@@ -24,11 +24,13 @@ export const COLLECTIONS_CS: CsPage = {
   card: 'collections',
   still: true,
   shots: SHOTS,
-  title: 'Collections: a context layer, before it had a name',
+  // Until 15 Dec 2026: 'Collections: a context layer, before it had a name'. She asked for the semantic layer framing
+  // that day; the body below is still the 14 Dec text.
+  title: 'A semantic context layer for Intuit’s data agent',
   description:
     'Collections, saved sets of tables in Intuit’s data catalog, shipped in 2025 with one small ask: say why you added each table. That note is what the industry now calls human annotations, part of an agent’s context layer.',
   kicker: 'Case study · Shipped, then a concept',
-  dek: 'Collections, saved sets of tables in Intuit’s data catalog, shipped in 2025 with one small ask: say why you added each table. That note is what the industry now calls human annotations, part of an agent’s context layer. By the time I left, the agent read collections first.',
+  dek: 'I led design for the interface to the semantic layer behind Intuit’s data agent: what the agent reads before it writes a query. Shipped: collections, team-curated sets of tables in Intuit’s data catalog with an optional note on why each table is there (August 2025), which the agent ranks first when it searches (February 2026). Concept: queries, documents, a team’s own definitions and access on the same collection, in a working prototype.',
   meta: [
     {
       label: 'My role',

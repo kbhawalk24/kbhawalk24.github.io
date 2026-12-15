@@ -117,6 +117,39 @@ export const WORK_FULL: FullTile[] = [
     shows:
       'A screen recording of the data agent in the data catalog, rebuilt as a prototype with sample data: a question asked from the home page, the answer in a panel beside it with the number, the columns and the query behind it, then the table it used, opened beside the chat.',
   },
+  // Collections has its own case study since 15 Dec 2026 ("remove the current data agent case study and keep these two
+  // separate"), so it has its own tile, between the data agent and the catalog. Its years and address are written here:
+  // it has no card in ARCS (lib/home-content.ts). Both figures in its sentence are on its page.
+  // Second since 15 Dec 2026, after the data agent ("make this case study second"), and presented as the semantic layer
+  // behind the agent: she wrote "we need to rewrite collections either as building semantic data layer or knowledge
+  // graph", and of her role, "I led the design for the UI of the next stage of the data platform". The tiles still
+  // alternate, so this one's recording is on the left and Search's moved to the right. The keywords are her words for
+  // the work that day, not terms from the vocabulary map.
+  {
+    id: 'collections',
+    title: 'Semantic layer for the data agent',
+    company: 'Intuit',
+    role: 'Design manager',
+    note: '2023–2026',
+    keywords: ['Semantic layer', 'Knowledge graph', 'Product strategy'],
+    href: '/work/collections',
+    lead: 'I led design for the interface to the semantic layer behind Intuit’s data agent: team-curated collections of tables, each with a note on why it is there; with a collection as its context, the agent’s ',
+    result: 'search accuracy went over 99%',
+    tail: ' on engineering’s test set.',
+    side: 'left',
+    hue: 'blue',
+    ground: [146, 6, 92],
+    pattern: { kind: 'waves', seed: 23 },
+    // "make thr gif start from the graph view" (15 Dec 2026): the case study's "one question, start to finish" scene,
+    // which opens on a collection's Graph tab, recorded with the camera held on the whole screen (no zoom or crop).
+    // Until then: the opening scene, /work/home-grid/full/collections-full.mp4, rest 13, poster collections.jpg.
+    clip: '/work/home-grid/full/semantic-layer-full.mp4',
+    frame: [3200, 1744],
+    rest: 1.5,
+    poster: '/work/home-grid/full/semantic-layer.jpg',
+    shows:
+      'A screen recording of the data catalog, rebuilt as a prototype with sample data: a collection drawn as a graph of its tables and joins with the data agent beside it. A question needs a table outside the collection; the table is added with one line on why, its join appears on the graph, and the same thread requests access.',
+  },
   {
     id: 'search-2',
     title: 'Search in Intuit’s data catalog',
@@ -128,7 +161,7 @@ export const WORK_FULL: FullTile[] = [
     lead: 'I led the research and wrote the specification for search in Intuit’s internal data catalog; at launch, searches on its Data Map tab put ',
     result: 'the right result first 89.24% of the time',
     tail: ', up from 81.31%.',
-    side: 'left',
+    side: 'right',
     hue: 'blue',
     ground: [141, 10.6, 90.2],
     // Until 14 Dec 2026: disc [17, 24, 30], dot [33, 9]; then, that day, the drafting grid,
@@ -142,33 +175,6 @@ export const WORK_FULL: FullTile[] = [
     poster: '/work/home-grid/full/search.jpg',
     shows:
       'A screen recording of the redesigned search, rebuilt as a prototype with sample data: a search for “tax” from the home page, its results on the Data Map tab, then the Tables tab, where “Show clean tables” narrows them.',
-  },
-  // Collections has its own case study since 15 Dec 2026 ("remove the current data agent case study and keep these two
-  // separate"), so it has its own tile, between the data agent and the catalog. Its years and address are written here:
-  // it has no card in ARCS (lib/home-content.ts). Both figures in its sentence are on its page.
-  {
-    id: 'collections',
-    title: 'Collections in Intuit’s data catalog',
-    company: 'Intuit',
-    role: 'Design manager',
-    note: '2024–2026',
-    keywords: ['AI context layer', 'Agent memory', 'Product strategy'],
-    href: '/work/collections',
-    lead: 'I set the strategy for Collections, saved sets of tables with a note on why each one is there; when the data agent used a collection as its context, ',
-    result: 'search accuracy went over 99%',
-    tail: '.',
-    side: 'right',
-    hue: 'blue',
-    ground: [146, 6, 92],
-    pattern: { kind: 'waves', seed: 23 },
-    // The page's opening scene, recorded with the camera held on the whole screen (no zoom or crop, as for the data
-    // agent's tile above).
-    clip: '/work/home-grid/full/collections-full.mp4',
-    frame: [3200, 1744],
-    rest: 13,
-    poster: '/work/home-grid/full/collections.jpg',
-    shows:
-      'A screen recording of the data catalog, rebuilt as a prototype with sample data: a table is bookmarked into a collection with one line on why, and the note shows on its row in the collection.',
   },
   {
     id: 'catalog-data-map-lineage',

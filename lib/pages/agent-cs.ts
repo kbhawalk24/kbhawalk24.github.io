@@ -220,7 +220,7 @@ export const AGENT_CS: CsPage = {
   ],
   next: {
     small: 'Next · Case study · Shipped, then a concept',
-    title: 'Collections: a context layer, before it had a name',
+    title: 'A semantic context layer for Intuit’s data agent',
     text: 'A why-it’s-here note on every table, shipped in 2025. Then the agent’s scope, its proof and its access boundary.',
     href: '/work/collections',
   },
