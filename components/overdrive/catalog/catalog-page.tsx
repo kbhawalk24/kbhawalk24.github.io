@@ -114,9 +114,20 @@ const tabFromHash = (): CatalogTab => {
 
 /** `work`: what the Design work tab holds. 'cards' is the run of full-width cards, the homepage's until 8 Dec 2026 and
  *  still the experimental pages'; 'grid' is the four case studies as tiles of mixed heights ("Build C3"), the
- *  homepage's since then (app/page.tsx). */
-export function CatalogPage({ option, work = 'cards' }: { option: CatalogOverview; work?: 'cards' | 'grid' | 'full' }) {
+ *  homepage's since then (app/page.tsx).
+ *  `walk`: opening Design work from the scroll story sends her character over on foot, and she stands on the first
+ *  project while that tab is open (3 Dec 2026). Off unless a page asks for it. The homepage had it until 15 Dec 2026,
+ *  when she wrote, over a picture of her character standing on the first card: "remove her from the design work page,
+ *  it looks awkward". So on the homepage the tab opens as any other does, with no character on it; she stays in the
+ *  story. The experimental pages (/overdrive/home-scroll, /overdrive/home-scroll-soft, /overdrive/home-grid) keep the
+ *  walk. */
+export function CatalogPage({ option, work = 'cards', walk = false }: { option: CatalogOverview; work?: 'cards' | 'grid' | 'full'; walk?: boolean }) {
   const [tab, setTab] = useState<CatalogTab>('overview')
+  // (read by handlers that are set up once)
+  const walks = useRef(walk)
+  walks.current = walk
+  const storied = useRef(option === 'scroll')
+  storied.current = option === 'scroll'
 
   // The opening: on a desktop with motion allowed, the page loads with the
   // photo and the name large, holds for a beat, then plays its own transition
@@ -236,6 +247,26 @@ export function CatalogPage({ option, work = 'cards' }: { option: CatalogOvervie
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!a || a.target === '_blank' || a.pathname !== window.location.pathname || a.hash !== '#work') return
       if (here.current.tab !== 'overview') return
+      if (!walks.current) {
+        // A page with the story and no walk (the homepage since 15 Dec 2026): the tab opens at the page's top, where
+        // it opened when she walked over, and the link adds its history entry, so Back returns to the story at the
+        // part the reader left. Left to the router, the page would stop 51px down, at the section the hash names.
+        if (!storied.current) return
+        walked.add(e)
+        e.preventDefault()
+        try {
+          window.history.replaceState({ ...(window.history.state ?? {}), catalogY: Math.round(window.scrollY) }, '')
+        } catch {}
+        setTab('work')
+        window.history.pushState(null, '', '#work')
+        const top = () => window.scrollTo({ top: 0, behavior: 'instant' })
+        top()
+        window.setTimeout(() => {
+          top()
+          document.getElementById('tab-work')?.focus({ preventScroll: true })
+        }, 60)
+        return
+      }
       here.current.push = true
       if (exit.current?.leave()) {
         walked.add(e)
@@ -379,7 +410,8 @@ export function CatalogPage({ option, work = 'cards' }: { option: CatalogOvervie
   const selectTab = useCallback((next: CatalogTab) => {
     // From the story to the projects she walks over: the story takes the switch (toWork, above). When no story is
     // playing (the page's opening is still running, or this page has no story) the tab changes as any other does.
-    if (next === 'work' && here.current.tab === 'overview' && exit.current?.leave()) return
+    // Only on a page that keeps her walk (`walk`); the homepage does not since 15 Dec 2026.
+    if (walks.current && next === 'work' && here.current.tab === 'overview' && exit.current?.leave()) return
     // The router answers a hash change by scrolling to its target; hold the
     // page exactly where it is.
     const y = window.scrollY
@@ -452,8 +484,9 @@ export function CatalogPage({ option, work = 'cards' }: { option: CatalogOvervie
             </div>
           </main>
           </StoryExit>
-          {/* Her walk from the story over to the projects is drawn on a frame of its own, over the page. */}
-          {option === 'scroll' && <StoryHop ref={hop} anchored={guest && tab === 'work'} onReady={hopReady} />}
+          {/* Her walk from the story over to the projects is drawn on a frame of its own, over the page, on the pages
+              that keep the walk. */}
+          {option === 'scroll' && walk && <StoryHop ref={hop} anchored={guest && tab === 'work'} onReady={hopReady} />}
           {/* No footer on the homepage (16 Nov 2026): Resume and LinkedIn are
               buttons in the Overview, and that is where #contact lands. The
               intro film as a runner was its footer from 25 Nov 2026 until

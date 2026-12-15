@@ -18,7 +18,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <StoryCards look="soft">
-      <CatalogPage option="scroll" />
+      {/* `walk`: this page keeps her walk over to the Design work tab, which the homepage dropped on 15 Dec 2026. */}
+      <CatalogPage option="scroll" walk />
     </StoryCards>
   )
 }

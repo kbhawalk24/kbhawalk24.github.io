@@ -22,6 +22,8 @@ import { StoryCards } from '@/components/intro-story'
 // in lib/work-full.ts): "keep current style of design work page but go back to doing full tile view of projects with
 // not cropped videos of the protoypes along with brief blurb about what each project is about". The grid stays on
 // /overdrive/home-grid.
+// Since 15 Dec 2026 her character is off the Design work tab ("remove her from the design work page, it looks
+// awkward"): opening that tab from the story no longer walks her over, so the page does not ask for `walk`.
 
 export default function Page() {
   return (
