@@ -181,7 +181,9 @@ export const CATALOG_ARCH_CS: CsPage = {
       src: `${FULL}/trust-flags.jpg`,
       w: 3200,
       h: 1744,
-      alt: 'Search results for “nebula” in the rebuilt catalog. One table has an orange warning flag and a red flag after its name; another has a green flag.',
+      // Until 17 Dec 2026 this said another table had a green flag. None is in the picture: the green mark is a
+      // three-star score.
+      alt: 'Search results for “nebula” in the rebuilt catalog. One table, marked deprecated, has an orange warning flag and a red flag after its name. The other three have only their star scores.',
       caption: 'Trust flags after the tables’ names in search results. Sample data.',
     },
     { kind: 'h3', id: 'maturity-score', label: 'Fiscal 2024', text: 'The maturity score' },
@@ -252,7 +254,10 @@ export const CATALOG_ARCH_CS: CsPage = {
       kind: 'clip',
       id: 'onboarding',
       label: 'Onboarding a data product’s attributes',
-      caption: 'Choosing a data product’s attributes to onboard for marketing, then the request, reviewed and sent. Sample data.',
+      // Until 17 Dec 2026: "Choosing a data product’s attributes to onboard for marketing, then the request, reviewed
+      // and sent." The recording goes from the link on the product's page straight to the request in Sent Requests;
+      // the attributes being chosen are in the part of the snippet it leaves out.
+      caption: 'Starting an onboarding request from a data product’s page, then following it in Sent Requests. Sample data.',
     },
 
     {

@@ -58,18 +58,7 @@ export interface Architecture {
   notes: string[]
 }
 
-/** Each layer's line colour on the map of the evening of 14 Dec 2026 (`components/catalog-arch-map.tsx`): the site's
- *  blue, the prototypes' teal, purple and blue, ink and graphite, one a line. In this order, top to bottom, neighbouring
- *  lines stay apart in normal and colour-blind vision (the dataviz validator: worst neighbours 13.9 in deuteranopia,
- *  16.3 in normal vision), and each line carries its name as well. */
-export const LAYER_COLOR: Record<string, string> = {
-  'ways-in': '#1f4a8a',
-  workflows: '#008481',
-  trust: '#8745c6',
-  organisation: '#1e2738',
-  evidence: '#006bbe',
-  data: '#5f5f5b',
-}
+export { LAYER_COLOR } from './catalog-arch-colors'
 
 /** A time, in minutes, for the chart's scale. */
 interface Point {

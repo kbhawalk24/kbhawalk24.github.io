@@ -1,14 +1,18 @@
 import type { Metadata } from 'next'
-import { CsPageLayout } from '@/components/cs-page'
-import { CATALOG_BUILD, publishable } from '@/lib/pages/catalog-build'
+import { CATALOG_LIVE, CatalogLivePage } from '@/components/catalog-live-page'
 
 // The data catalog case study, redone on 9 Dec 2026. Since the evening of 10 Dec it follows her case study skill, in the
 // format of the Data Agent case study in the rebuilt-catalog project ("rewrite case study using this and in this format
-// http://localhost:5173/case-study/data-agent.html"), components/cs-page.tsx. Since 13 Dec it tells the catalog in the
-// order she built it, a layer a chapter, with her own artifacts where they show what the text says
-// (lib/pages/catalog-build.ts).
+// http://localhost:5173/case-study/data-agent.html"), components/cs-page.tsx. From 13 Dec it told the catalog in the
+// order she built it, a layer a chapter (lib/pages/catalog-build.ts). Since 17 Dec 2026 the live page is the version
+// from the review of 14 and 15 Dec: it opens on the recording, tells the catalog as five questions and says whose
+// result each number is (components/catalog-live-page.tsx, with her words that made it the live page).
 //
 // The versions before it are kept whole. To bring one back, render it here again:
+//   the page of 13 Dec, in the order she built it, which was the live page until 17 Dec:
+//     import { CsPageLayout } from '@/components/cs-page'
+//     import { CATALOG_BUILD, publishable } from '@/lib/pages/catalog-build'
+//     return <CsPageLayout page={publishable(CATALOG_BUILD)} timeline />
 //   the Data Agent format of 10 to 12 Dec, five decisions with the option dropped and one picture each:
 //     import { CATALOG_CS } from '@/lib/pages/catalog-cs'
 //     return <CsPageLayout page={publishable(CATALOG_CS)} timeline />
@@ -35,21 +39,21 @@ import { CATALOG_BUILD, publishable } from '@/lib/pages/catalog-build'
 //     return <ShortPageLayout page={CATALOG_DATA_MAP_LINEAGE} />
 
 export const metadata: Metadata = {
-  title: `${CATALOG_BUILD.title} | Kanchi Bhawalkar`,
-  description: CATALOG_BUILD.description,
+  title: `${CATALOG_LIVE.title} | Kanchi Bhawalkar`,
+  description: CATALOG_LIVE.description,
 }
 
 // Since 12 Dec 2026 it has the timeline down the left, her pick 5 ("sure build 5 but only show impact when user
-// navigates to that section just for the catalog use case"). Without `timeline` the page is one column again.
+// navigates to that section just for the catalog use case"); the live page has it in small capitals at equal steps.
 //
 // On the dev server only, the page carries every major version of itself, with a dropdown at the bottom right to
 // switch between them (14 Dec 2026: "i need to see all previous major iterations of this page ... add them as versions
-// I can look at from a dropbox please"; components/catalog-versions-page.tsx). A production build never takes that
-// branch, so the live site gets the current version alone.
+// I can look at from a dropbox please"; components/catalog-versions-page.tsx). Its first entry is the live page. A
+// production build never takes that branch, so the live site gets the live page alone.
 export default async function Page() {
   if (process.env.NODE_ENV !== 'production') {
     const { CatalogVersionsPage } = await import('@/components/catalog-versions-page')
     return <CatalogVersionsPage />
   }
-  return <CsPageLayout page={publishable(CATALOG_BUILD)} timeline />
+  return <CatalogLivePage />
 }

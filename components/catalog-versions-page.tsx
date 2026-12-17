@@ -1,5 +1,6 @@
 // Every major version of the data catalog case study, newest first, for the dropdown in catalog-versions.tsx (14 Dec
 // 2026). Only the dev server renders this file (see app/work/catalog-data-map-lineage/page.tsx).
+// Its first entry is the live page (components/catalog-live-page.tsx), which is also what a production build renders.
 //
 // Each version is rendered by the layout and the words it had. Where a later change rewrote a file in place, the
 // version shows that file as it last stood: the three Data Agent format entries share the words of 12 Dec and the
@@ -27,28 +28,28 @@ import { ARCHITECTURE, ARCH_WORDS, CATALOG_ARCH, IMPACT } from '@/lib/pages/cata
 import {
   ARCH_FACTS,
   ARCH_FACTS2,
-  ARCH_FACTS3,
   ARCH_SUMMARY,
   ARCH_SUMMARY3,
-  ARCH_SUMMARY4,
   CATALOG_ARCH_CS,
   CATALOG_ARCH_CS2,
   CATALOG_ARCH_CS3,
   CATALOG_ARCH_CS4,
   CATALOG_ARCH_CS5,
-  CATALOG_ARCH_CS7,
-  IMPACT_FIGURES2,
 } from '@/lib/pages/catalog-arch-cs'
-import { ArchFacts, ArchMap, ArchSummary } from '@/components/catalog-arch-map'
+import { ArchMap } from '@/components/catalog-arch-map'
+import { ArchFacts, ArchSummary } from '@/components/catalog-arch-facts'
+import { CatalogLivePage } from '@/components/catalog-live-page'
 import { CATALOG_QUESTIONS as CATALOG_QUESTIONS_V1 } from '@/lib/pages/catalog-v1/catalog-questions'
 import { forReaders } from '@/lib/pages/catalog-v1/question-page'
 import { CATALOG_DATA_MAP_LINEAGE } from '@/lib/pages/catalog-data-map-lineage'
 
 const VERSIONS: CatalogVersion[] = [
   {
+    // The live page since 17 Dec 2026 ("Yes, publish it"), components/catalog-live-page.tsx. Until then: "14 Dec, late
+    // night: the review, one item at a time. Items 1 to 4 kept. Item 5, proposed: one word, stars, for a table’s rating".
     id: 'arch-7',
-    when: '14 Dec, late night',
-    name: 'the review, one item at a time. Items 1 to 4 kept. Item 5, proposed: one word, stars, for a table’s rating',
+    when: 'Live since 17 Dec',
+    name: 'the page from the review: opens on the recording, five questions, whose result each number is, stars for a table’s rating',
   },
   {
     id: 'arch-6',
@@ -77,7 +78,7 @@ const VERSIONS: CatalogVersion[] = [
   },
   { id: 'arch', when: '14 Dec', name: 'its own case: the architecture, the five questions and what the platform delivered, timeline down the left' },
   { id: 'arch-questions', when: '14 Dec, first try', name: 'the same case in the five-questions layout of 9 Dec' },
-  { id: 'now', when: '13 Dec', name: 'in the order I built it, timeline down the left (what a build ships today)' },
+  { id: 'now', when: '13 Dec', name: 'in the order I built it, timeline down the left (the live page until 17 Dec)' },
   { id: 'timeline', when: '12 Dec', name: 'Data Agent format, timeline down the left' },
   { id: 'line', when: '11 Dec', name: 'Data Agent format, line of sections down the left' },
   { id: 'agent', when: '10 and 11 Dec', name: 'Data Agent format, one column' },
@@ -113,18 +114,11 @@ export function CatalogVersionsPage() {
     <CatalogVersions
       versions={VERSIONS}
       pages={{
+        // The live page since 17 Dec 2026, the same component the route renders in a production build.
+        'arch-7': <CatalogLivePage />,
         // Her note of 14 Dec, late night: "maybe lets just remove it, it doesn't read that well". No Architecture section,
-        // so no map; In 60 seconds lists the page's five parts where it listed the map's six layers.
-        'arch-7': (
-          <CsPageLayout
-            page={publishable(CATALOG_ARCH_CS7)}
-            timeline="caps"
-            leadFirst="fit"
-            metaView={<ArchFacts key="meta" facts={ARCH_FACTS3} />}
-            summaryView={<ArchSummary key="summary" arch={ARCHITECTURE} summary={ARCH_SUMMARY4} />}
-            slots={{ 'time-chart': archSlots['time-chart'], figures: <ImpactFigures figures={IMPACT_FIGURES2} /> }}
-          />
-        ),
+        // so no map; In 60 seconds lists the page's five parts where it listed the map's six layers. (The live page,
+        // arch-6 and arch-5.)
         'arch-6': (
           <CsPageLayout
             page={publishable(CATALOG_ARCH_CS4)}
